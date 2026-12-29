@@ -1,0 +1,20 @@
+<section id="explorar" hidden>
+<h2>Oferta e investimentos em 2027</h2>
+<div class="modos"><button type="button" aria-pressed="true">Cursos e escolas</button><button type="button" aria-pressed="false">Investimentos e cronograma</button></div>
+<p id="instrucoes"></p>
+<form id="pesquisa">
+<select aria-label="Estado do plano" id="rede"><option value="">Todos os estados</option>
+{% for p in planos %}<option value="{{p.uf}}">{{p.estado}}</option>{% endfor %}</select>
+<input type="search" id="termo" aria-label="Pesquisar nos detalhes">
+<select id="grupo" aria-label="Eixo ou categoria"></select>
+<select id="recorte" aria-label="Tipo de registro ou mês"></select>
+</form>
+<div class="status"><span id="quantos" aria-live="polite"></span><button id="limpar">Limpar filtros</button></div>
+<div id="resumo"></div>
+<div id="notas"></div>
+<div class="rolagem" role="region" tabindex="0" aria-label="Detalhamento dos planos">
+<table id="linhas"><thead></thead><tbody></tbody></table>
+</div>
+<div class="paginacao"><button id="anterior">← Anterior</button><span id="posicao"></span><button id="proxima">Próxima →</button></div>
+<p class="rodape">As páginas seguem a ordem física do PDF. Os dados completos estão em <a href="{{'publico/' if local}}dados.json" download>JSON</a> e seguem o <a href="{{'publico/' if local}}detalhes.schema.json" download>esquema do detalhamento</a>.</p>
+</section>

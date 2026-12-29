@@ -1,0 +1,25 @@
+<svg class="school" viewBox="0 0 440 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#7391e3"/></pattern>
+ <g id="window" fill="#2557cd"><path d="M0 0h26v32H0z"/><path d="M13 0v32M0 8h26" stroke="#fff"/></g>
+ <g id="row">{% for x in range(5) %}<use href="#window" x="{{x*34}}"/>{% endfor %}</g>
+ <g id="tree"><path d="M0 0v-56" stroke="#123c99" stroke-width="3"/><path d="M0-18C-39-18-10-94 0-94S39-18 0-18" fill="#3163df"/><path d="M0-15v-57m0 38-10-14m10 4 9-16" stroke="white"/></g>
+</defs>
+<path fill="url(#dots)" d="M30 48h365v139H30z"/>
+<circle cx="295" cy="86" r="67" fill="#ff753e"/>
+<g stroke="#2857be" stroke-width="1.5"><path d="M75 69q8-3 14 4 4-9 13-9m15-22q8-3 14 4 4-9 13-9M43 190h358M17 201h321m16 0h63M97 212h190"/>
+<path fill="#bfcefa" d="M67 190v-79l55-26v105m164-85 81 23v62h-81z"/>
+<path fill="#edf3ff" d="M119 190V79l194 24v87Z"/>
+<path fill="#204cb5" d="m56 110 63-35 205 26v6L119 82l-63 33Z"/>
+<path d="M119 76v-8l194 24v8M119 68l-52 31v4"/>
+</g>
+<use href="#row" transform="matrix(1 .12 0 1 135 92)"/>
+<use href="#row" transform="translate(135 147)"/>
+<path fill="#123a99" d="M115 131l201 12v5l-201-10zM76 124l34-14v22l-34 12zm0 34 34-10v31H76z"/>
+<path fill="#fff" stroke="#1644ae" stroke-width="2" d="M181 190v-65h72v65Z"/>
+<path fill="#ff7439" d="M177 121h80v8h-80z"/>
+<text font-family="Arial,sans-serif" x="197" y="149" font-size="18" font-weight="900" fill="#1745ae" letter-spacing="2">EPT</text>
+<path fill="#133887" d="M194 190v-34h46v34z"/><path stroke="white" d="M217 156v34"/>
+<path stroke="#1745ae" d="M174 194h86m-92 3h98"/>
+<use href="#tree" x="64" y="190"/><use href="#tree" x="358" y="190"/><use href="#tree" transform="translate(389 190) scale(.7)"/>
+</svg>

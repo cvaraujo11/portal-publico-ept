@@ -1,0 +1,9 @@
+/index.html
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.dev.vars*
+.pytest_cache/
+.ruff_cache/
+.venv/

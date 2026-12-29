@@ -1,0 +1,13 @@
+{
+  "name": "portal-publico-ept",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./publico"
+  },
+  "routes": [
+    {
+      "pattern": "portalept.terrasolta.eco.br",
+      "custom_domain": true
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "Eixo": {
+      "properties": {
+        "eixo": {
+          "title": "Eixo",
+          "type": "string"
+        },
+        "uf": {
+          "title": "Uf",
+          "type": "string"
+        },
+        "pagina": {
+          "exclusiveMinimum": 0,
+          "title": "Pagina",
+          "type": "integer"
+        },
+        "inferido": {
+          "title": "Inferido",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "eixo",
+        "uf",
+        "pagina",
+        "inferido"
+      ],
+      "title": "Eixo",
+      "type": "object"
+    },
+    "Investimento": {
+      "properties": {
+        "pagina": {
+          "exclusiveMinimum": 0,
+          "title": "Pagina",
+          "type": "integer"
+        },
+        "categoria": {
+          "title": "Categoria",
+          "type": "string"
+        },
+        "acao": {
+          "title": "Acao",
+          "type": "string"
+        },
+        "centavos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Centavos"
+        },
+        "meses": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Meses"
+        },
+        "periodo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Periodo"
+        },
+        "motivo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motivo"
+        },
+        "bimestres": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bimestres"
+        },
+        "motivo_meses": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motivo Meses"
+        }
+      },
+      "required": [
+        "pagina",
+        "categoria",
+        "acao",
+        "centavos",
+        "meses",
+        "periodo"
+      ],
+      "title": "Investimento",
+      "type": "object"
+    },
+    "Oferta": {
+      "properties": {
+        "municipio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Municipio"
+        },
+        "curso": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Curso"
+        },
+        "escola": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Escola"
+        },
+        "pagina": {
+          "exclusiveMinimum": 0,
+          "title": "Pagina",
+          "type": "integer"
+        },
+        "oferta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Oferta"
+        },
+        "motivo_eixo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motivo Eixo"
+        },
+        "eixo_declarado": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eixo Declarado"
+        },
+        "vagas_ou_matriculas": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vagas Ou Matriculas"
+        }
+      },
+      "required": [
+        "municipio",
+        "curso",
+        "escola",
+        "pagina",
+        "oferta"
+      ],
+      "title": "Oferta",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "nota": {
+      "title": "Nota",
+      "type": "string"
+    },
+    "ofertas": {
+      "items": {
+        "$ref": "#/$defs/Oferta"
+      },
+      "title": "Ofertas",
+      "type": "array"
+    },
+    "eixos": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Eixo"
+      },
+      "title": "Eixos",
+      "type": "object"
+    },
+    "investimentos": {
+      "items": {
+        "$ref": "#/$defs/Investimento"
+      },
+      "minItems": 1,
+      "title": "Investimentos",
+      "type": "array"
+    }
+  },
+  "required": [
+    "nota",
+    "ofertas",
+    "eixos",
+    "investimentos"
+  ],
+  "title": "Detalhes",
+  "type": "object"
+}

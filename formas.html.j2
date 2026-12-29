@@ -1,0 +1,23 @@
+<section id="formas" hidden>
+<h2>Como as redes selecionam docentes para a EPT</h2>
+<p>Consulte uma seleção documentada por rede. As regras podem mudar por curso, programa e edital. O cadastro de reserva não garante contratação.</p>
+<form>
+<label class="busca"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Buscar nas formas de contratação" placeholder="Buscar órgão, vínculo ou palavra-chave"></label>
+<select name="estado" aria-label="Rede estadual"><option value="">Todas as UFs</option>
+{% for f in formas %}<option value="{{f.uf}}">{{f.estado}}</option>{% endfor %}</select>
+<select name="modalidade" aria-label="Forma de contratação"><option value="">Todas as formas</option>
+{% for m in formas|map(attribute='forma')|unique|sort %}<option>{{m}}</option>{% endfor %}</select>
+</form>
+<div class="status"><span aria-live="polite"></span><button type="reset" hidden>Limpar filtros</button></div>
+<div class="grid">
+{% for f in formas %}
+<article data-uf="{{f.uf}}" data-forma="{{f.forma}}">
+<div class="meta"><b>{{f.uf}}</b><h3>{{f.estado}}</h3></div>
+<strong>{{f.forma}}</strong>
+<div class="orgao">{{f.orgao}}</div>
+<p>{{f.descricao}}</p>
+<a href="{{'publico/' if local and f.uf=='RR' else ''}}{{f.url}}" target="_blank" rel="noopener noreferrer">{{f.referencia}} ↗</a>
+</article>
+{% endfor %}
+</div>
+</section>

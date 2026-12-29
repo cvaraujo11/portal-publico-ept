@@ -1,0 +1,92 @@
+# Observatório EPT
+
+O portal reúne os editais de abertura para professores da Educação Profissional e Tecnológica nas redes estaduais e os planos de aplicação do programa Juros por Educação (PROPAG) de 2027.
+
+[Portal publicado](https://portalept.terrasolta.eco.br) · [Consultar o HTML](publico/index.html) · [Baixar os dados em JSON](publico/dados.json) · [Orientações para colaborar](AGENTS.md)
+
+## O que está disponível
+
+| Seção | Cobertura inicial | Como consultar |
+|---|---|---|
+| Linha do tempo | 6 editais de AP, CE, RN, RO e SE | Busque por órgão, número ou termo. Filtre por estado, forma de contratação e ano. |
+| Formas de Contratação | 26 redes com referências de seleção ou contratação e uma ficha de planejamento (RR) | Filtre por UF, órgão ou forma de contratação e consulte a fonte de cada ficha. |
+| Planos de 2027 | 19 planos de AC, AL, AM, AP, BA, CE, ES, GO, MG, PB, PE, RJ, RN, RO, RR, RS, SE, SP e TO | Busque por tema ou estado e abra a página que fundamenta cada síntese. |
+
+A linha do tempo documenta como as redes abrem seleções. Uma chamada pública pode ser a modalidade de abertura de um edital. Convocações de candidatos, resultados, classificações, dados de folha e outras etapas individuais ficam fora do portal, inclusive dos downloads.
+
+O catálogo apresenta uma ficha por plano e um comparativo com links para as tabelas e os trechos consultados. As metas de expansão descrevem o planejamento das redes. Para saber quantas vagas docentes foram oferecidas, consulte o edital correspondente. A cobertura é parcial.
+
+## Comparar os planos de 2027
+
+Na aba **Planos de aplicação**, clique em um cabeçalho para ordenar a tabela. Abra o nome do estado para consultar as ressalvas e as páginas de origem. No celular, deslize a tabela na horizontal. A busca e o filtro de estado afetam a tabela e as fichas.
+
+O [esquema JSON](publico/indicadores.schema.json) descreve o objeto `planos[].indicadores` em [dados.json](publico/dados.json). Cada medida guarda valor, unidade, páginas físicas e, quando couber, motivo de ausência ou cálculo. Os arquivos de imagem ficam em `fontes_indicadores` na ficha da UF.
+
+| Campo | Critério de leitura |
+|---|---|
+| `expansao` | Novas vagas ou matrículas estudantis declaradas no plano. Goiás informa incremento de oferta. O RS inclui movimento de 2026. |
+| `direta` e `parcerias` | Parcelas da expansão por execução própria e parceira, quando o plano separa essas formas. |
+| `turmas` | Turmas novas. Totais que misturam novas turmas e continuidade ficam fora. |
+| `recursos_ept` e `natureza` | Montante destinado à EPT em centavos de real. A natureza distingue piso, orçamento, programação, destinação e aplicação prevista. |
+
+Os valores não devem ser somados como total nacional. As bases diferem entre redes. Em PE, os trechos de oferta misturam exercícios. Em AL, o dimensionamento e a memória de custos divergem. Os detalhes estão em `nota`. Uma soma explícita de parcelas guarda a operação em `calculo`. Um valor ausente é `null` com `motivo`.
+
+### Extração e revisão
+
+Na primeira rodada, o MCP do LlamaParse processou 20 páginas selecionadas dos dez planos em 12 chamadas a `parseFile` no modo `cost_effective`. Usamos PDFs de recortes rasterizados e revisados, sem a camada de texto ou os metadados dos originais. Para MG, AM e PB, o gerador aplica as margens de corte registradas em `CORTES`. A página 43 de PE foi girada para leitura.
+
+Na ampliação para 17 planos, o MCP processou mais 32 páginas em oito chamadas para AC, AP, CE, ES, RJ, RO e RR. Os recortes e respostas dessas UFs ficam em `dados/<uf>/bruto/detalhes-2027/`, com `mcpextra.json` para a figura 2 do Ceará. As matrizes extensas foram lidas localmente por posição de células e texto. Consulte as diferenças entre linhas e metas nas [notas de extração](NOTAS.md).
+
+A transcrição foi conferida nos quadros originais e normalizada em [indicadores.csv](indicadores.csv). O gerador valida o modelo, a soma das parcelas e as impressões SHA-256 em [originais.json](originais.json). Ao substituir um PDF, revise todas as páginas e valores antes de atualizar a impressão.
+
+Com as respostas privadas presentes, execute `uv run python portal-publico/conferir_mcp.py` para conferir a ocorrência dos números ou das parcelas na saída de cada UF. A verificação textual complementa a revisão visual. As respostas ficam em `dados/<uf>/bruto/planos-2027/mcp.json`, com arquivos adicionais `mcp17.json` em AL e `mcpextra.json` em PE. A geração normal independe dessas respostas.
+
+## Gerar e validar
+
+Use Python 3.12 ou superior e uv. Execute na raiz do repositório, com os PDFs locais em [planos](../planos/).
+
+```bash
+uv sync
+uv run python portal-publico/gerar.py
+uv run pytest
+uv run ruff check portal-publico tests/test_portal_publico.py
+uv run panorama checar-pii
+uv run python -m http.server 8080 --bind 127.0.0.1 -d portal-publico/publico
+```
+
+Abra [localhost:8080](http://localhost:8080). Para consultar os originais no computador, abra `portal-publico/index.html` após a geração. Somente [publico/](publico/) é destinada à hospedagem. A edição já gerada funciona sem os PDFs.
+
+O gerador usa arquivos locais. Ele dispensa o LlamaParse e não envia documentos para serviços externos. A extração estruturada com o MCP é uma etapa separada, sujeita à revisão dos documentos e dos dados extraídos.
+
+## Atualizar o acervo
+
+1. **Editais.** Em [eventos.csv](eventos.csv), registre uma linha por abertura. Use `Edital` em `etapa` e o identificador da fonte oficial da UF em `fonte`. O gerador consulta `src/panorama/estados/<uf>/fontes.yaml` e ordena as datas. Se souber apenas o ano, registre quatro dígitos.
+2. **Planos.** Confira o exercício no PDF e compare o SHA-256 com os registros existentes. Use o nome `planos/plano-de-aplicacao-uf-2027.pdf` com a sigla minúscula. Em [planos.csv](planos.csv), informe UF, período, página física a partir de 1, tema e síntese. Para uma UF nova, atualize também `ESTADOS` em [gerar.py](gerar.py).
+3. **Revisão.** Execute os comandos acima. Confira os recortes e a relação de arquivos públicos. Alguns PDFs contêm CPFs. A verificação automática não identifica todos os dados pessoais em imagens. Ao substituir um recorte, retire a versão anterior da pasta de publicação.
+
+## Proveniência dos planos
+
+A pasta original continha AL, BA, GO, PB, PE, RN, RS e SE de 2027. O PDF da Bahia tem a tabela de referências truncada. O PDFium recuperou 602 páginas, mas outros leitores podem falhar. A ficha da Paraíba usa a página 7 com as margens de autenticação recortadas.
+
+De Downloads vieram Amazonas (Plano_de_Aplicacao_Amazonas_2027.pdf), Minas Gerais (VF_PA_propag_2027.pdf), Pernambuco (planopernambuco.pdf) e o plano trienal do RN (plano-de-expansao-da-oferta-de-ept-da-rede-estadual.pdf). As cópias de AL, GO, PB, RN e RS de 2027 coincidiram por SHA-256. O plano de aplicação do RN de 2026 veio de `dados/rn/`. A origem local não comprova a versão mais recente de cada publicação.
+
+Os documentos de Maranhão, Mato Grosso do Sul, Pernambuco e Rio Grande do Norte de 2026 e o plano trienal do RN de 2024 a 2026 ficam apenas no arquivo histórico local. Da pesquisa pública do SEI-MEC vieram os planos de 2027 de AC, AP, CE, ES, RJ, RO, RR, SP e TO, além do plano 2026/2027 do FEF do Piauí.
+
+## Explorar cursos, escolas e investimentos
+
+A aba **Explorar dados** permite pesquisar por município, escola, curso, eixo ou ação. Escolha uma UF para ver a ressalva específica e os subtotais financeiros por categoria. O filtro de período seleciona ações e mantém o valor anual de cada uma. Os bimestres são os declarados pelo RS. A tela não calcula gastos mensais a partir de valores anuais.
+
+O [detalhamento revisado](detalhamento.json) alimenta `planos[].detalhes` no [JSON público](publico/dados.json). Consulte o [esquema](publico/detalhes.schema.json) e as [notas de extração](NOTAS.md) para interpretar os campos.
+
+- `ofertas` preserva a granularidade das tabelas. A mesma combinação de escola e modalidade pode aparecer em várias linhas. A contagem na tela usa nomes distintos por UF e município. Não some matrículas de quadros independentes.
+- `eixos` relaciona cursos aos quadros de SE, RS, CE e RJ, com UF e página. Uma correspondência nominal de outro estado é marcada como inferida. Quando um curso aparece em mais de um eixo, `ofertas[].eixo_declarado` prevalece sobre o eixo do curso. A falta de correspondência fica em `motivo_eixo`.
+- `investimentos` contém ação, categoria editorial, valor anual em centavos, página e período. Uma previsão pode se referir a compras, execução física ou pagamento. O campo `nota` descreve o alcance da tabela estadual.
+- `null` em curso, escola ou município significa que a linha não estabelece aquele vínculo. MG tem lista vazia por falta de anexo confirmado. Uma lista vazia não indica inexistência de oferta.
+
+Ao atualizar um plano, confira a impressão do original, revise os registros estaduais e execute a geração e os testes na raiz. O gerador usa a base revisada sem reenviar documentos. O comando `uv run python portal-publico/conferir_mcp.py` requer as respostas locais individuais das rodadas de extração.
+
+## Formas de Contratação
+
+A aba `#formas` lê [formas.csv](formas.csv) e publica as fichas em `formas[]` no JSON. Cada ficha traz UF, estado, categoria de consulta, órgão ou programa, descrição, referência e URL. A categoria destaca o vínculo ou mecanismo documentado. Uma rede pode usar outros mecanismos. O ano de 2027 restringe os planos e não limita os exemplos de seleção.
+
+Use fontes institucionais de abertura, regulamentos ou comunicados de seleção. Não inclua etapas individuais. A ficha de RR descreve o planejamento do estado e remete a um recorte da página 54 do plano de 2027. A URL relativa é resolvida a partir da pasta pública. O DF tem como referência a Portaria nº 315/2026. Essas fichas não geram eventos na linha do tempo.

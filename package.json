@@ -1,0 +1,11 @@
+{
+  "name": "portal-publico-ept",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "4.80.0"
+  }
+}

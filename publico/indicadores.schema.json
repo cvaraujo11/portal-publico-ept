@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "Medida": {
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "unidade": {
+          "enum": [
+            "matrículas ou vagas",
+            "turmas",
+            "centavos de real"
+          ],
+          "title": "Unidade",
+          "type": "string"
+        },
+        "paginas": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Paginas",
+          "type": "array"
+        },
+        "motivo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Motivo"
+        },
+        "calculo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calculo"
+        },
+        "inferido": {
+          "default": false,
+          "title": "Inferido",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "valor",
+        "unidade",
+        "paginas",
+        "motivo",
+        "calculo"
+      ],
+      "title": "Medida",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "expansao": {
+      "$ref": "#/$defs/Medida"
+    },
+    "direta": {
+      "$ref": "#/$defs/Medida"
+    },
+    "parcerias": {
+      "$ref": "#/$defs/Medida"
+    },
+    "turmas": {
+      "$ref": "#/$defs/Medida"
+    },
+    "recursos_ept": {
+      "$ref": "#/$defs/Medida"
+    },
+    "natureza": {
+      "enum": [
+        "Piso",
+        "Orçamento",
+        "Programação",
+        "Destinação",
+        "Aplicação prevista"
+      ],
+      "title": "Natureza",
+      "type": "string"
+    },
+    "nota": {
+      "minLength": 1,
+      "title": "Nota",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expansao",
+    "direta",
+    "parcerias",
+    "turmas",
+    "recursos_ept",
+    "natureza",
+    "nota"
+  ],
+  "title": "Comparacao",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Objeto planos[].indicadores do Observatório EPT, exercício 2027."
+}
