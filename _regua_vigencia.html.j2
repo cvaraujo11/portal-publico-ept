@@ -1,0 +1,101 @@
+<div class="bloco-regua-normativa" id="regua-normativa">
+<section class="secao-regua-marcos" aria-labelledby="titulo-regua-marcos">
+<h3 id="titulo-regua-marcos">Régua de vigência e prazos de transição</h3>
+<p class="intro-regua">Datas calculadas a partir da publicação oficial em <strong>{{regua.datas.publicacao_br}}</strong> (<a href="{{url_leitor}}#art-75">Art. 75 · PDF p. 35</a>). Com JavaScript ativo, a contagem regressiva é atualizada pela data do seu dispositivo.</p>
+
+<ol class="lista-regua-marcos">
+{% for m in regua.marcos_calendario %}
+<li class="item-regua-marco" id="marco-{{m.id}}" data-marco-regua data-tipo-marco="{{m.tipo}}" data-inicio-iso="{{m.inicio_iso}}"{% if m.data_iso %} data-alvo-iso="{{m.data_iso}}"{% endif %}>
+<div class="coluna-data-marco">
+{% if m.data_iso %}
+<time class="data-marco-principal" datetime="{{m.data_iso}}">{{m.data_br}}</time>
+{% else %}
+<span class="data-marco-principal data-marco-textual">{{m.data_br}}</span>
+{% endif %}
+<span class="regra-marco-estatica">{{m.regra_calculo}}</span>
+<span class="selo-contagem-marco" hidden></span>
+<span class="contagem-marco-js" hidden></span>
+<div class="progresso-marco" hidden aria-hidden="true"><div class="progresso-marco-preenchimento"></div></div>
+</div>
+<div class="coluna-detalhe-marco">
+<div class="topo-detalhe-marco">
+<h4>{{m.titulo}}</h4>
+<a class="origem-marco" href="{{url_leitor}}#{{m.ancora}}">{{m.base_legal}} · PDF {{m.pagina_rotulo}} →</a>
+</div>
+<p>{{m.resumo}}</p>
+<p class="acao-marco"><strong>Na gestão:</strong> {{m.acao_gestao}}</p>
+</div>
+</li>
+{% endfor %}
+</ol>
+
+<div class="prazos-moveis-experimentais" aria-labelledby="titulo-prazos-experimentais">
+<h4 id="titulo-prazos-experimentais">Prazos móveis para cursos experimentais (<a href="{{url_leitor}}#art-47">Art. 47</a>)</h4>
+<div class="grade-prazos-experimentais">
+{% for pe in regua.prazos_experimentais %}
+<div class="card-prazo-experimental" id="marco-{{pe.id}}">
+<div class="topo-detalhe-marco">
+<strong class="prazo-experimental-rotulo">{{pe.prazo_rotulo}}</strong>
+<a class="origem-marco" href="{{url_leitor}}#{{pe.ancora}}">{{pe.base_legal}} · PDF {{pe.pagina_rotulo}} →</a>
+</div>
+<p class="titulo-experimental">{{pe.titulo}}</p>
+<p>{{pe.resumo}}</p>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<aside class="destaque-direito-adquirido" id="direito-adquirido" aria-labelledby="titulo-direito-adquirido">
+<div class="cabecalho-direito-adquirido">
+<span class="etiqueta-camada etiqueta-didatica">Leitura didática em destaque · prevalece o texto oficial no DOU</span>
+<h3 id="titulo-direito-adquirido">Direito adquirido dos estudantes matriculados × regras para cursos novos</h3>
+<p>A publicação em <strong>{{regua.direito_adquirido.data_corte_br}}</strong> separa duas situações jurídicas diferentes dentro da mesma escola ou rede: a regra de conclusão de quem já ingressou e o calendário de adaptação institucional do curso.</p>
+</div>
+
+<div class="colunas-direito-adquirido">
+<div class="painel-direito painel-protegidos">
+<h4>Quem já estava matriculado até {{regua.direito_adquirido.data_corte_br}}</h4>
+<ul>
+{% for item in regua.direito_adquirido.quem_ja_estava %}
+<li>
+<strong>{{item.publico}}:</strong> {{item.regra}}
+<a href="{{url_leitor}}#{{item.ancora}}">({{item.base_legal}} · PDF {{item.pagina_rotulo}})</a>
+</li>
+{% endfor %}
+</ul>
+</div>
+
+<div class="painel-direito painel-novos">
+<h4>Cursos novos, em tramitação e já autorizados em oferta</h4>
+<ul>
+{% for item in regua.direito_adquirido.cursos_novos_e_em_oferta %}
+<li>
+<strong>{{item.publico}}:</strong> {{item.regra}}
+<a href="{{url_leitor}}#{{item.ancora}}">({{item.base_legal}} · PDF {{item.pagina_rotulo}})</a>
+</li>
+{% endfor %}
+</ul>
+</div>
+</div>
+</aside>
+
+<section class="secao-revogacoes-norma" id="revogacoes-art-74" aria-labelledby="titulo-revogacoes-74">
+<div class="topo-detalhe-marco">
+<h3 id="titulo-revogacoes-74">Atos revogados em {{regua.datas.publicacao_br}}</h3>
+<a class="origem-marco" href="{{url_leitor}}#{{regua.artigo_revogacoes.ancora}}">{{regua.artigo_revogacoes.base_legal}} · PDF {{regua.artigo_revogacoes.pagina_rotulo}} →</a>
+</div>
+<ul class="lista-revogacoes">
+{% for rev in regua.revogacoes %}
+<li>
+<div class="linha-revogada">
+<a class="inciso-revogado" href="{{url_leitor}}#{{rev.ancora}}">Inciso {{rev.inciso}}</a>
+<strong>{{rev.norma_revogada}}</strong>
+<span class="pag-revogada">(PDF {{rev.pagina_rotulo}})</span>
+</div>
+<p>{{rev.observacao}}</p>
+</li>
+{% endfor %}
+</ul>
+</section>
+</div>

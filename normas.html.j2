@@ -10,31 +10,18 @@
 {% include '_aviso_oficial.html.j2' %}
 
 <section class="destaque-norma" aria-labelledby="titulo-dcn">
-<div class="meta-artigo"><span class="selo">DCN vigente</span> <time datetime="2026-11-11">11/11/2026</time></div>
+<div class="meta-artigo"><span class="selo">DCN vigente</span> <time datetime="{{norma.metadados.data_publicacao_iso}}">{{regua.datas.publicacao_br}}</time></div>
 <h2 id="titulo-dcn">{{norma.metadados.identificacao}}</h2>
-<p>Institui as Diretrizes Curriculares Nacionais para a Educação Profissional e Tecnológica. Publicada no {{norma.metadados.dou}}, a partir do {{norma.metadados.parecer_fundamento}}. São {{norma.metadados.total_capitulos}} capítulos e {{norma.metadados.total_artigos}} artigos ({{norma.metadados.total_paginas}} páginas físicas), em vigor desde {{norma.metadados.data_vigencia}}.</p>
-<p class="fontes-oficiais-norma"><a href="{{norma.metadados.url_oficial_dou}}" rel="noopener noreferrer" target="_blank">Edição oficial no DOU (11/11/2026)</a> · <a href="{{norma.metadados.url_oficial_mec}}" rel="noopener noreferrer" target="_blank">Texto oficial no portal do CNE/MEC</a> · <a href="{{norma.metadados.url_parecer_mec}}" rel="noopener noreferrer" target="_blank">Parecer CNE/CP nº 21/2026</a></p>
-<p class="acoes-destaque-norma"><a class="cta-leitor-norma" href="{{base}}normas/resolucao-cne-cp-2-2026/index.html">Abrir leitor dos 75 artigos (oficial × didático) →</a> <a class="cta-secundario-norma" href="{{base}}normas/resolucao-cne-cp-2-2026/glossario/index.html">Glossário interativo (29 verbetes + art. 48) →</a></p>
+<p>Institui as Diretrizes Curriculares Nacionais para a Educação Profissional e Tecnológica. Publicada no {{norma.metadados.dou}}, a partir do {{norma.metadados.parecer_fundamento}}. São {{norma.metadados.total_capitulos}} capítulos e {{norma.metadados.total_artigos}} artigos ({{norma.metadados.total_paginas}} páginas físicas), em vigor desde {{regua.datas.publicacao_br}}.</p>
+<p class="fontes-oficiais-norma"><a href="{{norma.metadados.url_oficial_dou}}" rel="noopener noreferrer" target="_blank">Edição oficial no DOU ({{regua.datas.publicacao_br}})</a> · <a href="{{norma.metadados.url_oficial_mec}}" rel="noopener noreferrer" target="_blank">Texto oficial no portal do CNE/MEC</a> · <a href="{{norma.metadados.url_parecer_mec}}" rel="noopener noreferrer" target="_blank">Parecer CNE/CP nº 21/2026</a></p>
+<p class="acoes-destaque-norma"><a class="cta-leitor-norma" href="{{base}}normas/resolucao-cne-cp-2-2026/index.html">Abrir leitor dos 75 artigos (oficial × didático) →</a> <a class="cta-secundario-norma" href="{{base}}normas/resolucao-cne-cp-2-2026/glossario/index.html">Glossário interativo (37 verbetes) →</a> <a class="cta-secundario-norma" href="{{base}}normas/resolucao-cne-cp-2-2026/vigencia/index.html">Página da régua de vigência →</a></p>
 
-<h3>Prazos legais para acompanhar</h3>
-<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de prazos da Resolução">
-<table class="tabela-prazos">
-<thead><tr><th scope="col">Marco</th><th scope="col">Data</th><th scope="col">Base legal</th></tr></thead>
-<tbody>
-<tr><td>Publicação e vigência</td><td><strong>11/11/2026</strong></td><td><a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-75">Art. 75</a></td></tr>
-<tr><td>Normas complementares dos sistemas de ensino (até 180 dias da publicação)</td><td><strong>10/05/2027</strong></td><td><a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-73">Art. 73</a></td></tr>
-<tr><td>Adequação de cursos técnicos e superiores de tecnologia em oferta (até 2 anos)</td><td><strong>11/11/2028</strong></td><td><a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-71">Art. 71 e parágrafo único</a></td></tr>
-<tr><td>Implantação definitiva das regras docentes do Capítulo XIII</td><td><strong>31/12/2030</strong></td><td><a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-72">Art. 72</a></td></tr>
-</tbody>
-</table>
-</div>
-
-<h3>Revogações (<a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-74">art. 74</a>)</h3>
-<p>As normas revogadas pela nova resolução estão listadas no <a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-74">art. 74, incisos I a V</a>, sem prejuízo da regra de conclusão garantida aos estudantes matriculados até 11/11/2026 pelo <a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html#art-71-par-unico">parágrafo único do art. 71</a>. A análise comentada está no <a href="{{base}}materias/resolucao-cne-cp-2-2026-prazos-e-transicao/index.html">estudo inicial de vigência e transição</a>.</p>
+{% set url_leitor = base ~ 'normas/resolucao-cne-cp-2-2026/index.html' %}
+{% include '_regua_vigencia.html.j2' %}
 
 <div class="aviso-andamento">
 <h3>O que já está disponível e o que vem na sequência</h3>
-<p>O <a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html">leitor navegável dos 75 artigos</a> e o <a href="{{base}}normas/resolucao-cne-cp-2-2026/glossario/index.html">glossário interativo dos 29 verbetes do art. 2º e 8 do art. 48</a> (com links de ocorrência nos artigos e comparações PPC × PPP × PPCP) já estão disponíveis. As próximas entregas acrescentam a régua visual de vigência e transição, as fichas didáticas de gestão com simulador de carga horária e o monitoramento estadual até 10/05/2027.</p>
+<p>O <a href="{{base}}normas/resolucao-cne-cp-2-2026/index.html">leitor navegável dos 75 artigos</a>, o <a href="{{base}}normas/resolucao-cne-cp-2-2026/glossario/index.html">glossário interativo</a> e a <a href="{{base}}normas/resolucao-cne-cp-2-2026/vigencia/index.html">régua de vigência, revogações e direito adquirido</a> já estão publicados. As próximas entregas acrescentam as fichas didáticas de gestão com simulador interativo de carga horária por formato e o monitoramento das normas complementares estaduais até {{regua.datas.normas_estaduais_br}}.</p>
 </div>
 </section>
 
@@ -48,5 +35,6 @@
 </section>
 </main>
 {% include '_rodape_geral.html.j2' %}
+<script src="{{base}}regua_vigencia.js"></script>
 </body>
 </html>

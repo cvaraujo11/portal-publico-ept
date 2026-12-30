@@ -55,11 +55,13 @@ def test_publicacao_limitada_ao_catalogo():
         "explorar.js",
         "leitor_norma.js",
         "glossario_norma.js",
+        "regua_vigencia.js",
         "fonte-rr-2027-p54.webp",
         "sobre/index.html",
         "normas/index.html",
         "normas/resolucao-cne-cp-2-2026/index.html",
         "normas/resolucao-cne-cp-2-2026/glossario/index.html",
+        "normas/resolucao-cne-cp-2-2026/vigencia/index.html",
         "noticias/index.html",
         "materias/index.html",
     }
@@ -414,7 +416,16 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
         "for (const f of process.argv.slice(1)) new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});"
     )
     r = subprocess.run(
-        [node, "-e", codigo, "portal.js", "explorar.js", "leitor_norma.js", "glossario_norma.js"],
+        [
+            node,
+            "-e",
+            codigo,
+            "portal.js",
+            "explorar.js",
+            "leitor_norma.js",
+            "glossario_norma.js",
+            "regua_vigencia.js",
+        ],
         cwd=BASE,
         capture_output=True,
         text=True,
@@ -631,3 +642,93 @@ def test_glossario_29_verbetes_ocorrencias_e_fidelidade_inline():
     ]
     blocos_literais_pdf = [b["texto"] for art in norma["artigos"] for b in art["blocos"]]
     assert paragrafos_leitor == blocos_literais_pdf
+
+
+def test_regua_vigencia_prazos_revogacoes_e_direito_adquirido():
+    import shutil
+    import subprocess
+
+    ext = runpy.run_path(str(BASE / "extrair_resolucao.py"))
+    pr_mod = runpy.run_path(str(BASE / "prazos_resolucao.py"))
+    norma = ext["carregar_leitor_norma"]()
+    regua = pr_mod["calcular_regua_resolucao"](norma)
+
+    assert regua["datas"] == {
+        "publicacao_iso": "2026-11-11",
+        "publicacao_br": "11/11/2026",
+        "normas_estaduais_iso": "2027-05-10",
+        "normas_estaduais_br": "10/05/2027",
+        "adequacao_cursos_iso": "2028-11-11",
+        "adequacao_cursos_br": "11/11/2028",
+        "transicao_docente_iso": "2030-12-31",
+        "transicao_docente_br": "31/12/2030",
+    }
+    assert date(2026, 11, 11) + timedelta(days=180) == date(2027, 5, 10)
+    assert [r["inciso"] for r in regua["revogacoes"]] == ["I", "II", "III", "IV", "V"]
+    assert len(regua["prazos_experimentais"]) == 2
+
+    # Fonte única: templates Jinja não trazem datas de transição digitadas manualmente
+    for tpl in ("normas.html.j2", "vigencia_norma.html.j2", "_regua_vigencia.html.j2"):
+        conteudo_tpl = (BASE / tpl).read_text(encoding="utf-8")
+        for data_fixa in ("10/05/2027", "11/11/2028", "31/12/2030"):
+            assert data_fixa not in conteudo_tpl, f"Data {data_fixa} digitada à mão em {tpl}"
+
+    html_leitor = (PUBLICO / "normas/resolucao-cne-cp-2-2026/index.html").read_text(encoding="utf-8")
+    ids_leitor = set(re.findall(r'(?<![-\w])id="([^"]+)"', html_leitor))
+
+    arq_vigencia = PUBLICO / "normas/resolucao-cne-cp-2-2026/vigencia/index.html"
+    assert arq_vigencia.is_file()
+    html_vigencia = arq_vigencia.read_text(encoding="utf-8")
+    html_normas = (PUBLICO / "normas/index.html").read_text(encoding="utf-8")
+
+    canonica = "https://portalept.terrasolta.eco.br/normas/resolucao-cne-cp-2-2026/vigencia/"
+    assert f'<link rel="canonical" href="{canonica}">' in html_vigencia
+
+    ancoras_esperadas = (
+        "art-75",
+        "art-70",
+        "art-73",
+        "art-71",
+        "art-71-par-unico",
+        "art-72",
+        "art-74",
+        "art-47-inc-iv",
+        "art-47-par-5",
+        "art-47-par-8",
+        "art-57-par-7",
+    )
+    for anc in ancoras_esperadas:
+        assert anc in ids_leitor
+        assert f"#{anc}" in html_vigencia
+        assert f"#{anc}" in html_normas
+
+    for doc in (html_vigencia, html_normas):
+        for data_br in ("11/11/2026", "10/05/2027", "11/11/2028", "31/12/2030"):
+            assert data_br in doc
+        assert "Direito adquirido dos estudantes matriculados" in doc
+        assert "Resolução CNE/CP nº 1, de 5 de janeiro de 2021" in doc
+        assert "PDF p. 35" in doc
+
+    ancoras_ref_vigencia = re.findall(r'href="\.\./index\.html#([^"]+)"', html_vigencia)
+    assert len(ancoras_ref_vigencia) >= 15
+    for anc in ancoras_ref_vigencia:
+        assert anc in ids_leitor
+
+    node = shutil.which("node")
+    if node:
+        script = (
+            "const assert=require('assert'),R=require('./regua_vigencia.js');"
+            "const vig=R.calcularEstadoMarco({tipo:'vigencia',inicioIso:'2026-11-11',alvoIso:'2026-11-11',hojeIso:'2026-12-30'});"
+            "assert.strictEqual(vig.estado,'em-vigor');"
+            "assert.ok(vig.texto.includes('49 dias'));"
+            "const p180=R.calcularEstadoMarco({tipo:'prazo',inicioIso:'2026-11-11',alvoIso:'2027-05-10',hojeIso:'2026-12-30'});"
+            "assert.strictEqual(p180.diasRestantes,131);"
+            "assert.strictEqual(p180.percentualDecorrido,27);"
+            "const hoje=R.calcularEstadoMarco({tipo:'prazo',inicioIso:'2026-11-11',alvoIso:'2027-05-10',hojeIso:'2027-05-10'});"
+            "assert.strictEqual(hoje.selo,'Vence hoje');"
+            "const enc=R.calcularEstadoMarco({tipo:'prazo',inicioIso:'2026-11-11',alvoIso:'2027-05-10',hojeIso:'2027-05-15'});"
+            "assert.strictEqual(enc.estado,'encerrado');"
+            "assert.ok(enc.texto.includes('5 dias'));"
+        )
+        proc = subprocess.run([node, "-e", script], cwd=BASE, capture_output=True, text=True, check=False)
+        assert proc.returncode == 0, proc.stderr

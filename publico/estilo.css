@@ -445,3 +445,58 @@ mark.destaque-busca{background:#fde047;color:#142951;padding:0 2px;border-radius
  .secao-comparacoes-glossario{padding:14px}
  .card-verbete{padding:14px}
 }
+
+/* Regua visual de vigencia, transicao, direito adquirido e revogacoes */
+.pagina-vigencia-norma{padding-bottom:36px}
+.bloco-regua-normativa{margin-top:22px;display:flex;flex-direction:column;gap:24px}
+.intro-regua{font-size:15px;margin-top:6px}
+.lista-regua-marcos{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:14px;position:relative}
+.item-regua-marco{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;background:#fbfdff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:16px 18px;align-items:start}
+.item-regua-marco[data-estado-marco="em-vigor"]{border-left-color:#15803d;background:#f8fdf9}
+.item-regua-marco[data-estado-marco="atencao"]{border-left-color:#d97706;background:#fffcf5}
+.item-regua-marco[data-estado-marco="encerrado"]{border-left-color:#64748b}
+.coluna-data-marco{display:flex;flex-direction:column;gap:5px;padding-right:14px;border-right:1px solid var(--line)}
+.data-marco-principal{font-size:21px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.data-marco-textual{font-size:16px;letter-spacing:-.2px}
+.regra-marco-estatica{font-size:12.5px;color:#475875;line-height:1.4}
+.selo-contagem-marco{align-self:flex-start;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:3px 9px;border-radius:999px;background:#e7efff;color:#1547b3;margin-top:3px}
+.item-regua-marco[data-estado-marco="em-vigor"] .selo-contagem-marco{background:#dcfce7;color:#166534}
+.item-regua-marco[data-estado-marco="atencao"] .selo-contagem-marco{background:#fef3c7;color:#92400e}
+.contagem-marco-js{font-size:13px;font-weight:700;color:#1e3a70}
+.progresso-marco{height:6px;background:#e2e8f4;border-radius:999px;overflow:hidden;margin-top:4px}
+.progresso-marco-preenchimento{height:100%;background:var(--blue);border-radius:999px}
+.item-regua-marco[data-estado-marco="em-vigor"] .progresso-marco-preenchimento{background:#16a34a}
+.topo-detalhe-marco{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.topo-detalhe-marco h4,.topo-detalhe-marco h3{margin:0;font-size:18px;color:var(--ink)}
+.origem-marco{font-size:13px;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+.coluna-detalhe-marco p{font-size:14.5px;margin-top:6px;color:#273756}
+.acao-marco{background:#f1f5fd;border-radius:8px;padding:8px 11px;font-size:13.5px}
+.prazos-moveis-experimentais{margin-top:18px;background:#f5f8ff;border:1px solid #d4e0f5;border-radius:12px;padding:15px 18px}
+.prazos-moveis-experimentais h4{margin:0 0 12px;font-size:16.5px;color:var(--ink)}
+.grade-prazos-experimentais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card-prazo-experimental{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.prazo-experimental-rotulo{color:var(--blue);font-size:14.5px}
+.titulo-experimental{font-weight:700;color:var(--ink);margin-top:6px;font-size:15px}
+.card-prazo-experimental p{font-size:13.5px;margin-top:4px}
+.destaque-direito-adquirido{background:#fff9ec;border:1px solid #f0d295;border-left:5px solid #c26a00;border-radius:12px;padding:18px 20px}
+.cabecalho-direito-adquirido h3{margin:6px 0;font-size:21px;color:#5c2d00}
+.cabecalho-direito-adquirido p{font-size:14.5px;color:#4a3012}
+.colunas-direito-adquirido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.painel-direito{background:#fffdf8;border:1px solid #efd5a1;border-radius:10px;padding:14px 16px}
+.painel-protegidos{border-top:4px solid #15803d}
+.painel-novos{border-top:4px solid var(--blue)}
+.painel-direito h4{margin:0 0 10px;font-size:16px;color:var(--ink)}
+.painel-direito ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px}
+.painel-direito li{font-size:14px;line-height:1.55;color:#27344d}
+.secao-revogacoes-norma{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.lista-revogacoes{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+.lista-revogacoes li{border-top:1px solid var(--line);padding-top:10px}
+.linha-revogada{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;font-size:14.5px}
+.inciso-revogado{background:#e8effe;color:#1546a6;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pag-revogada{font-size:12.5px;color:#536381}
+.lista-revogacoes p{font-size:13.5px;margin-top:4px;color:#475875}
+@media(max-width:820px){
+ .item-regua-marco{grid-template-columns:1fr;gap:10px}
+ .coluna-data-marco{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px}
+ .grade-prazos-experimentais,.colunas-direito-adquirido{grid-template-columns:1fr}
+}

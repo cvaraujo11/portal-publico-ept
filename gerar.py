@@ -566,6 +566,7 @@ def gerar():
     from checar_pii import verificar_diretorio, verificar_texto
     from extrair_resolucao import carregar_leitor_norma
     from glossario_resolucao import montar_glossario, preparar_destacador_inline
+    from prazos_resolucao import calcular_regua_resolucao
 
     destino = BASE / "publico"
     tmp = Path(tempfile.mkdtemp(prefix=".build-publico-", dir=BASE))
@@ -577,7 +578,14 @@ def gerar():
         dados = {"eventos": eventos(), "planos": planos(tmp)}
         detalhar(dados["planos"])
         dados["formas"] = formas(tmp)
-        for nome in ("estilo.css", "portal.js", "explorar.js", "leitor_norma.js", "glossario_norma.js"):
+        for nome in (
+            "estilo.css",
+            "portal.js",
+            "explorar.js",
+            "leitor_norma.js",
+            "glossario_norma.js",
+            "regua_vigencia.js",
+        ):
             shutil.copyfile(BASE / nome, tmp / nome)
         contexto_index = {
             **dados,
@@ -612,6 +620,7 @@ def gerar():
         materias = por_secao["materias"]
         norma_dcn = carregar_leitor_norma()
         glossario_dcn = montar_glossario(norma_dcn)
+        regua_dcn = calcular_regua_resolucao(norma_dcn)
         anotar_bloco_dcn = preparar_destacador_inline(glossario_dcn, url_glossario="glossario/index.html")
         pasta_normas = tmp / "normas"
         pasta_normas.mkdir(parents=True, exist_ok=True)
@@ -622,6 +631,7 @@ def gerar():
                 secao="normas",
                 materias=materias,
                 norma=norma_dcn,
+                regua=regua_dcn,
                 titulo_pagina="Normas em linguagem clara · Observatório EPT",
                 descricao_pagina=(
                     "Leitura orientada da Resolução CNE/CP nº 2/2026: vigência, revogações, "
@@ -664,6 +674,24 @@ def gerar():
                     "Resolução CNE/CP nº 2/2026, com artigos relacionados e comparações didáticas."
                 ),
                 url_canonica=f"{SITE}/normas/resolucao-cne-cp-2-2026/glossario/",
+            ),
+            encoding="utf-8",
+        )
+        pasta_vigencia = pasta_dcn / "vigencia"
+        pasta_vigencia.mkdir(parents=True, exist_ok=True)
+        (pasta_vigencia / "index.html").write_text(
+            ambiente.get_template("vigencia_norma.html.j2").render(
+                base="../../../",
+                local=False,
+                secao="normas",
+                norma=norma_dcn,
+                regua=regua_dcn,
+                titulo_pagina="Vigência, revogações e transição · Resolução CNE/CP nº 2/2026",
+                descricao_pagina=(
+                    "Régua de vigência, prazos legais de transição (10/05/2027, 11/11/2028 e 31/12/2030), "
+                    "direito adquirido dos estudantes matriculados e revogações da Resolução CNE/CP nº 2/2026."
+                ),
+                url_canonica=f"{SITE}/normas/resolucao-cne-cp-2-2026/vigencia/",
             ),
             encoding="utf-8",
         )
