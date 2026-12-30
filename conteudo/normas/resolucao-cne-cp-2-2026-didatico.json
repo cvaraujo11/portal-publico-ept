@@ -1,0 +1,456 @@
+{
+  "norma_id": "resolucao-cne-cp-2-2026",
+  "nota_curadoria": "Síntese didática autoral elaborada para estudo em gestão da EPT. Separada rigorosamente do texto oficial; prevalece sempre a publicação no DOU.",
+  "artigos": {
+    "1": {
+      "em_linguagem_clara": "Define que esta Resolução reúne as novas Diretrizes Curriculares Nacionais (DCNs) da EPT, organizada por eixos/áreas tecnológicas e itinerários formativos, articulada ao ensino médio (inclusive EJA), à educação superior e à formação continuada.",
+      "o_que_exige_na_gestao": "Alinhar regimentos, PPPs e novos PPCs à estrutura por eixos, áreas tecnológicas e itinerários formativos, substituindo referências gerais à antiga Resolução CNE/CP nº 1/2021.",
+      "prazo_e_responsavel": "Vigência desde 11/11/2026 (art. 75); cabe às redes, sistemas de ensino e instituições ofertantes de EPT.",
+      "exemplo_pratico": "Ao revisar o catálogo interno da rede estadual para 2027, vincular cada curso técnico ou de qualificação ao eixo, à área tecnológica e ao itinerário correspondente."
+    },
+    "2": {
+      "em_linguagem_clara": "Traz o vocabulário oficial da norma em 29 definições (incisos I a XXIX), diferenciando termos como PPC, PPP, PPCP, eixo e área tecnológica, prática profissional, estágio, certificação específica e verticalização.",
+      "o_que_exige_na_gestao": "Padronizar a terminologia nos editais, PPCs, históricos e regulamentos internos conforme os 29 conceitos legais, evitando confundir estágio com prática profissional ou PPC com PPP.",
+      "prazo_e_responsavel": "Aplicação imediata na redação de atos e projetos pedagógicos pelas equipes técnicas das redes e escolas.",
+      "exemplo_pratico": "Usar 'certificação específica' (inciso X) — e não 'terminalidade adaptada' informal — nos fluxos voltados a estudantes com deficiência ou TEA."
+    },
+    "3": {
+      "em_linguagem_clara": "Lista os 17 princípios basilares da EPT, como o trabalho como princípio educativo, articulação com arranjos produtivos locais, inclusão da educação especial, governança democrática e acompanhamento de egressos.",
+      "o_que_exige_na_gestao": "Explicitar esses princípios como critério orientador do PPP institucional e da estrutura mínima dos PPCs (exigência expressa do caput do art. 28).",
+      "prazo_e_responsavel": "Contínuo, na aprovação e revisão de PPPs e PPCs pelas instituições de ensino e conselhos estaduais.",
+      "exemplo_pratico": "Justificar a abertura de um curso técnico em Agroecologia demonstrando vínculo com o arranjo produtivo local (inciso IX) e previsão de escuta de egressos (inciso XVII)."
+    },
+    "4": {
+      "em_linguagem_clara": "Estabelece os 8 objetivos da EPT: formar profissionais com base científico-tecnológica e socioemocional, responder às demandas locais/regionais, promover equidade e aproximar teoria e prática (inclusive via estratégia dual).",
+      "o_que_exige_na_gestao": "Conectar metas de oferta, matrizes curriculares e ações afirmativas aos resultados esperados de inserção socioprodutiva e desenvolvimento territorial.",
+      "prazo_e_responsavel": "Permanente; responsabilidade compartilhada entre gestores de rede, coordenações de curso e parceiros do mundo do trabalho.",
+      "exemplo_pratico": "Incluir metas de ações afirmativas (inciso V) e parcerias com cooperativas ou empresas locais (inciso VIII) no plano de expansão da rede."
+    },
+    "5": {
+      "em_linguagem_clara": "Obriga todas as instituições de EPT a garantir acessibilidade física, digital, comunicacional e pedagógica, tecnologias assistivas, adaptações razoáveis e permanência ao público da educação especial.",
+      "o_que_exige_na_gestao": "Prever orçamento, recursos de tecnologia assistiva, protocolo de adaptações razoáveis e seção específica de acessibilidade em todo PPC (arts. 14, VIII, e 28, V).",
+      "prazo_e_responsavel": "Obrigação imediata e permanente das instituições ofertantes e mantenedoras.",
+      "exemplo_pratico": "Garantir leitor de tela no AVA, bancada acessível no laboratório de informática e plano de adaptações razoáveis antes do início das aulas."
+    },
+    "6": {
+      "em_linguagem_clara": "Determina que a organização da EPT articule arranjos produtivos locais, economias solidária/verde/circular/digital/do cuidado, metodologias ativas e tecnologias digitais, incluindo Inteligência Artificial sob diretrizes do CNE.",
+      "o_que_exige_na_gestao": "Incorporar tecnologias digitais e IA de forma regulada nos currículos, observando as diretrizes específicas do CNE (como a Resolução CNE/CP nº 1/2026) e normas do sistema de ensino.",
+      "prazo_e_responsavel": "Na atualização de PPCs pelas instituições, observadas as normas complementares dos sistemas de ensino.",
+      "exemplo_pratico": "Prever uso pedagógico supervisionado de ferramentas de IA em projetos de curso técnico, respeitando a vedação de avaliação automatizada para progressão (art. 38, § 9º)."
+    },
+    "7": {
+      "em_linguagem_clara": "Apresenta o mapa completo de cursos da EPT em três níveis: qualificação profissional (FIC), técnica de nível médio (técnico, qualificação técnica intermediária e pós-técnico) e superior tecnológica (CST, qualificação tecnológica, especialização, mestrado e doutorado profissional).",
+      "o_que_exige_na_gestao": "Classificar corretamente cada oferta institucional no nível correspondente e definir requisitos de acesso no PPC, com atenção a grupos vulnerabilizados e superação de desigualdades (§§ 1º e 4º).",
+      "prazo_e_responsavel": "No planejamento anual de oferta e aprovação de PPCs pelas redes e instituições credenciadas.",
+      "exemplo_pratico": "Estruturar um curso FIC aberto à comunidade (art. 42 da LDB) como porta de entrada articulada a um itinerário técnico da mesma área."
+    },
+    "8": {
+      "em_linguagem_clara": "Permite articular cursos de qualificação, técnicos e CSTs com programas de aprendizagem profissional, aproveitando horas práticas do aprendiz para o estágio obrigatório quando previsto no PPC.",
+      "o_que_exige_na_gestao": "Formalizar parcerias segundo a Lei da Aprendizagem e a Lei do Estágio (Lei nº 11.788/2008) e fixar no PPC critérios objetivos de aproveitamento e práticas supervisionadas.",
+      "prazo_e_responsavel": "Antes do cômputo das horas; cabe à instituição formadora formalizar o PPC e os termos de parceria.",
+      "exemplo_pratico": "Jovem aprendiz em manutenção eletromecânica aproveita horas práticas correlatas para abater parte do estágio obrigatório previsto no PPC do curso técnico."
+    },
+    "9": {
+      "em_linguagem_clara": "Exige que os cursos sejam organizados em itinerários formativos baseados no CNCT/CNCST, preferencialmente com saídas intermediárias certificadas e possibilidade de mobilidade horizontal, vertical e parcerias interinstitucionais.",
+      "o_que_exige_na_gestao": "Desenhar matrizes modulares ou com etapas de terminalidade ocupacional, pactuar acordos quando houver oferta compartilhada (§ 6º) e regrar o aproveitamento entre técnico e superior (§ 9º).",
+      "prazo_e_responsavel": "Na elaboração/adequação dos PPCs pelas instituições de EPT e de educação superior (até 11/11/2028 para cursos em oferta, art. 71).",
+      "exemplo_pratico": "Dividir o Técnico em Informática em módulos que concedem qualificação intermediária em Suporte e Manutenção ao fim do primeiro ano."
+    },
+    "10": {
+      "em_linguagem_clara": "Reforça que a EPT se articula tanto com a educação básica quanto com a graduação, permitindo avaliar, reconhecer e certificar saberes desenvolvidos no trabalho para continuar ou concluir estudos.",
+      "o_que_exige_na_gestao": "Manter fluxos institucionais de avaliação e reconhecimento de saberes integrados à progressão escolar e acadêmica (detalhados no Capítulo IX).",
+      "prazo_e_responsavel": "Contínuo, pelas instituições credenciadas segundo normas do respectivo sistema de ensino.",
+      "exemplo_pratico": "Trabalhador com experiência comprovada em obras civis passa por avaliação presencial para dispensa de unidades práticas no Técnico em Edificações."
+    },
+    "11": {
+      "em_linguagem_clara": "Vincula os cursos aos eixos e áreas tecnológicas, garantindo flexibilidade para adaptar itinerários ao contexto local e à capacidade real das redes públicas, privadas e comunitárias.",
+      "o_que_exige_na_gestao": "Cruzar a escolha de eixos/áreas com diagnóstico territorial e capacidade instalada (laboratórios e docentes) antes de propor novas turmas.",
+      "prazo_e_responsavel": "No planejamento de expansão de oferta pelas secretarias, redes e unidades escolares.",
+      "exemplo_pratico": "Priorizar cursos do eixo Recursos Naturais ou Produção Alimentícia em municípios onde o diagnóstico estadual aponta vocação agroindustrial e laboratórios disponíveis."
+    },
+    "12": {
+      "em_linguagem_clara": "Atribui ao MEC a atualização do CNCT e do CNCST em plataforma digital dinâmica: a revisão estrutural passa pelo CNE, e ajustes básicos ficam a cargo da SETEC/MEC com registro de data; ressalva cursos experimentais (Cap. XI).",
+      "o_que_exige_na_gestao": "Consultar sempre a versão vigente do CNCT/CNCST (e CBO/QBQ) ao criar ou revisar cursos, verificando datas de atualização na plataforma do MEC.",
+      "prazo_e_responsavel": "MEC/SETEC e CNE na manutenção nacional; instituições de ensino na conformidade de seus PPCs.",
+      "exemplo_pratico": "Conferir denominação, carga horária mínima e infraestrutura exigida no CNCT atualizado antes de submeter novo curso técnico ao conselho estadual."
+    },
+    "13": {
+      "em_linguagem_clara": "Regula os cursos de qualificação profissional (FIC): têm duração flexível e, em regra, dispensam autorização, mas exigem cadastro obrigatório no Sistec quando ofertados por escola credenciada com 160h ou mais, em políticas públicas ou com exigência legal/conselho profissional.",
+      "o_que_exige_na_gestao": "Verificar se a qualificação atinge ≥ 160h, integra política pública (ex.: programas fomentados) ou profissão regulada para cumprir o cadastramento obrigatório no Sistec.",
+      "prazo_e_responsavel": "A cada oferta, pela secretaria escolar/registro acadêmico da instituição credenciada, observadas regras do sistema de ensino.",
+      "exemplo_pratico": "Curso FIC de Eletricista Instalador com 200h ofertado por centro estadual de EPT deve ter PPC próprio e registro obrigatório de ciclo no Sistec."
+    },
+    "14": {
+      "em_linguagem_clara": "Lista os 11 elementos obrigatórios do PPC dos cursos de qualificação profissional sujeitos a cadastro no Sistec (do objetivo e frequência mínima até acessibilidade, laboratórios, perfil docente/instrutor e certificado).",
+      "o_que_exige_na_gestao": "Adotar modelo padronizado de PPC para cursos FIC cadastráveis contendo todos os incisos I a XI antes de abrir matrículas no Sistec.",
+      "prazo_e_responsavel": "Prévio ao cadastramento no Sistec; coordenação pedagógica da instituição ofertante.",
+      "exemplo_pratico": "Revisar minuta de curso FIC de 180h para incluir percentual mínimo de frequência (inciso III) e perfil de instrutores/mediadores (inciso X)."
+    },
+    "15": {
+      "em_linguagem_clara": "Permite desenhar cursos de qualificação profissional como degraus de um itinerário formativo, facilitando o aproveitamento posterior em cursos técnicos.",
+      "o_que_exige_na_gestao": "Alinhar ementas e cargas horárias dos cursos FIC aos módulos dos cursos técnicos da rede e definir critérios claros de aproveitamento na instituição receptora.",
+      "prazo_e_responsavel": "Contínuo, pelas equipes de currículo das redes e instituições receptoras.",
+      "exemplo_pratico": "Concluinte de dois cursos FIC alinhados ao eixo Gestão e Negócios aproveita créditos ao ingressar no Técnico em Administração."
+    },
+    "16": {
+      "em_linguagem_clara": "Autoriza ofertar qualificação profissional articulada à EJA (art. 37 da LDB), adaptada à rotina e às necessidades de jovens e adultos trabalhadores.",
+      "o_que_exige_na_gestao": "Ajustar horários, metodologias e apoios de permanência à realidade do estudante trabalhador na EJA integrada ou concomitante à qualificação.",
+      "prazo_e_responsavel": "No planejamento da oferta de EJA pelas redes públicas e instituições ofertantes.",
+      "exemplo_pratico": "Ofertar EJA do ensino fundamental articulada à qualificação profissional noturna com acolhimento e calendário compatível com turnos de trabalho."
+    },
+    "17": {
+      "em_linguagem_clara": "Delimita as três ofertas da EPTNM: curso técnico, qualificação técnica intermediária (mínimo de 20% da CH do curso no CNCT, exigindo fundamental completo) e especialização pós-técnica (para técnicos e, por compatibilidade, graduados).",
+      "o_que_exige_na_gestao": "Garantir que toda saída intermediária tenha ao menos 20% da carga horária do CNCT (e PPC próprio/autorização se voltada a política pública, § 4º) e validar compatibilidade de graduados no pós-técnico.",
+      "prazo_e_responsavel": "Na modelagem curricular e análise de ingresso pela instituição ofertante credenciada.",
+      "exemplo_pratico": "Em um curso técnico de 1.200h no CNCT, qualquer certificação intermediária de qualificação técnica precisa somar pelo menos 240h."
+    },
+    "18": {
+      "em_linguagem_clara": "Define as formas do curso técnico: articulada ao ensino médio — integrada (matrícula única), concomitante (matrículas distintas) e concomitante intercomplementar (parceria com projeto pedagógico unificado) — e subsequente (pós-médio).",
+      "o_que_exige_na_gestao": "Formalizar acordo interinstitucional e projeto unificado na concomitância intercomplementar, incluir vivências práticas no itinerário técnico do ensino médio (§ 3º) e prever recomposição da base geral quando diagnosticada (§ 4º).",
+      "prazo_e_responsavel": "Antes do início da oferta; secretarias de educação, instituições parceiras e direção escolar.",
+      "exemplo_pratico": "Rede estadual e instituto federal firmam acordo de concomitância intercomplementar mantendo matrículas distintas, projeto pedagógico unificado e autonomia de cada ente."
+    },
+    "19": {
+      "em_linguagem_clara": "Determina que nenhum curso técnico pode ser ofertado, em qualquer forma, sem prévio credenciamento da instituição e autorização do curso pelo órgão competente do sistema de ensino.",
+      "o_que_exige_na_gestao": "Conferir atos vigentes de credenciamento da unidade escolar e de autorização específica do curso antes de publicar edital de matrícula.",
+      "prazo_e_responsavel": "Obrigatoriamente antes do início da oferta; mantenedora, direção da unidade e conselho/órgão regulador do sistema de ensino.",
+      "exemplo_pratico": "Ao expandir um curso técnico para uma nova escola estadual, protocolar e obter o ato autorizativo daquela unidade antes da abertura das turmas."
+    },
+    "20": {
+      "em_linguagem_clara": "Restringe a oferta de especialização técnica (pós-técnico) a instituições credenciadas que já possuam curso técnico autorizado no mesmo eixo tecnológico.",
+      "o_que_exige_na_gestao": "Verificar se a escola tem curso técnico autorizado ativo no eixo correspondente antes de propor uma especialização pós-técnica.",
+      "prazo_e_responsavel": "Prévio à criação do pós-técnico; instituição credenciada e órgão supervisor.",
+      "exemplo_pratico": "Escola com Técnico em Enfermagem autorizado (eixo Ambiente e Saúde) pode ofertar pós-técnico em Instrumentação Cirúrgica, mas não pós-técnico no eixo Informação e Comunicação sem curso técnico autorizado nesse eixo."
+    },
+    "21": {
+      "em_linguagem_clara": "Obriga o cadastramento no Sistec tanto das qualificações profissionais técnicas quanto das especializações técnicas (pós-técnico).",
+      "o_que_exige_na_gestao": "Incluir ciclos de qualificações técnicas e pós-técnicos na rotina de registro do Sistec, observando os prazos da regulamentação específica.",
+      "prazo_e_responsavel": "Nos prazos regulamentares do Sistec; setor de registro escolar da instituição ofertante.",
+      "exemplo_pratico": "Cadastrar no Sistec a turma de especialização pós-técnica logo na abertura do ciclo letivo para viabilizar conferência nacional dos certificados."
+    },
+    "22": {
+      "em_linguagem_clara": "Reúne 11 diretrizes para organizar cursos técnicos: base tecnológica atualizada (incluindo IA), competências socioemocionais, arranjos produtivos locais, cidadania fiscal, direitos humanos e atualização apoiada em egressos e no Sinaept.",
+      "o_que_exige_na_gestao": "Usar os 11 incisos como roteiro de revisão periódica de matrizes e ementas, documentando o uso de dados de egressos, avaliação interna e Sinaept (inciso VII).",
+      "prazo_e_responsavel": "Na criação e nas revisões periódicas de PPC pelas coordenações de curso e núcleos pedagógicos.",
+      "exemplo_pratico": "Atualizar ementas de Técnico em Contabilidade incorporando cidadania fiscal (inciso VIII), ferramentas digitais/IA (inciso V) e retorno dos egressos."
+    },
+    "23": {
+      "em_linguagem_clara": "Garante autonomia pedagógica e pluralismo de ideias à instituição (pública, privada ou comunitária) para definir o currículo no PPC, respeitados esta Resolução, o CNCT e as normas do sistema de ensino.",
+      "o_que_exige_na_gestao": "Exercer a autonomia curricular documentando no PPC a aderência aos mínimos do CNCT e às normas complementares do conselho estadual.",
+      "prazo_e_responsavel": "Permanente; colegiados de curso e gestão pedagógica de cada instituição.",
+      "exemplo_pratico": "Adotar organização curricular por projetos integradores na rede estadual, preservando integralmente o perfil e a carga horária mínima do CNCT."
+    },
+    "24": {
+      "em_linguagem_clara": "Vincula o currículo à entrega efetiva do perfil profissional de conclusão e exige, nas profissões regulamentadas, que o perfil cubra as atribuições previstas em lei para registro e exercício profissional.",
+      "o_que_exige_na_gestao": "Cruzar o perfil de conclusão do PPC com a lei e as resoluções do conselho profissional correspondente (ex.: CFT, Coren, CFTA) sempre que a profissão for regulamentada.",
+      "prazo_e_responsavel": "Antes de aprovar ou alterar o PPC; coordenação de curso e assessoria técnico-pedagógica.",
+      "exemplo_pratico": "Conferir se as competências e cargas práticas do Técnico em Eletrotécnica atendem às atribuições exigidas para registro no conselho profissional."
+    },
+    "25": {
+      "em_linguagem_clara": "Prevê a oferta de EPT articulada à EJA no ensino médio (art. 37, § 3º, da LDB), garantindo condições reais de acesso e permanência para estudantes trabalhadores.",
+      "o_que_exige_na_gestao": "Organizar turmas, tempos formativos e apoio pedagógico compatíveis com trabalhadores jovens e adultos, observando a carga horária específica do art. 30.",
+      "prazo_e_responsavel": "No planejamento de oferta da EJA técnica pelas secretarias e instituições ofertantes.",
+      "exemplo_pratico": "Estruturar curso técnico integrado à EJA com aproveitamento de saberes do trabalho e organização modular que evite evasão por conflito de jornada."
+    },
+    "26": {
+      "em_linguagem_clara": "Elenca 12 premissas de planejamento do PPC técnico: coerência com o PPP, estratégia dual com parcerias formalizadas, formato do Cap. XII, metodologias ativas/IA, viabilidade física/financeira/docente e acompanhamento de egressos por ao menos 2 anos.",
+      "o_que_exige_na_gestao": "Validar viabilidade orçamentária, laboratorial e de pessoal habilitado (inciso XI) e instituir acompanhamento de egressos por no mínimo 2 anos antes de aprovar o PPC.",
+      "prazo_e_responsavel": "Na elaboração do PPC (e até 11/11/2028 para adequação dos cursos em oferta); gestão institucional e coordenação pedagógica.",
+      "exemplo_pratico": "Anexar ao processo de aprovação do PPC os termos de parceria para prática/estágio e o plano bienal de pesquisa com egressos."
+    },
+    "27": {
+      "em_linguagem_clara": "Condiciona a autorização de cursos técnicos à comprovação de pertinência social e aderência às demandas socioeconômicas, tecnológicas e ambientais locais e regionais.",
+      "o_que_exige_na_gestao": "Fundamentar todo pedido de autorização com dados territoriais, socioeconômicos e ambientais da região atendida.",
+      "prazo_e_responsavel": "No protocolo do pedido de autorização junto ao conselho ou órgão regulador do sistema de ensino.",
+      "exemplo_pratico": "Instruir a justificativa do PPC com indicadores regionais de emprego, cadeias produtivas do território de identidade e demanda estudantil local."
+    },
+    "28": {
+      "em_linguagem_clara": "É o checklist central do PPC técnico: fixa 18 itens obrigatórios (incisos I a XVIII) e regras de matriz, até 30% não presencial em curso presencial concomitante/subsequente (§ 2º), infraestrutura comprovada (§ 3º) e acompanhamento de egressos por 2 anos sob LGPD (§ 4º).",
+      "o_que_exige_na_gestao": "Conferir item a item os 18 incisos e os §§ 1º a 4º no PPC: separar CH presencial e não presencial, indicar frequência mínima, bibliografia, estágio presencial quando exigido, parcerias de infraestrutura e governança LGPD dos dados de egressos.",
+      "prazo_e_responsavel": "Obrigatório para novos PPCs desde 11/11/2026 e até 11/11/2028 para cursos em oferta (art. 71); instituição ofertante e órgão aprovador.",
+      "exemplo_pratico": "Em curso técnico subsequente presencial de 1.000h, prever no PPC 750h presenciais e 250h síncronas/assíncronas mediadas por professor (dentro do teto de 30% do § 2º)."
+    },
+    "29": {
+      "em_linguagem_clara": "Fixa os pisos de carga horária da EPTNM: 800h, 1.000h ou 1.200h conforme o CNCT; mínimo de 3.000h no integrado e no concomitante intercomplementar (admitindo até 300h simultâneas com integração real à BNCC); e mínimo de 25% do CNCT para pós-técnico.",
+      "o_que_exige_na_gestao": "Verificar o fechamento matemático das matrizes: proibir dupla contagem meramente formal nas 300h simultâneas (§ 3º) e respeitar os pisos de 20% (qualificação técnica) e 25% (pós-técnico).",
+      "prazo_e_responsavel": "Na aprovação e adequação de matrizes curriculares pelas redes e conselhos de educação (transição até 11/11/2028).",
+      "exemplo_pratico": "Curso técnico de 1.200h integrado ao ensino médio fecha 3.000h totais usando 200h de projetos interdisciplinares BNCC + competências técnicas documentadas no PPC; um pós-técnico derivado terá ao menos 300h (25%)."
+    },
+    "30": {
+      "em_linguagem_clara": "Define a carga horária da EJA de ensino médio articulada à EPT: mínimo de 1.200h de formação geral básica somadas à qualificação técnica ou às 800/1.000/1.200h da habilitação técnica do CNCT, permitindo até 300h simultâneas integradas.",
+      "o_que_exige_na_gestao": "Montar matriz integrada da EJA-EPT respeitando as 1.200h mínimas de formação geral e documentando a correlação real BNCC × formação técnica caso utilize até 300h simultâneas.",
+      "prazo_e_responsavel": "Na oferta e adequação de matrizes de EJA articulada à EPT pelas redes e conselhos estaduais.",
+      "exemplo_pratico": "Técnico de 800h integrado à EJA de ensino médio (1.200h de FGB) com 200h integradas simultâneas totaliza 1.800h efetivas no percurso do estudante."
+    },
+    "31": {
+      "em_linguagem_clara": "Autoriza ofertar cursos de atualização e aperfeiçoamento na perspectiva da formação continuada sob diferentes formatos de organização, inclusive diretamente em ambientes de trabalho.",
+      "o_que_exige_na_gestao": "Estruturar ações rápidas de atualização tecnológica em parceria com setores produtivos ou órgãos públicos, vinculadas a perfis profissionais.",
+      "prazo_e_responsavel": "Contínuo; instituições ofertantes de EPT e parceiros do mundo do trabalho.",
+      "exemplo_pratico": "Ofertar curso de atualização de 60h em automação e eficiência energética dentro de planta industrial parceira para técnicos já formados."
+    },
+    "32": {
+      "em_linguagem_clara": "Lista a abrangência da EPT de nível superior: Curso Superior de Tecnologia (CST), qualificação tecnológica intermediária, especialização tecnológica (lato sensu), mestrado profissional e doutorado profissional, sujeitos às normas da educação superior.",
+      "o_que_exige_na_gestao": "Observar cumulativamente estas DCNs e a regulação federal/estadual específica da educação superior e da pós-graduação (MEC/SERES/Capes).",
+      "prazo_e_responsavel": "Contínuo; Instituições de Educação Superior (IES) ofertantes de EPT.",
+      "exemplo_pratico": "Instituto Federal ou faculdade tecnológica estrutura itinerário verticalizado conectando CST, especialização lato sensu e mestrado profissional no mesmo eixo."
+    },
+    "33": {
+      "em_linguagem_clara": "Define 12 diretrizes obrigatórias para os Cursos Superiores de Tecnologia, destacando produção/inovação aplicada, avaliação de impactos (inclusive de IA), metodologias ativas com problemas reais, cidadania fiscal e direitos humanos.",
+      "o_que_exige_na_gestao": "Revisar os PPCs dos CSTs para garantir projetos aplicados ao mundo do trabalho (inciso IV) e análise crítica de impactos tecnológicos, sociais e ambientais (inciso III).",
+      "prazo_e_responsavel": "Na criação e adequação de CSTs pelas IES (transição de até 2 anos até 11/11/2028, art. 71).",
+      "exemplo_pratico": "Incluir projeto integrador semestral com demandas reais de organizações locais e avaliação ética/ambiental de soluções com IA no CST em Análise e Desenvolvimento de Sistemas."
+    },
+    "34": {
+      "em_linguagem_clara": "Permite organizar CSTs em módulos com certificação intermediária de qualificação tecnológica (com perfil no histórico) e incluir aprendizagem profissional para estudantes de até 24 anos.",
+      "o_que_exige_na_gestao": "Definir no PPC quais módulos geram certificado intermediário, registrar o perfil correspondente no histórico escolar (§ 3º) e regrar eventual articulação com aprendizagem.",
+      "prazo_e_responsavel": "Na estruturação do PPC e emissão acadêmica pelas IES ofertantes.",
+      "exemplo_pratico": "Estudante de 21 anos conclui o primeiro ano modular do CST em Logística e recebe certificado de qualificação tecnológica acompanhado de histórico com o perfil do módulo."
+    },
+    "35": {
+      "em_linguagem_clara": "Submete os PPCs de CST à regulação superior e ao CNCST: fixa mínimo de 20% da CH do CNCST para qualificação tecnológica intermediária (exigindo ensino médio completo) e exige que a pós lato sensu tecnológica corresponda a ao menos um CST regular da IES no eixo/área.",
+      "o_que_exige_na_gestao": "Respeitar o piso de 20% nas saídas intermediárias de CST e só criar especialização profissional tecnológica lato sensu onde a IES mantiver oferta regular de CST correlato (§ 3º).",
+      "prazo_e_responsavel": "Na aprovação de PPCs pelos colegiados superiores das IES e órgãos reguladores.",
+      "exemplo_pratico": "Em um CST de 2.400h no CNCST, a certificação intermediária exige no mínimo 480h, e a IES pode ofertar especialização tecnológica vinculada à mesma área."
+    },
+    "36": {
+      "em_linguagem_clara": "Torna a prática profissional supervisionada obrigatória dentro da carga horária mínima de todos os cursos técnicos e CSTs, em laboratórios, oficinas ou parceiros, com acessibilidade plena.",
+      "o_que_exige_na_gestao": "Incluir a prática profissional dentro da carga horária mínima do curso (transversal ou em disciplinas próprias), sem confundi-la com o estágio (que é acrescido por fora da CH mínima).",
+      "prazo_e_responsavel": "Obrigatório em todo PPC técnico e tecnológico; coordenação de curso e direção de ensino.",
+      "exemplo_pratico": "Em um curso técnico de 1.200h sem estágio obrigatório, reservar horas internas de laboratório e projetos práticos supervisionados compondo as próprias 1.200h."
+    },
+    "37": {
+      "em_linguagem_clara": "Regula o estágio profissional supervisionado: ocorre no ambiente de trabalho, soma-se por fora da carga horária mínima do CNCT/CNCST, exige orientador da escola + supervisor da concedente + relatório crítico e, quando obrigatório na EPTNM, não pode passar de 1/3 da CH mínima do CNCT.",
+      "o_que_exige_na_gestao": "Separar a CH de estágio da CH mínima do curso, limitar o estágio obrigatório na EPTNM a no máximo 1/3 do piso do CNCT (§ 6º), designar professor orientador e exigir acessibilidade da concedente (§ 7º).",
+      "prazo_e_responsavel": "No PPC e na celebração de cada termo de compromisso de estágio; escola ofertante e parte concedente.",
+      "exemplo_pratico": "Para habilitação técnica com mínimo de 1.200h no CNCT, o estágio obrigatório é somado às 1.200h e não pode ultrapassar 400h (1/3 de 1.200h)."
+    },
+    "38": {
+      "em_linguagem_clara": "Define regras da avaliação da aprendizagem: contínua, com prevalência qualitativa, recomposição ao longo do curso, acessibilidade/AEE sem reduzir expectativas prévias, avaliação presencial obrigatória em unidades EaD (§ 8º) e proibição de avaliação automatizada para progressão (§ 9º).",
+      "o_que_exige_na_gestao": "Explicitar critérios e recuperação no PPC, garantir provas presenciais em qualquer unidade curricular parcial ou totalmente EaD e manter supervisão humana com direito a contestação (proibindo reprovação/aprovação 100% automatizada por IA/sistema).",
+      "prazo_e_responsavel": "Aplicação imediata nos regimentos, PPCs e plataformas digitais; docentes, coordenação pedagógica e gestão de EaD.",
+      "exemplo_pratico": "Mesmo usando exercícios corrigidos automaticamente no AVA para treino, a avaliação que decide progressão em disciplina EaD é aplicada presencialmente e revisada por professor, com prazo de recurso."
+    },
+    "39": {
+      "em_linguagem_clara": "Trata da avaliação institucional e sistêmica da EPT voltada à melhoria da oferta, permanência e inserção de egressos, determinando cooperação das redes com o MEC e o Inep no âmbito do Sinaept.",
+      "o_que_exige_na_gestao": "Organizar fluxos internos de coleta de evidências (permanência, conclusão, egressos) e cooperar com os ciclos avaliativos nacionais do MEC/Inep (Sinaept).",
+      "prazo_e_responsavel": "Contínuo, conforme calendário da legislação própria do Sinaept; redes, sistemas e instituições de ensino.",
+      "exemplo_pratico": "Designar ponto focal institucional para consolidar dados de infraestrutura, permanência e conclusão solicitados nos instrumentos do Sinaept."
+    },
+    "40": {
+      "em_linguagem_clara": "Estabelece que a avaliação nacional de conhecimentos e habilidades práticas da EPT (Sinaept) é coordenada pelo MEC via Inep, com uso prioritariamente diagnóstico e formativo, podendo subsidiar supervisão e respeitando a proteção de dados pessoais.",
+      "o_que_exige_na_gestao": "Usar as devolutivas do Sinaept para revisar planejamento pedagógico sem substituir a avaliação escolar do aluno, garantindo conformidade com a LGPD na divulgação de resultados.",
+      "prazo_e_responsavel": "A cada ciclo do Sinaept; MEC/Inep na coordenação e gestores escolares/estaduais no uso pedagógico dos resultados.",
+      "exemplo_pratico": "Reunir o colegiado docente para analisar o boletim diagnóstico do Sinaept e reforçar práticas laboratoriais nos eixos com menor desempenho, sem expor dados individuais."
+    },
+    "41": {
+      "em_linguagem_clara": "Determina que a avaliação dos Cursos Superiores de Tecnologia segue a legislação própria da educação superior (Sinaes).",
+      "o_que_exige_na_gestao": "Manter os CSTs alinhados aos instrumentos e ciclos avaliativos da educação superior (Enade, visitas in loco, CPA).",
+      "prazo_e_responsavel": "Permanente, conforme calendário do Sinaes/Inep; Comissões Próprias de Avaliação (CPA) e coordenações de CST.",
+      "exemplo_pratico": "Articular relatórios da CPA da instituição com as revisões de PPC dos Cursos Superiores de Tecnologia."
+    },
+    "42": {
+      "em_linguagem_clara": "Regula o aproveitamento de estudos e experiências anteriores (cursos FIC, módulos técnicos/CST, outros cursos ou experiência no trabalho), exigindo avaliação individual e presencial do estudante nos casos dos incisos I, III e IV, com guarda documental.",
+      "o_que_exige_na_gestao": "Definir no PPC os instrumentos formais de avaliação individual e presencial de competências e arquivar toda a documentação comprobatória para supervisão do sistema de ensino.",
+      "prazo_e_responsavel": "Quando solicitado pelo estudante, conforme calendário acadêmico; comissão docente designada e secretaria escolar.",
+      "exemplo_pratico": "Aplicar prova prática presencial registrada em ata e arquivar portfólio de estudante oriundo de curso FIC antes de dispensar unidade curricular técnica."
+    },
+    "43": {
+      "em_linguagem_clara": "Disciplina a certificação profissional formal de saberes: exige instituição credenciada para esse fim, PPCP com 7 itens, avaliação individual e presencial, acessibilidade, vedação em cursos experimentais e ciclo mínimo no Sistec de 1 mês (qualificação) ou 3 meses (técnico).",
+      "o_que_exige_na_gestao": "Obter credenciamento específico, aprovar o PPCP e respeitar rigorosamente a trava temporal no Sistec (mínimo de 1 mês para certificado de qualificação e 3 meses para diploma técnico, §§ 2º e 3º).",
+      "prazo_e_responsavel": "Mínimo de 1 mês (qualificação) ou 3 meses (técnico) contados da inserção da matrícula no Sistec; instituições certificadoras credenciadas e órgãos reguladores.",
+      "exemplo_pratico": "Eletricista experiente ingressa em processo de certificação técnica: a instituição credenciada abre matrícula no Sistec, realiza banca prática presencial e só emite código autenticador/diploma após cumpridos ao menos 3 meses no ciclo."
+    },
+    "44": {
+      "em_linguagem_clara": "Define quem recebe diploma (concluintes de técnico — exigindo ensino médio concluído — e de CST) e quem recebe certificado (qualificações, saídas intermediárias, pós-técnico, lato sensu), além da certificação específica excepcional para público da educação especial (Pneei).",
+      "o_que_exige_na_gestao": "Conferir conclusão do ensino médio antes de expedir diploma técnico (§ 3º) e, na certificação específica (§§ 5º–6º), comprovar que todos os apoios, AEE, tecnologia assistiva e adaptações razoáveis foram previamente assegurados.",
+      "prazo_e_responsavel": "Na conclusão de etapa ou curso; secretaria acadêmica, equipe multiprofissional/AEE e direção institucional.",
+      "exemplo_pratico": "Estudante de curso técnico concomitante que conclui os módulos técnicos no 2º ano do ensino médio recebe certificado intermediário aplicável, mas aguarda o certificado do ensino médio para receber o diploma técnico."
+    },
+    "45": {
+      "em_linguagem_clara": "Detalha regras formais de diplomas, certificados e históricos: flexão de gênero, código autenticador e trava digital no Sistec (Res. CNE/CP nº 2/2025), emissão pela escola de EPT na intercomplementar e formato não discriminatório da certificação específica (§ 8º).",
+      "o_que_exige_na_gestao": "Emitir diplomas técnicos exclusivamente com código autenticador do Sistec e trava digital, detalhar perfil/CH/estágio nos históricos e, na certificação específica, manter frente idêntica e listar no verso apenas o que foi desenvolvido, sem citar deficiência ou lacunas.",
+      "prazo_e_responsavel": "Em toda expedição documental; setor de registro e expedição de diplomas das instituições ofertantes.",
+      "exemplo_pratico": "Conferir modelo de certificação específica para garantir frente igual ao curso regular, flexão 'Técnica em...' e verso descrevendo somente competências efetivamente desenvolvidas."
+    },
+    "46": {
+      "em_linguagem_clara": "Regula a revalidação de diplomas estrangeiros: para CST segue a Plataforma Carolina Bori; para técnico segue norma específica do CNE e, até sua edição, é feita por instituições credenciadas com oferta comprovada no mesmo eixo/área.",
+      "o_que_exige_na_gestao": "Orientar portadores de diploma superior tecnológico à Plataforma Carolina Bori e, no nível técnico, verificar credenciamento e oferta ativa no eixo/área antes de instaurar banca de revalidação.",
+      "prazo_e_responsavel": "Regra transitória imediata para nível técnico até regulamentação específica do CNE; instituições e redes credenciadas.",
+      "exemplo_pratico": "Rede pública credenciada que oferta Técnico em Mecânica analisa pedido de revalidação de diploma técnico equivalente obtido no exterior."
+    },
+    "47": {
+      "em_linguagem_clara": "Permite ofertar cursos técnicos e CSTs experimentais (fora do CNCT/CNCST), exigindo autorização prévia, aviso em página oficial, cadastro no Sistec, pedido de reconhecimento em até 1 ano após a 1ª turma, registro do ato no Sistec em até 60 dias e proteção dos matriculados caso não entre no Catálogo.",
+      "o_que_exige_na_gestao": "Checar antes se o curso já não consta em Tabela de Convergência/Submissão (§ 1º), publicar página oficial informando o caráter experimental, controlar os prazos de 1 ano e 60 dias e suspender novas matrículas se o MEC negar inclusão no Catálogo (§ 8º).",
+      "prazo_e_responsavel": "Reconhecimento em até 1 ano após conclusão da 1ª turma (inciso IV) e inserção no Sistec em até 60 dias da publicação do ato (§ 5º); instituição ofertante, sistema de ensino e MEC.",
+      "exemplo_pratico": "Concluída a 1ª turma de um curso técnico experimental em Hidrogênio Verde em dezembro de 2027, a instituição protocola o reconhecimento até dezembro de 2028 e lança o ato no Sistec em até 60 dias após publicado."
+    },
+    "48": {
+      "em_linguagem_clara": "Define 8 conceitos operacionais dos formatos de oferta: EaD, presencial, síncrona, síncrona mediada (máx. 70 estudantes por professor/mediador + frequência), assíncrona, Polo EaD, mediador pedagógico (graduado na área) e educação mediada por tecnologia (que não é EaD).",
+      "o_que_exige_na_gestao": "Respeitar o teto de 70 estudantes com controle de frequência para classificar uma aula como 'síncrona mediada' (inciso IV), exigir graduação compatível do mediador pedagógico (inciso VII) e presença docente nas duas pontas na educação mediada por tecnologia.",
+      "prazo_e_responsavel": "Aplicação imediata na organização de turmas, editais de mediadores e matrizes curriculares pelas redes e escolas.",
+      "exemplo_pratico": "Se uma transmissão síncrona reúne 120 alunos sem divisão por mediador/professor até 70 estudantes e sem chamada, ela não pode ser computada na cota de 'atividade síncrona mediada' dos arts. 51 e 52."
+    },
+    "49": {
+      "em_linguagem_clara": "Fixa quais formatos valem na EPTNM: subsequente e concomitante admitem presencial, semipresencial e EaD; EJA admite presencial e semipresencial; integrado e intercomplementar são exclusivamente presenciais (salvo mediação tecnológica no noturno); magistério é vedado em EaD e Gestão e Promoção da Saúde é só presencial; provas presenciais contam até 5% da CH total.",
+      "o_que_exige_na_gestao": "Bloquear EaD em cursos técnicos de magistério, integrado, intercomplementar, EJA e na área Gestão e Promoção da Saúde e Bem-Estar (§ 8º), além de limitar o cômputo de avaliações presenciais a no máximo 5% da CH total do curso (§ 4º).",
+      "prazo_e_responsavel": "Imediato para novos cursos e até 11/11/2028 para adequação dos cursos em oferta (art. 71); instituições e conselhos estaduais.",
+      "exemplo_pratico": "Em um curso técnico de 1.200h, no máximo 60h (5%) de provas presenciais podem ser contabilizadas dentro da carga horária presencial exigida."
+    },
+    "50": {
+      "em_linguagem_clara": "Define que o curso técnico presencial (concomitante ou subsequente) deve ter no mínimo 70% da carga horária total em atividades presenciais, podendo ofertar até 30% em EaD síncrona/assíncrona prevista no PPC e comunicada aos estudantes (exceto integrado e intercomplementar).",
+      "o_que_exige_na_gestao": "Garantir ≥ 70% de CH presencial no PPC, comunicar claramente aos candidatos/estudantes qualquer parcela a distância (até 30%) e manter 100% presencial no ensino médio integrado e intercomplementar.",
+      "prazo_e_responsavel": "Na aprovação e adequação de PPCs (até 11/11/2028 para cursos em oferta); instituição ofertante.",
+      "exemplo_pratico": "Curso técnico subsequente presencial de 1.000h deve ter ao menos 700h presenciais e pode prever até 300h a distância explicitadas no PPC e no edital de matrícula."
+    },
+    "51": {
+      "em_linguagem_clara": "Regra do formato semipresencial na EPTNM: exige no mínimo 30% de atividades presenciais MAIS 20% de atividades presenciais ou síncronas mediadas, de forma cumulativa e sem dupla contagem (totalizando ≥ 50% nesses dois blocos), sem poder atingir ou superar os 70% presenciais do art. 50.",
+      "o_que_exige_na_gestao": "Separar na matriz curricular as horas do inciso I (≥ 30% presenciais) e as do inciso II (≥ 20% presenciais ou síncronas mediadas com até 70 alunos/professor), mantendo a parcela estritamente presencial abaixo de 70%.",
+      "prazo_e_responsavel": "Na modelagem e adequação de PPCs semipresenciais (transição até 11/11/2028); coordenação pedagógica e órgão regulador.",
+      "exemplo_pratico": "Curso semipresencial de 1.000h pode ter 350h presenciais (35%), 200h síncronas mediadas (20%) e 450h assíncronas (45%) — cumpre 30%+20% sem sobreposição e fica abaixo de 70% presencial."
+    },
+    "52": {
+      "em_linguagem_clara": "Regra do formato EaD na EPTNM: exige no mínimo 10% de atividades presenciais MAIS 10% de atividades presenciais ou síncronas mediadas (cumulativos, sem sobreposição), teto de 70 estudantes por mediador na CH a distância e proibição de atingir os mínimos do semipresencial.",
+      "o_que_exige_na_gestao": "Garantir ao menos 20% somados entre os incisos I e II (sendo ≥ 10% presenciais), dimensionar equipe com no máximo 70 alunos por mediador pedagógico (§ 3º) e não alcançar o patamar do semipresencial (§ 4º).",
+      "prazo_e_responsavel": "Na oferta e adequação de cursos EaD (transição até 11/11/2028); instituições credenciadas para EaD.",
+      "exemplo_pratico": "Em curso técnico EaD de 800h com 350 alunos matriculados, reservar ao menos 80h presenciais + 80h síncronas mediadas e alocar no mínimo 5 mediadores pedagógicos (350 ÷ 70)."
+    },
+    "53": {
+      "em_linguagem_clara": "Impõe condições rigorosas para cursos técnicos EaD: professor responsável + mediador por componente, Polos EaD credenciados e exclusivos (vedado compartilhamento com outra instituição, § 4º), prática em polo ou laboratório móvel, acordos prévios de estágio presencial e provas presenciais com frequência controlada.",
+      "o_que_exige_na_gestao": "Credenciar polos próprios (sem compartilhar polo com outra instituição), comprovar acordos de estágio presencial já no PPC (§ 7º), manter acervo e acessibilidade plena e aplicar provas presenciais em todas as unidades curriculares EaD (§ 9º).",
+      "prazo_e_responsavel": "Prévio à autorização/oferta em EaD e na adequação até 11/11/2028; instituição ofertante e conselho estadual/sistema de ensino.",
+      "exemplo_pratico": "Antes de abrir polo EaD no interior, a rede credencia unidade própria com laboratório (ou unidade móvel), firma convênio local de estágio presencial e organiza calendário de provas presenciais por disciplina."
+    },
+    "54": {
+      "em_linguagem_clara": "Confirma que os Cursos Superiores de Tecnologia podem ser presenciais, semipresenciais ou EaD, seguindo a regulação específica da educação superior.",
+      "o_que_exige_na_gestao": "Aplicar aos CSTs o marco regulatório federal/estadual específico de EaD na graduação superior.",
+      "prazo_e_responsavel": "Contínuo; IES ofertantes e órgãos reguladores da educação superior.",
+      "exemplo_pratico": "Conferir os referenciais e percentuais presenciais exigidos pelo decreto e portarias vigentes do MEC para graduação tecnológica EaD."
+    },
+    "55": {
+      "em_linguagem_clara": "Posiciona a formação inicial e continuada de professores da EPT como alicerce da Política Nacional de EPT (PNEPT) e da qualidade na expansão das redes.",
+      "o_que_exige_na_gestao": "Vincular todo plano de expansão de matrículas (como os planos estaduais de 2027) a estratégias concretas de formação e valorização docente.",
+      "prazo_e_responsavel": "Contínuo, com transição do Capítulo XIII até 31/12/2030 (art. 72); União, sistemas de ensino e redes ofertantes.",
+      "exemplo_pratico": "Reservar parcela dos investimentos de expansão da EPT para programas de licenciatura, formação pedagógica e atualização em serviço dos professores da rede."
+    },
+    "56": {
+      "em_linguagem_clara": "Estabelece os 4 fundamentos e as 4 competências da formação docente para a EPTNM (domínio técnico-científico do eixo, base pedagógica, prática associada ao mundo do trabalho e enfrentamento de desigualdades) e obriga os sistemas de ensino a normatizar programas permanentes de atualização docente.",
+      "o_que_exige_na_gestao": "Organizar formações por habilitação, área ou eixo do CNCT (§ 1º) e editar normas complementares estaduais instituindo atualização docente permanente (§ 3º).",
+      "prazo_e_responsavel": "Normas complementares dos sistemas de ensino em até 180 dias (10/05/2027, art. 73) e implantação definitiva do Cap. XIII até 31/12/2030 (art. 72).",
+      "exemplo_pratico": "Secretaria estadual institui programa anual de imersão tecnológica por eixo do CNCT para atualização dos docentes efetivos e temporários."
+    },
+    "57": {
+      "em_linguagem_clara": "Define as 4 vias de formação inicial em nível superior para lecionar na EPTNM: licenciatura (Res. 4/2024), formação pedagógica para graduados não licenciados em IES credenciada (Res. 4/2024), especialização lato sensu estruturada com mínimo de 180h de prática pedagógica, ou programas especiais autorizados; resguarda quem já cursava pela Res. 1/2022.",
+      "o_que_exige_na_gestao": "Atualizar requisitos de editais e planos de carreira docente conforme as 4 vias, exigir as 180h mínimas de prática pedagógica nas especializações de formação docente (§ 4º) e respeitar títulos de quem estava matriculado até 11/11/2026 sob a Res. CNE/CP nº 1/2022 (§ 7º).",
+      "prazo_e_responsavel": "Transição do Capítulo XIII até 31/12/2030 (art. 72), com direito adquirido imediato para matriculados até 11/11/2026 (§ 7º); sistemas de ensino, IES e redes.",
+      "exemplo_pratico": "Parceria da rede estadual com Instituto Federal oferta especialização lato sensu para engenheiros e tecnólogos docentes incluindo 180h obrigatórias de prática pedagógica em componentes técnicos."
+    },
+    "58": {
+      "em_linguagem_clara": "Para lecionar em Cursos Superiores de Tecnologia, aplica o art. 66 da LDB (pós-graduação), determinando que competência e experiência profissional na área tenham peso equivalente ao requisito acadêmico na avaliação do corpo docente.",
+      "o_que_exige_na_gestao": "Valorizar a experiência profissional aplicada ao ponderar indicadores e seleção de docentes dos componentes profissionais de CSTs.",
+      "prazo_e_responsavel": "Contínuo; IES ofertantes de CST e comissões avaliadoras.",
+      "exemplo_pratico": "Em banca ou avaliação interna de CST, pontuar experiência comprovada em projetos industriais com peso equivalente à titulação acadêmica nos componentes técnicos."
+    },
+    "59": {
+      "em_linguagem_clara": "Obriga instituições, redes e sistemas de ensino a promover permanentemente formação continuada em serviço para docentes da EPTNM (atualização, aperfeiçoamento, especialização, mestrado e doutorado), incluindo metodologias inovadoras e tecnologias digitais/IA.",
+      "o_que_exige_na_gestao": "Garantir carga horária/afastamento ou oferta institucional regular de formação em serviço alinhada às tecnologias e metodologias do art. 6º.",
+      "prazo_e_responsavel": "Permanente (com transição do Cap. XIII até 31/12/2030); sistemas, redes e instituições educacionais.",
+      "exemplo_pratico": "Incluir no calendário letivo da rede trilhas formativas em serviço sobre metodologias ativas, educação inclusiva e uso ético de IA na EPT."
+    },
+    "60": {
+      "em_linguagem_clara": "Orienta que a experiência profissional efetiva no mundo do trabalho (na habilitação, área ou eixo) entre preferencialmente como requisito para lecionar na EPTNM, conforme normas do sistema de ensino.",
+      "o_que_exige_na_gestao": "Observar como o conselho/sistema estadual regulamenta a exigência ou pontuação de experiência prática nos concursos e seleções docentes.",
+      "prazo_e_responsavel": "Conforme normas complementares dos sistemas de ensino (prazo geral até 10/05/2027, art. 73).",
+      "exemplo_pratico": "Edital de abertura para professor de EPT estadual pontua ou requer experiência comprovada na área tecnológica, nos termos da norma estadual."
+    },
+    "61": {
+      "em_linguagem_clara": "Protege docentes graduados não licenciados que já estavam em efetivo exercício na EPTNM até 11/11/2026, garantindo sua continuidade desde que cursem uma das formações do art. 57 OU obtenham certificação de saberes docentes em IES credenciada (exigidos ao menos 3 anos comprovados de docência na EPT).",
+      "o_que_exige_na_gestao": "Mapear no RH os docentes bacharéis/tecnólogos em exercício até 11/11/2026 e encaminhá-los para matrícula nos cursos do art. 57 ou certificação de saberes docentes (para quem soma ≥ 3 anos de docência em EPT).",
+      "prazo_e_responsavel": "Dentro da janela de transição docente até 31/12/2030 (art. 72); gestão de pessoas das redes, docentes abrangidos e IES certificadoras.",
+      "exemplo_pratico": "Bacharel em Agronomia que leciona há 5 anos na rede técnica estadual submete-se à certificação de saberes docentes em IES credenciada para regularizar sua habilitação até 2030."
+    },
+    "62": {
+      "em_linguagem_clara": "Regulamenta a admissão de profissionais com notório saber (art. 61, IV, da LDB) reconhecido pelo sistema de ensino, exclusivamente para o itinerário de formação técnica e profissional do ensino médio, mediante critérios objetivos e banca especializada.",
+      "o_que_exige_na_gestao": "Usar o notório saber apenas no escopo do art. 36, V, da LDB e somente após o sistema de ensino fixar critérios objetivos (tempo mínimo, documentos, certificações e banca especializada, § 1º).",
+      "prazo_e_responsavel": "Regulamentação pelos sistemas de ensino (até 10/05/2027, art. 73); conselhos de educação e secretarias estaduais.",
+      "exemplo_pratico": "Mestre artesão ou especialista técnico passa por análise documental e banca especializada definida pelo conselho estadual para atuar em componente do itinerário técnico do ensino médio."
+    },
+    "63": {
+      "em_linguagem_clara": "Permite atuação de instrutores (de nível médio técnico ou superior graduado com experiência) nos cursos de qualificação e como colaboradores na EPTNM (e inc. II nos CSTs), sempre sob supervisão de docente responsável pelo planejamento e pela avaliação.",
+      "o_que_exige_na_gestao": "Distinguir juridicamente e no PPC o papel do instrutor (apoio prático complementar) do papel privativo do professor responsável (planejamento pedagógico, condução e avaliação dos estudantes, § 2º).",
+      "prazo_e_responsavel": "Imediato na organização pedagógica e funcional das unidades ofertantes.",
+      "exemplo_pratico": "Em oficina de soldagem do curso técnico, o instrutor acompanha a execução prática em bancada sob orientação do professor titular, que planeja a disciplina e assina a avaliação."
+    },
+    "64": {
+      "em_linguagem_clara": "Atribui à SETEC/MEC a coordenação nacional da implementação destas DCNs em colaboração com os sistemas de ensino (assistência técnica, referenciais, indicadores e apoio à edição das normas complementares estaduais), preservada a autonomia dos entes.",
+      "o_que_exige_na_gestao": "Acompanhar os referenciais técnicos, formações e orientações publicados pela SETEC/MEC durante a regulamentação estadual.",
+      "prazo_e_responsavel": "Contínuo a partir de 11/11/2026; SETEC/MEC em colaboração com estados, DF e municípios.",
+      "exemplo_pratico": "Conselho estadual utiliza nota técnica orientadora da SETEC/MEC ao minutar sua resolução complementar da EPT."
+    },
+    "65": {
+      "em_linguagem_clara": "Prevê que o MEC/SETEC, em colaboração com os sistemas de ensino, estabelecerá critérios nacionais mínimos de regulação, monitoramento contínuo e supervisão da EPTNM e do aproveitamento de estudos, assegurados contraditório e ampla defesa.",
+      "o_que_exige_na_gestao": "Manter dossiês atualizados de infraestrutura, PPC, corpo docente/técnico e parcerias com o mundo do trabalho (§ 1º) para auditoria e supervisão contínua.",
+      "prazo_e_responsavel": "Contínuo; MEC/SETEC, órgãos supervisores estaduais e instituições de ensino.",
+      "exemplo_pratico": "Escola técnica mantém inventário atualizado de laboratórios, titulação docente e atas de aproveitamento de estudos prontos para supervisão anual da secretaria/conselho."
+    },
+    "66": {
+      "em_linguagem_clara": "Exclui os 'cursos livres' desta Resolução (não são EPT formal, não emitem diploma nem têm validade educacional formal) e proíbe publicidade ou certificados que induzam estudantes ou empregadores a confundi-los com cursos técnicos ou regulados.",
+      "o_que_exige_na_gestao": "Não aceitar certificados de cursos livres como equivalentes automáticos a diplomas/certificados formais (salvo avaliação presencial de saberes do art. 42, IV) e zelar pela clareza na divulgação de atividades abertas.",
+      "prazo_e_responsavel": "Vigência imediata; instituições ofertantes, órgãos de supervisão e defesa do consumidor/estudante.",
+      "exemplo_pratico": "Curso livre comunitário pode emitir atestado de participação sem validade formal, jamais usando termos como 'habilitação técnica' ou 'registro no Sistec'."
+    },
+    "67": {
+      "em_linguagem_clara": "Obriga o cumprimento integral da LGPD (Lei nº 13.709/2018) no acompanhamento de estudantes e egressos, avaliação, monitoramento e indicadores, prevendo responsabilidade solidária dos controladores diretamente envolvidos.",
+      "o_que_exige_na_gestao": "Minimizar coleta de dados pessoais, publicar apenas agregados sem PII, definir base legal e governança de acesso nos sistemas acadêmicos e pesquisas de egressos, inclusive em parcerias (responsabilidade solidária, parágrafo único).",
+      "prazo_e_responsavel": "Obrigação legal imediata e permanente; instituições de ensino, secretarias e parceiros controladores de dados.",
+      "exemplo_pratico": "Relatório público de acompanhamento de egressos divulga taxas agregadas de empregabilidade por curso, nunca listando CPF, telefone ou e-mail pessoal dos ex-alunos."
+    },
+    "68": {
+      "em_linguagem_clara": "Determina que os termos 'diploma' e 'certificado' nesta Resolução seguem estritamente os conceitos da LDB (Lei nº 9.394/1996).",
+      "o_que_exige_na_gestao": "Reservar 'diploma' para habilitações técnicas de nível médio e cursos superiores (graduação/stricto sensu) e 'certificado' para qualificações e especializações.",
+      "prazo_e_responsavel": "Permanente; secretarias acadêmicas e órgãos reguladores.",
+      "exemplo_pratico": "Revisar minutas de pós-técnico e de cursos FIC para que conste exclusivamente 'certificado', nunca 'diploma'."
+    },
+    "69": {
+      "em_linguagem_clara": "Confirma que especializações em nível superior, mestrados e doutorados referidos na Resolução exigem diploma de graduação e cumprimento dos requisitos da instituição.",
+      "o_que_exige_na_gestao": "Exigir comprovação de conclusão de curso de graduação no ato da matrícula em pós-graduação lato ou stricto sensu tecnológica.",
+      "prazo_e_responsavel": "Em todo processo seletivo de pós-graduação; secretaria de pós-graduação das IES.",
+      "exemplo_pratico": "Edital de especialização tecnológica ou mestrado profissional exige diploma de graduação (bacharelado, licenciatura ou tecnólogo), diferenciando-se do pós-técnico (art. 17, § 5º)."
+    },
+    "70": {
+      "em_linguagem_clara": "Permite adequar processos de autorização de cursos técnicos e CSTs que já estavam tramitando — desde que ainda não tenham entrado na fase de avaliação — às novas DCNs, sem reiniciar nem atrasar o processo.",
+      "o_que_exige_na_gestao": "Levantar processos de autorização protocolados antes de 11/11/2026 que ainda não entraram em avaliação e avaliar o aditamento imediato do PPC já no padrão da Resolução 2/2026.",
+      "prazo_e_responsavel": "Enquanto o processo em tramitação não ingressar na fase de avaliação; instituição requerente ou órgão regulador.",
+      "exemplo_pratico": "Processo de novo curso técnico protocolado em outubro de 2026 ainda em triagem documental tem o PPC ajustado aos 18 incisos do art. 28 sem perder a fila de tramitação."
+    },
+    "71": {
+      "em_linguagem_clara": "Garante até 2 anos de transição (até 11/11/2028) para adequar cursos técnicos e CSTs já autorizados e em oferta, e assegura aos estudantes matriculados até 11/11/2026 o direito adquirido de concluir seus cursos pelas regras da Resolução CNE/CP nº 1/2021.",
+      "o_que_exige_na_gestao": "Montar cronograma institucional para adequar todos os PPCs ativos até 11/11/2028, mantendo simultaneamente a matriz e as regras da Res. 1/2021 para as turmas ingressantes até 11/11/2026 (parágrafo único).",
+      "prazo_e_responsavel": "Adequação dos cursos em oferta até 11/11/2028; direito adquirido imediato às turmas matriculadas até 11/11/2026; instituições ofertantes e sistemas de ensino.",
+      "exemplo_pratico": "Turma matriculada em agosto de 2026 conclui o curso em 2028 sob o PPC baseado na Res. 1/2021, enquanto o PPC revisado pela Res. 2/2026 passa a valer para novas turmas."
+    },
+    "72": {
+      "em_linguagem_clara": "Estabelece prazo de transição até 31/12/2030 para implantar em definitivo as exigências de formação docente do Capítulo XIII.",
+      "o_que_exige_na_gestao": "Planejar metas anuais (2027–2030) de licenciatura, complementação pedagógica, especialização com 180h práticas e certificação de saberes docentes (arts. 57 e 61) para atingir 100% de conformidade até o fim de 2030.",
+      "prazo_e_responsavel": "De 11/11/2026 até 31/12/2030; secretarias de educação, instituições ofertantes e IES formadoras.",
+      "exemplo_pratico": "Rede estadual pactua turmas de formação pedagógica entre 2027 e 2029 para que todos os docentes graduados não licenciados concluam a habilitação antes de 31/12/2030."
+    },
+    "73": {
+      "em_linguagem_clara": "Determina que os conselhos/órgãos normativos dos sistemas de ensino editem normas complementares para implementar esta Resolução em até 180 dias corridos da publicação (até 10/05/2027).",
+      "o_que_exige_na_gestao": "Monitorar consultas públicas e deliberações do Conselho Estadual de Educação até 10/05/2027, pois regras estaduais detalharão PPC, atualização docente, experiência profissional e notório saber.",
+      "prazo_e_responsavel": "Até 10/05/2027 (180 dias contados de 11/11/2026); Conselhos Estaduais/Distrital de Educação e órgãos normativos dos sistemas de ensino.",
+      "exemplo_pratico": "Equipe técnica da secretaria acompanha a pauta do Conselho Estadual de Educação no 1º semestre de 2027 para alinhar os modelos de PPC à resolução estadual."
+    },
+    "74": {
+      "em_linguagem_clara": "Revoga 5 atos anteriores: Res. CNE/CEB nº 1/2014, Res. CNE/CP nº 1/2021 (antigas DCNs da EPT), Res. CNE/CP nº 1/2022 (docência EPT), Res. CNE/CP nº 3/2022 e o art. 6º, III, da Res. CNE/CEB nº 3/2025.",
+      "o_que_exige_na_gestao": "Expurgar citações às normas revogadas como fundamento geral de novos editais e PPCs, preservando-as apenas quando invocadas como regra de transição/direito adquirido (arts. 57, § 7º, e 71, parágrafo único).",
+      "prazo_e_responsavel": "Desde 11/11/2026; assessorias jurídicas, conselhos e equipes pedagógicas.",
+      "exemplo_pratico": "Substituir 'nos termos da Resolução CNE/CP nº 1/2021' por 'nos termos da Resolução CNE/CP nº 2/2026' na minuta de abertura de novos cursos para 2027."
+    },
+    "75": {
+      "em_linguagem_clara": "Define que a Resolução entrou em vigor imediatamente na data de sua publicação no DOU: 11 de novembro de 2026.",
+      "o_que_exige_na_gestao": "Considerar 11/11/2026 como data-base oficial para contar todos os prazos derivados (10/05/2027 para normas estaduais, 11/11/2028 para cursos em oferta e corte de direito adquirido dos matriculados).",
+      "prazo_e_responsavel": "Em vigor desde 11/11/2026; todos os sistemas e instituições de ensino.",
+      "exemplo_pratico": "Registrar 11/11/2026 nos sistemas acadêmicos como marco de corte para identificar quais turmas têm direito de conclusão pela norma anterior."
+    }
+  }
+}

@@ -6,6 +6,8 @@ didatico: true
 resumo: "Publicada em 11/11/2026, a nova DCN da Educação Profissional e Tecnológica tem 75 artigos e prazos distintos para normas complementares, adequação de cursos, docentes e revogações. Veja o mapa inicial para gestores e estudantes."
 tags: ["DCN EPT", "Resolução CNE/CP nº 2/2026", "prazos", "PPC", "docentes"]
 relacionados:
+  - rotulo: "Leitor navegável dos 75 artigos da Resolução CNE/CP nº 2/2026"
+    url: "/normas/resolucao-cne-cp-2-2026/index.html"
   - rotulo: "Índice de Normas do portal"
     url: "/normas/index.html"
   - rotulo: "Planos estaduais de 2027 e metas declaradas no catálogo"

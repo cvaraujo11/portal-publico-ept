@@ -13,7 +13,7 @@ O portal reúne os editais de abertura para professores da Educação Profission
 | Planos de 2027 | 19 planos de AC, AL, AM, AP, BA, CE, ES, GO, MG, PB, PE, RJ, RN, RO, RR, RS, SE, SP e TO | Busque por tema ou estado e abra a página que fundamenta cada síntese. |
 | Explorar dados | Ofertas (município, escola, curso, eixo) e investimentos de 2027 | A tabela carrega o JSON sob demanda ao abrir a seção, sem pesar a página inicial. |
 | [Notícias](publico/noticias/index.html) e [Matérias](publico/materias/index.html) | Publicações editoriais próprias com URL limpa, Open Graph, citação ABNT e feed RSS | Leitura direta em `/noticias/<slug>/` e `/materias/<slug>/`. |
-| [Normas](publico/normas/index.html) | Ponto de partida didático para a Resolução CNE/CP nº 2/2026 e prazos de transição | Síntese de estudo sempre acompanhada do aviso de prevalência do DOU. |
+| [Normas](publico/normas/index.html) | Leitor integral dos 75 artigos da Resolução CNE/CP nº 2/2026 com dupla camada (texto oficial × leitura didática), busca e prazos | Leitura direta em `/normas/resolucao-cne-cp-2-2026/` e âncoras `#art-1` a `#art-75`. |
 | [Sobre](publico/sobre/index.html) | Autoria, quatro pilares, método e independência editorial | Sem currículo em PDF, CPF, telefone ou e-mail pessoal. |
 
 A linha do tempo documenta como as redes abrem seleções. Uma chamada pública pode ser a modalidade de abertura de um edital. Convocações de candidatos, resultados, classificações, dados de folha e outras etapas individuais ficam fora do portal, inclusive dos downloads.
@@ -131,7 +131,7 @@ Regras do formato:
 
 O PDF oficial de referência fica fora de `publico/` e fora do controle de versão, em `normas/resolucao-cne-cp-2-2026.pdf` (`/normas/*.pdf` está no `.gitignore`). A publicação e o repositório guardam somente o texto normativo validado (ato público) e os metadados em [conteudo/normas/resolucao-cne-cp-2-2026.json](conteudo/normas/resolucao-cne-cp-2-2026.json), enquanto a impressão SHA-256 e as URLs oficiais (DOU e CNE/MEC) ficam registradas em [originais_normas.json](originais_normas.json).
 
-Para reextrair localmente a partir do PDF (35 páginas físicas, 14 capítulos, 75 artigos e 29 verbetes no art. 2º), execute `uv run python extrair_resolucao.py`. Não substitua o PDF em `normas/` sem revisar o SHA-256, as páginas físicas (`1..35`) e a transcrição completa.
+Para reextrair localmente a partir do PDF (35 páginas físicas, 14 capítulos, 75 artigos e 29 verbetes no art. 2º), execute `uv run python extrair_resolucao.py`. Não substitua o PDF em `normas/` sem revisar o SHA-256, as páginas físicas (`1..35`) e a transcrição completa. A camada de leitura didática (campos *Em linguagem clara*, *O que exige na gestão*, *Prazo e responsável* e *Exemplo prático* dos 75 artigos) fica separada em [conteudo/normas/resolucao-cne-cp-2-2026-didatico.json](conteudo/normas/resolucao-cne-cp-2-2026-didatico.json) e é validada pelo modelo Pydantic antes de gerar `/normas/resolucao-cne-cp-2-2026/`.
 
 ## Implantação (somente com autorização)
 

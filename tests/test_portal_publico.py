@@ -53,9 +53,11 @@ def test_publicacao_limitada_ao_catalogo():
         "estilo.css",
         "portal.js",
         "explorar.js",
+        "leitor_norma.js",
         "fonte-rr-2027-p54.webp",
         "sobre/index.html",
         "normas/index.html",
+        "normas/resolucao-cne-cp-2-2026/index.html",
         "noticias/index.html",
         "materias/index.html",
     }
@@ -410,7 +412,7 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
         "for (const f of process.argv.slice(1)) new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});"
     )
     r = subprocess.run(
-        [node, "-e", codigo, "portal.js", "explorar.js"],
+        [node, "-e", codigo, "portal.js", "explorar.js", "leitor_norma.js"],
         cwd=BASE,
         capture_output=True,
         text=True,
@@ -478,3 +480,76 @@ def test_resolucao_2_2026_extracao_e_integridade(tmp_path):
     arq_artefato.write_text(json.dumps(com_artefato), encoding="utf-8")
     with pytest.raises(ValueError, match="Assinatura|Artefato"):
         ext["carregar_norma_validada"](caminho_json=arq_artefato)
+
+
+def test_leitor_resolucao_dupla_camada_e_busca():
+    import shutil
+    import subprocess
+
+    arq = PUBLICO / "normas/resolucao-cne-cp-2-2026/index.html"
+    assert arq.is_file()
+    texto = arq.read_text(encoding="utf-8")
+
+    canonica = "https://portalept.terrasolta.eco.br/normas/resolucao-cne-cp-2-2026/"
+    assert f'<link rel="canonical" href="{canonica}">' in texto
+    assert f'<meta property="og:url" content="{canonica}">' in texto
+    assert "prevalece sempre o texto oficial" in texto
+    assert 'id="abnt-resolucao"' in texto
+    assert "Copiar referência ABNT" in texto
+
+    ids = re.findall(r'\bid="([^"]+)"', texto)
+    assert len(ids) == len(set(ids)), "IDs duplicados no leitor da norma"
+    for n in range(1, 76):
+        m = re.search(rf'<article[^>]*\bid="art-{n}"[^>]*>', texto)
+        assert m and "hidden" not in m.group(0)
+    for ancora_util in ("art-50", "art-28-par-2", "art-71-par-unico", "art-2-inc-xxv"):
+        assert f'id="{ancora_util}"' in texto
+
+    blocos_oficiais = re.findall(r'<div class="camada-oficial"[^>]*>(.*?)</div>\s*<aside class="camada-didatica"', texto, re.S)
+    blocos_didaticos = re.findall(r'<aside class="camada-didatica"[^>]*>(.*?)</aside>', texto, re.S)
+    assert len(blocos_oficiais) == 75
+    assert len(blocos_didaticos) == 75
+    campos_didaticos = (
+        "Em linguagem clara",
+        "O que exige na gestão",
+        "Prazo e responsável",
+        "Exemplo prático",
+    )
+    for bo in blocos_oficiais:
+        for campo in campos_didaticos:
+            assert f"<dt>{campo}</dt>" not in bo
+        assert "PDF p." in bo or "PDF pp." in bo
+    for bd in blocos_didaticos:
+        for campo in campos_didaticos:
+            assert f"<dt>{campo}</dt>" in bd
+
+    for tema in (
+        "PPC/PPP",
+        "formatos de oferta",
+        "carga horária",
+        "estágio/prática",
+        "avaliação",
+        "certificação",
+        "docência",
+        "dados/LGPD",
+        "transição",
+    ):
+        assert f'<option value="{tema}">' in texto
+    assert len(re.findall(r'class="copiar-link-artigo\b', texto)) == 75
+    assert ":target" in (PUBLICO / "estilo.css").read_text(encoding="utf-8")
+
+    node = shutil.which("node")
+    if node:
+        script = (
+            "const assert=require('assert'),L=require('./leitor_norma.js');"
+            "const frase='O estágio profissional supervisionado e a prática profissional.';"
+            "const r=L.localizarIntervalos(frase,L.tokenizarConsulta('estagio pratica'));"
+            "assert.strictEqual(r.ocorrencias,2);"
+            "assert.deepStrictEqual(r.intervalos.map(([i,f])=>frase.slice(i,f)),['estágio','prática']);"
+            "assert.strictEqual(L.avaliarArtigo({capitulo:'XII',temas:['formatos de oferta','carga horária'],"
+            "texto:'Art. 50. mínimo 70% presencial'},{consulta:'70% presencial',tema:'carga horária',capitulo:'XII'}),true);"
+            "assert.strictEqual(L.avaliarArtigo({capitulo:'XII',temas:['formatos de oferta'],"
+            "texto:'Art. 50.'},{consulta:'',tema:'docência',capitulo:''}),false);"
+        )
+        proc = subprocess.run([node, "-e", script], cwd=BASE, capture_output=True, text=True, check=False)
+        assert proc.returncode == 0, proc.stderr

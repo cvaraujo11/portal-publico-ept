@@ -15,6 +15,20 @@ NORMA_ID = "resolucao-cne-cp-2-2026"
 CAMINHO_ORIGINAIS_NORMAS = BASE / "originais_normas.json"
 CAMINHO_PDF_PADRAO = BASE / "normas" / f"{NORMA_ID}.pdf"
 CAMINHO_SAIDA_PADRAO = BASE / "conteudo" / "normas" / f"{NORMA_ID}.json"
+CAMINHO_DIDATICO_PADRAO = BASE / "conteudo" / "normas" / f"{NORMA_ID}-didatico.json"
+
+TEMAS_FILTRO_GESTAO: list[tuple[str, str]] = [
+    ("PPC/PPP", "PPC, PPP e autorização"),
+    ("formatos de oferta", "Formatos de oferta (presencial, semipresencial, EaD)"),
+    ("carga horária", "Carga horária e limites"),
+    ("estágio/prática", "Estágio, prática e aprendizagem"),
+    ("avaliação", "Avaliação, Sinaept e supervisão"),
+    ("certificação", "Certificação, diplomas e aproveitamento"),
+    ("docência", "Docência, instrutores e mediação"),
+    ("dados/LGPD", "Dados, Sistec e LGPD"),
+    ("transição", "Vigência, revogações e transição"),
+    ("itinerários e inclusão", "Princípios, itinerários e inclusão"),
+]
 
 CAPITULOS_ROMANOS = [
     "I",
@@ -311,6 +325,28 @@ class MetadadosNorma(BaseModel):
         _validar_https_oficial(self.url_oficial_mec)
         _validar_https_oficial(self.url_parecer_mec)
         _sem_artefatos(self.preambulo, "preâmbulo")
+        return self
+
+
+class DidaticoArtigo(BaseModel):
+    em_linguagem_clara: str = Field(min_length=25)
+    o_que_exige_na_gestao: str = Field(min_length=25)
+    prazo_e_responsavel: str = Field(min_length=15)
+    exemplo_pratico: str = Field(min_length=25)
+
+
+class CamadaDidaticaNorma(BaseModel):
+    norma_id: Literal["resolucao-cne-cp-2-2026"]
+    nota_curadoria: str = Field(min_length=20)
+    artigos: dict[str, DidaticoArtigo]
+
+    @model_validator(mode="after")
+    def validar_cobertura(self):
+        esperadas = {str(n) for n in range(1, 76)}
+        if set(self.artigos) != esperadas:
+            faltando = sorted(esperadas - set(self.artigos), key=int)
+            extras = sorted(set(self.artigos) - esperadas)
+            raise ValueError(f"Cobertura didática inválida: faltando={faltando}, extras={extras}")
         return self
 
 
@@ -673,6 +709,113 @@ def carregar_norma_validada(
     if validado["metadados"]["url_oficial_dou"] != original["url_oficial_dou"]:
         raise ValueError("URL oficial do DOU diverge de originais_normas.json")
     return validado
+
+
+def _ancoras_blocos(numero_artigo: int, blocos: list[dict]) -> list[dict]:
+    saida = []
+    ctx_par = None
+    ctx_inc = None
+    usados: set[str] = set()
+    for bloco in blocos:
+        copia = dict(bloco)
+        ancora = None
+        if bloco["tipo"] == "paragrafo":
+            if bloco["rotulo"].startswith("Parágrafo"):
+                ctx_par = "par-unico"
+            else:
+                num_p = re.sub(r"\D+", "", bloco["rotulo"])
+                ctx_par = f"par-{num_p}"
+            ctx_inc = None
+            ancora = f"art-{numero_artigo}-{ctx_par}"
+        elif bloco["tipo"] == "inciso":
+            inc_slug = f"inc-{bloco['rotulo'].lower()}"
+            ctx_inc = f"{ctx_par}-{inc_slug}" if ctx_par else inc_slug
+            ancora = f"art-{numero_artigo}-{ctx_inc}"
+        elif bloco["tipo"] == "alinea":
+            ali_slug = f"ali-{bloco['rotulo'].rstrip(')').lower()}"
+            prefixo = ctx_inc or ctx_par
+            ancora = f"art-{numero_artigo}-{prefixo}-{ali_slug}" if prefixo else f"art-{numero_artigo}-{ali_slug}"
+        if ancora:
+            if ancora in usados:
+                sufixo = 2
+                while f"{ancora}-{sufixo}" in usados:
+                    sufixo += 1
+                ancora = f"{ancora}-{sufixo}"
+            usados.add(ancora)
+        copia["ancora"] = ancora
+        saida.append(copia)
+    return saida
+
+
+def carregar_leitor_norma(
+    caminho_json: Path = CAMINHO_SAIDA_PADRAO,
+    caminho_didatico: Path = CAMINHO_DIDATICO_PADRAO,
+    caminho_originais: Path = CAMINHO_ORIGINAIS_NORMAS,
+) -> dict:
+    norma = carregar_norma_validada(caminho_json=caminho_json, caminho_originais=caminho_originais)
+    bruto_did = json.loads(caminho_didatico.read_text(encoding="utf-8"))
+    didatico = CamadaDidaticaNorma.model_validate(bruto_did, strict=True).model_dump()
+
+    contagem_temas: dict[str, int] = {chave: 0 for chave, _ in TEMAS_FILTRO_GESTAO}
+    artigos_por_cap: dict[str, list[dict]] = {c["numero_romano"]: [] for c in norma["capitulos"]}
+
+    artigos_enriquecidos = []
+    for art in norma["artigos"]:
+        item = dict(art)
+        item["blocos"] = _ancoras_blocos(art["numero"], art["blocos"])
+        item["didatico"] = didatico["artigos"][str(art["numero"])]
+        for tema in art["temas"]:
+            contagem_temas[tema] = contagem_temas.get(tema, 0) + 1
+        artigos_enriquecidos.append(item)
+        artigos_por_cap[art["capitulo"]].append(item)
+
+    capitulos_enriquecidos = []
+    for cap in norma["capitulos"]:
+        c_item = dict(cap)
+        lista_arts = artigos_por_cap[cap["numero_romano"]]
+        c_item["artigos"] = lista_arts
+        if len(lista_arts) == 1:
+            c_item["faixa_artigos"] = lista_arts[0]["rotulo"].rstrip(".")
+        else:
+            ini = lista_arts[0]["numero"]
+            fim = lista_arts[-1]["numero"]
+            c_item["faixa_artigos"] = f"Arts. {ini}{'º' if ini < 10 else ''}–{fim}"
+        grupos = []
+        for art in lista_arts:
+            chave_sec = (art["secao"], art["secao_titulo"])
+            if not grupos or grupos[-1]["chave"] != chave_sec:
+                grupos.append(
+                    {
+                        "chave": chave_sec,
+                        "secao": art["secao"],
+                        "secao_titulo": art["secao_titulo"],
+                        "artigos": [],
+                    }
+                )
+            grupos[-1]["artigos"].append(art)
+        for g in grupos:
+            g.pop("chave", None)
+        c_item["grupos_secao"] = grupos
+        capitulos_enriquecidos.append(c_item)
+
+    temas_filtro = [
+        {"id": chave, "rotulo": rotulo, "total": contagem_temas[chave]}
+        for chave, rotulo in TEMAS_FILTRO_GESTAO
+    ]
+    abnt_resolucao = (
+        "BRASIL. Ministério da Educação. Conselho Nacional de Educação. Conselho Pleno. "
+        "Resolução CNE/CP nº 2, de 11 de novembro de 2026. Define as Diretrizes Curriculares "
+        "Nacionais para a Educação Profissional e Tecnológica. Diário Oficial da União: seção 1, "
+        "Brasília, DF, p. 141, 11 nov. 2026."
+    )
+    return {
+        **norma,
+        "artigos": artigos_enriquecidos,
+        "capitulos": capitulos_enriquecidos,
+        "temas_filtro": temas_filtro,
+        "nota_curadoria_didatica": didatico["nota_curadoria"],
+        "abnt_resolucao": abnt_resolucao,
+    }
 
 
 def salvar_extracao(

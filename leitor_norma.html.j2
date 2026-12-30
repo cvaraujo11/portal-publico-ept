@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap pagina-leitor-norma">
+<nav class="trilha" aria-label="Trilha de navegação">
+<a href="{{base}}index.html">Início</a> <span aria-hidden="true">/</span> <a href="{{base}}normas/index.html">Normas</a> <span aria-hidden="true">/</span> <span>Resolução CNE/CP nº 2/2026</span>
+</nav>
+
+<header class="cabecalho-leitor-norma">
+<div class="meta-artigo">
+<span class="selo">DCN da EPT · Texto integral + leitura didática</span>
+<time datetime="{{norma.metadados.data_publicacao_iso}}">Publicada e vigente desde {{norma.metadados.data_publicacao}}</time>
+</div>
+<h1>{{norma.metadados.identificacao}}</h1>
+<p class="chamada">{{norma.metadados.ementa}} Publicada no {{norma.metadados.dou}}, com fundamento no {{norma.metadados.parecer_fundamento}} ({{norma.metadados.total_capitulos}} capítulos · {{norma.metadados.total_artigos}} artigos · {{norma.metadados.total_paginas}} páginas físicas no PDF de referência).</p>
+<div class="links-oficiais-barra">
+<a href="{{norma.metadados.url_oficial_dou}}" target="_blank" rel="noopener noreferrer">Publicação oficial no DOU (11/11/2026) ↗</a>
+<a href="{{norma.metadados.url_oficial_mec}}" target="_blank" rel="noopener noreferrer">PDF oficial no CNE/MEC ↗</a>
+<a href="{{norma.metadados.url_parecer_mec}}" target="_blank" rel="noopener noreferrer">Parecer CNE/CP nº 21/2026 ↗</a>
+<a href="#citacao-resolucao">Como citar (ABNT)</a>
+</div>
+</header>
+
+{% include '_aviso_oficial.html.j2' %}
+
+<details class="preambulo-norma">
+<summary>Ver preâmbulo legal e fundamentos normativos (p. 1)</summary>
+<div class="preambulo-corpo">
+<p class="orgao-epigrafe"><strong>{{norma.metadados.orgao}}</strong> — {{norma.metadados.epigrafe}}</p>
+<p>{{norma.metadados.preambulo}}</p>
+</div>
+</details>
+
+<section class="painel-filtros-norma filtros-js" aria-label="Busca e filtros da Resolução">
+<form id="controles-leitor" class="controles-leitor">
+<label class="busca busca-leitor" for="busca-norma">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="busca-norma" name="q" type="search" placeholder="Buscar na norma (ex.: estágio, 70%, Sistec, art. 50, notório saber)..." autocomplete="off">
+</label>
+<select id="filtro-tema-norma" name="tema" aria-label="Filtrar por tema de gestão">
+<option value="">Todos os temas de gestão (75)</option>
+{% for t in norma.temas_filtro %}
+<option value="{{t.id}}">{{t.rotulo}} ({{t.total}})</option>
+{% endfor %}
+</select>
+<select id="filtro-capitulo-norma" name="capitulo" aria-label="Filtrar por capítulo">
+<option value="">Todos os 14 capítulos</option>
+{% for cap in norma.capitulos %}
+<option value="{{cap.numero_romano}}">Cap. {{cap.numero_romano}} — {{cap.faixa_artigos}}</option>
+{% endfor %}
+</select>
+<button type="reset" id="limpar-leitor" class="botao-secundario" hidden>Limpar filtros</button>
+</form>
+<div class="status-leitor-barra">
+<p id="status-leitor" role="status" aria-live="polite">Exibindo todos os 75 artigos em 14 capítulos.</p>
+<label class="alternar-didatico"><input type="checkbox" id="mostrar-didatico" checked> Mostrar camada de leitura didática</label>
+</div>
+</section>
+
+<div class="estrutura-leitor">
+<aside class="navegacao-norma" aria-label="Índice por Capítulo, Seção e Artigo">
+<details class="gaveta-capitulos" id="gaveta-capitulos" open>
+<summary class="resumo-gaveta">Índice: Capítulos, Seções e Artigos <span>(14 cap. · 75 art.)</span></summary>
+<div class="lista-capitulos-nav">
+{% for cap in norma.capitulos %}
+<details class="grupo-capitulo" data-cap="{{cap.numero_romano}}"{% if loop.first %} open{% endif %}>
+<summary>
+<span class="cap-rotulo">Cap. {{cap.numero_romano}} · {{cap.faixa_artigos}}</span>
+<span class="cap-nome">{{cap.titulo}}</span>
+</summary>
+<div class="grupo-capitulo-corpo">
+{% for grupo in cap.grupos_secao %}
+{% if grupo.secao %}
+<p class="nav-secao-titulo">Seção {{grupo.secao}} — {{grupo.secao_titulo}}</p>
+{% endif %}
+<ul class="grade-links-artigos">
+{% for art in grupo.artigos %}
+<li><a href="#{{art.ancora}}" data-nav-art="{{art.ancora}}">{{art.rotulo.rstrip('.')}}</a></li>
+{% endfor %}
+</ul>
+{% endfor %}
+</div>
+</details>
+{% endfor %}
+</div>
+</details>
+</aside>
+
+<div class="coluna-artigos-norma" id="lista-artigos-norma">
+{% for cap in norma.capitulos %}
+<section class="secao-capitulo-leitor" id="cap-{{cap.numero_romano|lower}}" data-secao-cap="{{cap.numero_romano}}" aria-labelledby="titulo-cap-{{cap.numero_romano|lower}}">
+<header class="cabecalho-capitulo-leitor">
+<span class="selo-capitulo">Capítulo {{cap.numero_romano}} · {% if cap.pagina_inicial == cap.pagina_final %}p. {{cap.pagina_inicial}}{% else %}pp. {{cap.pagina_inicial}}–{{cap.pagina_final}}{% endif %}</span>
+<h2 id="titulo-cap-{{cap.numero_romano|lower}}">{{cap.titulo}}</h2>
+</header>
+
+{% for grupo in cap.grupos_secao %}
+{% if grupo.secao %}
+<h3 class="subtitulo-secao-leitor" id="cap-{{cap.numero_romano|lower}}-secao-{{grupo.secao|lower}}">Seção {{grupo.secao}} — {{grupo.secao_titulo}}</h3>
+{% endif %}
+
+{% for art in grupo.artigos %}
+<article class="artigo-norma" id="{{art.ancora}}" data-artigo="{{art.numero}}" data-capitulo="{{art.capitulo}}" data-temas="{{art.temas|join('|')}}">
+<header class="topo-artigo-norma">
+<div class="identificacao-artigo">
+<a class="titulo-ancora-artigo" href="#{{art.ancora}}">{{art.rotulo}}</a>
+<span class="localizacao-artigo">Cap. {{art.capitulo}}{% if art.secao %} · Seção {{art.secao}}{% endif %}</span>
+<ul class="temas-artigo" aria-label="Temas de gestão">
+{% for tema in art.temas %}<li>{{tema}}</li>{% endfor %}
+</ul>
+</div>
+<div class="acoes-artigo">
+<span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="copiar-link-artigo js-only" data-ancora="{{art.ancora}}" data-rotulo="{{art.rotulo.rstrip('.')}}">Copiar link</button>
+<span class="status-link-artigo" aria-live="polite"></span>
+</div>
+</header>
+
+<div class="camada-oficial" role="region" aria-label="Texto oficial de {{art.rotulo.rstrip('.')}}">
+<div class="barra-camada barra-oficial">
+<span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
+<span class="metadado-pagina">
+{% if art.pagina_inicial == art.pagina_final %}PDF p. {{art.pagina_inicial}}{% else %}PDF pp. {{art.pagina_inicial}}–{{art.pagina_final}}{% endif %}
+· <a href="{{norma.metadados.url_oficial_mec}}#page={{art.pagina_inicial}}" target="_blank" rel="noopener noreferrer">CNE/MEC ↗</a>
+· <a href="{{norma.metadados.url_oficial_dou}}" target="_blank" rel="noopener noreferrer">DOU ↗</a>
+</span>
+</div>
+<div class="corpo-oficial">
+{% for b in art.blocos %}
+<p class="disp-bloco disp-{{b.tipo}}"{% if b.ancora %} id="{{b.ancora}}"{% endif %}>{{b.texto}}</p>
+{% endfor %}
+</div>
+</div>
+
+<aside class="camada-didatica" aria-label="Leitura didática de {{art.rotulo.rstrip('.')}}">
+<div class="barra-camada barra-didatica">
+<span class="etiqueta-camada etiqueta-didatica">Leitura didática · síntese de estudo</span>
+<span class="lembrete-dou">Interpretação autoral — prevalece o texto oficial no DOU</span>
+</div>
+<dl class="grade-didatica">
+<div class="campo-didatico">
+<dt>Em linguagem clara</dt>
+<dd>{{art.didatico.em_linguagem_clara}}</dd>
+</div>
+<div class="campo-didatico">
+<dt>O que exige na gestão</dt>
+<dd>{{art.didatico.o_que_exige_na_gestao}}</dd>
+</div>
+<div class="campo-didatico">
+<dt>Prazo e responsável</dt>
+<dd>{{art.didatico.prazo_e_responsavel}}</dd>
+</div>
+<div class="campo-didatico">
+<dt>Exemplo prático</dt>
+<dd>{{art.didatico.exemplo_pratico}}</dd>
+</div>
+</dl>
+</aside>
+</article>
+{% endfor %}
+{% endfor %}
+</section>
+{% endfor %}
+
+<section id="citacao-resolucao" class="referencia-abnt" aria-labelledby="titulo-citacao-res">
+<h2 id="titulo-citacao-res">Como citar a Resolução CNE/CP nº 2/2026 (ABNT)</h2>
+<pre id="abnt-resolucao" tabindex="0">{{norma.abnt_resolucao}}</pre>
+<button type="button" class="copiar-abnt" data-alvo="abnt-resolucao">Copiar referência ABNT</button>
+<p class="status-copia" aria-live="polite"></p>
+<p class="nota-integridade-rodape">Assinatura no ato publicado: {{norma.metadados.assinatura}}. Conferência de integridade do PDF de referência ({{norma.metadados.total_paginas}} páginas): SHA-256 <code>{{norma.metadados.sha256_pdf[:16]}}…</code></p>
+</section>
+</div>
+</div>
+</main>
+{% include '_rodape_geral.html.j2' %}
+<script src="{{base}}portal.js"></script>
+<script src="{{base}}leitor_norma.js"></script>
+</body>
+</html>
