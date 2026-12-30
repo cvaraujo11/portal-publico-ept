@@ -127,6 +127,12 @@ Regras do formato:
 - `publico/feed.xml` é o RSS 2.0 estático de notícias e matérias. Novos textos entram automaticamente no feed e nas páginas `/noticias/` e `/materias/`.
 - Nunca inclua nos arquivos de `conteudo/` telefone, e-mail, CPF, endereço, links para o currículo em PDF ou dados de terceiros. `checar_pii.py` verifica todos os HTML, JSON, XML, CSS e JS de `publico/` antes de a pasta ser publicada e impede qualquer publicação se encontrar padrão de dados pessoais.
 
+### Extração local das normas (Resolução CNE/CP nº 2/2026)
+
+O PDF oficial de referência fica fora de `publico/` e fora do controle de versão, em `normas/resolucao-cne-cp-2-2026.pdf` (`/normas/*.pdf` está no `.gitignore`). A publicação e o repositório guardam somente o texto normativo validado (ato público) e os metadados em [conteudo/normas/resolucao-cne-cp-2-2026.json](conteudo/normas/resolucao-cne-cp-2-2026.json), enquanto a impressão SHA-256 e as URLs oficiais (DOU e CNE/MEC) ficam registradas em [originais_normas.json](originais_normas.json).
+
+Para reextrair localmente a partir do PDF (35 páginas físicas, 14 capítulos, 75 artigos e 29 verbetes no art. 2º), execute `uv run python extrair_resolucao.py`. Não substitua o PDF em `normas/` sem revisar o SHA-256, as páginas físicas (`1..35`) e a transcrição completa.
+
 ## Implantação (somente com autorização)
 
 O `wrangler.jsonc` publica exclusivamente `./publico` no domínio `portalept.terrasolta.eco.br` (assets estáticos da Cloudflare, com URLs limpas como `/noticias/<slug>/`). Execute `npm run deploy` apenas quando houver autorização explícita de hospedagem, depois de rodar geração, testes e verificação de dados pessoais.

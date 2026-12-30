@@ -564,6 +564,7 @@ def montar_feed(por_secao, agora):
 
 def gerar():
     from checar_pii import verificar_diretorio, verificar_texto
+    from extrair_resolucao import carregar_norma_validada
 
     destino = BASE / "publico"
     tmp = Path(tempfile.mkdtemp(prefix=".build-publico-", dir=BASE))
@@ -608,6 +609,7 @@ def gerar():
 
         por_secao = carregar_conteudo(ambiente, tmp)
         materias = por_secao["materias"]
+        norma_dcn = carregar_norma_validada()
         pasta_normas = tmp / "normas"
         pasta_normas.mkdir(parents=True, exist_ok=True)
         (pasta_normas / "index.html").write_text(
@@ -616,6 +618,7 @@ def gerar():
                 local=False,
                 secao="normas",
                 materias=materias,
+                norma=norma_dcn,
                 titulo_pagina="Normas em linguagem clara · Observatório EPT",
                 descricao_pagina=(
                     "Leitura orientada da Resolução CNE/CP nº 2/2026: vigência, revogações, "

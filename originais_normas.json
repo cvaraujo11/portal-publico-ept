@@ -1,0 +1,12 @@
+{
+  "resolucao-cne-cp-2-2026": {
+    "arquivo": "normas/resolucao-cne-cp-2-2026.pdf",
+    "sha256": "8585bec25f27a35c97eff04f75f0d37e1134fc9119888ac6eab2234a36bca233",
+    "paginas": 35,
+    "identificacao": "Resolução CNE/CP nº 2, de 11 de novembro de 2026",
+    "dou": "Diário Oficial da União de 11/11/2026, Seção 1, pág. 141",
+    "url_oficial_dou": "https://www.in.gov.br/leiturajornal?data=11-11-2026&secao=do1",
+    "url_oficial_mec": "https://www.gov.br/mec/pt-br/cne/2026/novembro-2026/rcp002_26.pdf",
+    "aviso": "Não substitua o PDF local sem revisar o SHA-256, as páginas físicas (1..35) e a transcrição dos 75 artigos."
+  }
+}

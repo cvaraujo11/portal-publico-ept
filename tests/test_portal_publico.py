@@ -3,6 +3,7 @@ import json
 import re
 import runpy
 from datetime import date, timedelta
+from html import unescape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -416,3 +417,64 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
         check=False,
     )
     assert r.returncode == 0, r.stderr
+
+
+def test_resolucao_2_2026_extracao_e_integridade(tmp_path):
+    ext = runpy.run_path(str(BASE / "extrair_resolucao.py"))
+    originais = json.loads((BASE / "originais_normas.json").read_text(encoding="utf-8"))
+    reg = originais["resolucao-cne-cp-2-2026"]
+
+    assert "/normas/*.pdf" in (BASE / ".gitignore").read_text(encoding="utf-8")
+    assert not list(PUBLICO.rglob("*.pdf"))
+
+    dados = ext["carregar_norma_validada"]()
+    meta = dados["metadados"]
+    assert meta["sha256_pdf"] == reg["sha256"]
+    assert len(meta["sha256_pdf"]) == 64
+    assert meta["url_oficial_dou"].startswith("https://www.in.gov.br/")
+    assert meta["url_oficial_mec"].startswith("https://www.gov.br/mec/")
+    assert meta["total_paginas"] == 35
+    assert meta["total_capitulos"] == 14
+    assert meta["total_artigos"] == 75
+    assert meta["data_publicacao"] == "11/11/2026"
+    assert meta["assinatura"] == "CESAR CALLEGARI"
+
+    assert [c["numero_romano"] for c in dados["capitulos"]] == ext["CAPITULOS_ROMANOS"]
+    assert [a["numero"] for a in dados["artigos"]] == list(range(1, 76))
+    assert len(dados["verbetes_art_2"]) == 29
+    assert [v["inciso"] for v in dados["verbetes_art_2"]] == ext["INCISOS_ART_2"]
+    assert len(dados["verbetes_art_48"]) == 8
+
+    for art in dados["artigos"]:
+        assert 1 <= art["pagina_inicial"] <= art["pagina_final"] <= 35
+        assert art["temas"]
+        assert "=== PAGE" not in art["texto"]
+        assert "\ufffe" not in art["texto"] and "\ufffd" not in art["texto"]
+        assert "CESAR CALLEGARI" not in art["texto"]
+    assert "pós-graduação" in dados["artigos"][1]["texto"]
+    assert dados["artigos"][27]["pagina_inicial"] == 14 and dados["artigos"][27]["pagina_final"] == 15
+    assert dados["artigos"][74]["pagina_inicial"] == 35
+
+    normas_html = unescape((PUBLICO / "normas/index.html").read_text(encoding="utf-8"))
+    assert meta["url_oficial_dou"] in normas_html
+    assert meta["url_oficial_mec"] in normas_html
+
+    caminho_pdf = BASE / reg["arquivo"]
+    if caminho_pdf.is_file():
+        reextraido = ext["extrair_do_pdf"](caminho_pdf)
+        assert dados == reextraido
+
+    adulterado = json.loads(json.dumps(dados))
+    adulterado["metadados"]["sha256_pdf"] = "0" * 64
+    arq_ruim = tmp_path / "adulterado.json"
+    arq_ruim.write_text(json.dumps(adulterado), encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256"):
+        ext["carregar_norma_validada"](caminho_json=arq_ruim)
+
+    com_artefato = json.loads(json.dumps(dados))
+    com_artefato["artigos"][74]["blocos"][0]["texto"] += " CESAR CALLEGARI"
+    com_artefato["artigos"][74]["texto"] = com_artefato["artigos"][74]["blocos"][0]["texto"]
+    arq_artefato = tmp_path / "artefato.json"
+    arq_artefato.write_text(json.dumps(com_artefato), encoding="utf-8")
+    with pytest.raises(ValueError, match="Assinatura|Artefato"):
+        ext["carregar_norma_validada"](caminho_json=arq_artefato)
