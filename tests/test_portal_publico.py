@@ -1,9 +1,30 @@
+import csv
 import json
+import re
 import runpy
+from datetime import date, timedelta
 from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import pytest
+import yaml
 
 BASE = Path(__file__).resolve().parents[1]
 PUBLICO = BASE / "publico"
+
+
+def mod_gerar():
+    return runpy.run_path(str(BASE / "gerar.py"))
+
+
+def slugs_origem(secao):
+    saida = []
+    for p in sorted((BASE / "conteudo" / secao).glob("*.md")):
+        linhas = p.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+        fim = linhas[1:].index("---") + 1
+        fm = yaml.safe_load("\n".join(linhas[1:fim]))
+        saida.append(fm.get("slug") or p.stem)
+    return sorted(saida)
 
 
 def test_eventos_publicados():
@@ -18,10 +39,28 @@ def test_eventos_publicados():
 def test_publicacao_limitada_ao_catalogo():
     dados = json.loads((PUBLICO / "dados.json").read_text())
     html = (PUBLICO / "index.html").read_text()
-    assert "../planos/" not in html
-    assert "curriculo-claudio" not in html
-    permitidos = {"index.html", "dados.json", "indicadores.schema.json", "detalhes.schema.json"}
-    permitidos.add("fonte-rr-2027-p54.webp")
+    html_local = (BASE / "index.html").read_text()
+    for texto in (html, html_local):
+        assert "../planos/" not in texto
+        assert "curriculo-claudio" not in texto
+    permitidos = {
+        "index.html",
+        "dados.json",
+        "indicadores.schema.json",
+        "detalhes.schema.json",
+        "feed.xml",
+        "estilo.css",
+        "portal.js",
+        "explorar.js",
+        "fonte-rr-2027-p54.webp",
+        "sobre/index.html",
+        "normas/index.html",
+        "noticias/index.html",
+        "materias/index.html",
+    }
+    for secao in ("noticias", "materias"):
+        for slug in slugs_origem(secao):
+            permitidos.add(f"{secao}/{slug}/index.html")
     for item in dados["planos"]:
         assert 1 <= int(item["pagina"]) <= item["paginas"]
         assert item["imagem"].endswith(".webp")
@@ -32,24 +71,46 @@ def test_publicacao_limitada_ao_catalogo():
             assert fonte["imagem"].endswith(".webp")
             assert fonte["imagem"] in html
             permitidos.add(fonte["imagem"])
-    assert {p.name for p in PUBLICO.iterdir()} == permitidos
+    reais_arquivos = {p.relative_to(PUBLICO).as_posix() for p in PUBLICO.rglob("*") if p.is_file()}
+    assert reais_arquivos == permitidos
+    assert not list(BASE.glob(".build-publico-*"))
 
 
 def test_escopo_editorial():
     dados = json.loads((PUBLICO / "dados.json").read_text())
     assert {item["etapa"] for item in dados["eventos"]} == {"Edital"}
     assert {item["periodo"] for item in dados["planos"]} == {"2027"}
-    for nome in ("dados.json", "index.html"):
-        texto = (PUBLICO / nome).read_text().casefold()
-        for termo in (
-            "convocaç",
-            "convocado",
-            "homologaç",
-            "resultado final",
-            "aprovados",
-            "folha de pagamento",
-        ):
+    with (BASE / "eventos.csv").open(encoding="utf-8") as f:
+        assert {r["etapa"] for r in csv.DictReader(f)} == {"Edital"}
+    proibidos = (
+        "convocaç",
+        "convocado",
+        "homologaç",
+        "resultado final",
+        "aprovados",
+        "folha de pagamento",
+    )
+    campos_evento = ("processo", "resumo", "etapa", "titulo", "fonte", "forma")
+    for item in dados["eventos"]:
+        texto = " ".join(str(item[k]) for k in campos_evento).casefold()
+        for termo in proibidos:
             assert termo not in texto
+    for ficha in dados["formas"]:
+        texto = " ".join(str(v) for v in ficha.values()).casefold()
+        for termo in proibidos:
+            assert termo not in texto
+
+
+def test_verificacao_pii_cobre_toda_pasta_publica():
+    import runpy
+
+    verificador = runpy.run_path(str(BASE / "checar_pii.py"))
+    assert verificador["verificar_diretorio"](PUBLICO) == []
+    assert verificador["verificar_texto"]((BASE / "index.html").read_text(), "local") == []
+    assert "curriculo*.pdf" in (BASE / ".gitignore").read_text()
+    assert not [p for p in PUBLICO.rglob("*") if "curriculo" in p.name.lower()]
+    sintetico = verificador["verificar_texto"]("CPF 123.456.789-09, a@b.com, (75) 99999-1234", "teste")
+    assert len(sintetico) >= 3
 
 
 def test_comparativo_reproduzivel():
@@ -168,3 +229,190 @@ def test_formas_por_uf():
             else:
                 assert url.startswith("https://")
             assert f'href="{url}"' in html
+
+
+def test_peso_e_ancoras_sem_javascript():
+    publico_html = (PUBLICO / "index.html").read_text()
+    local_html = (BASE / "index.html").read_text()
+    assert len(publico_html.encode("utf-8")) < 300_000
+    assert "const planos=" not in publico_html
+    for html in (publico_html, local_html):
+        for ancora in ("#formas", "#planos", "#explorar", "#inicio"):
+            assert f'href="{ancora}"' in html
+        assert '<a class="pular" href="#conteudo">Pular para o conteúdo</a>' in html
+        assert 'id="conteudo"' in html
+        assert 'href="sobre/index.html"' in html or 'href="publico/sobre/index.html"' in html
+        for secao_id in ("inicio", "formas", "planos", "explorar"):
+            m = re.search(rf'<section[^>]*id="{secao_id}"[^>]*>', html)
+            assert m and "hidden" not in m.group(0)
+    assert "noindex" not in publico_html
+    assert '<meta name="robots" content="noindex">' in local_html
+    assert 'data-url-dados="dados.json"' in publico_html
+    assert 'data-url-dados="publico/dados.json"' in local_html
+    assert "<em>Edital</em>" not in publico_html
+    assert "motivo-celula" in publico_html
+    assert "R$ 192,5 mi" in publico_html
+    assert "R$ 192.451.897,33" in publico_html
+
+
+def test_contas_de_reais_compactos():
+    g = mod_gerar()
+    assert g["reais_compacto"](19245189733) == "R$ 192,5 mi"
+    assert g["reais_compacto"](199740548719) == "R$ 2 bi"
+    assert g["reais_compacto"](19250000000000) == "R$ 192,5 bi"
+    assert g["reais_compacto"](None) == "—"
+
+
+def test_markdown_frontmatter_seguranca_e_validacao(tmp_path):
+    g = mod_gerar()
+    md = g["MarkdownIt"]("commonmark", {"html": False}).enable("table")
+    base_ok = {
+        "titulo": "Título de teste",
+        "data": "29/12/2026",
+        "tipo": "Matéria",
+        "resumo": "Resumo de teste.",
+        "fontes": ["Fonte bibliográfica sem link"],
+        "tags": ["ept"],
+    }
+    corpo = "## Seção A\n\nTexto.\n\n## Seção A\n\n<script>alert(1)</script>\n"
+
+    def escrever(nome, dados, corpo_texto=corpo):
+        p = tmp_path / nome
+        p.write_text(
+            "---\n" + yaml.safe_dump(dados, allow_unicode=True) + "---\n" + corpo_texto, encoding="utf-8"
+        )
+        return p
+
+    art = g["ler_markdown"](escrever("valido.md", base_ok), "materias", md, "29/12/2026")
+    assert art["data_br"] == "29/12/2026"
+    assert [s["id"] for s in art["sumario"][:2]] == ["secao-a", "secao-a-2"]
+    assert "<script>" not in art["html"]
+    assert "&lt;script&gt;" in art["html"]
+    assert "SOUZA, Cláudio Vinícius Araújo de." in art["abnt"]
+    assert art["url_canonica"] in art["abnt"]
+
+    faltando = {k: v for k, v in base_ok.items() if k != "resumo"}
+    with pytest.raises(ValueError, match="resumo"):
+        g["ler_markdown"](escrever("sem-resumo.md", faltando), "materias", md, "29/12/2026")
+    with pytest.raises(ValueError, match="Slug"):
+        g["ler_markdown"](
+            escrever("slug-ruim.md", {**base_ok, "slug": "Slug Com Espaço"}), "materias", md, "29/12/2026"
+        )
+    with pytest.raises(ValueError, match="URL"):
+        g["ler_markdown"](
+            escrever("url-ruim.md", {**base_ok, "fontes": [{"titulo": "x", "url": "javascript:alert(1)"}]}),
+            "materias",
+            md,
+            "29/12/2026",
+        )
+    with pytest.raises(ValueError, match="Data"):
+        g["ler_markdown"](
+            escrever("data-ruim.md", {**base_ok, "data": "31/02/2026"}), "materias", md, "29/12/2026"
+        )
+    ano = g["ler_markdown"](escrever("ano.md", {**base_ok, "data": "2026"}), "materias", md, "29/12/2026")
+    assert ano["data_br"] == "2026"
+
+
+def test_paginas_editoriais_og_canonical_abnt_e_indice():
+    dados = json.loads((PUBLICO / "dados.json").read_text())
+    esperado = {
+        "noticias": slugs_origem("noticias"),
+        "materias": slugs_origem("materias"),
+    }
+    assert esperado["noticias"] and esperado["materias"]
+    for secao, slugs in esperado.items():
+        indice = (PUBLICO / secao / "index.html").read_text()
+        for slug in slugs:
+            arq = PUBLICO / secao / slug / "index.html"
+            assert arq.is_file()
+            assert f"{secao}/{slug}/index.html" in indice
+            html = arq.read_text()
+            canonica = f"https://portalept.terrasolta.eco.br/{secao}/{slug}/"
+            assert f'<link rel="canonical" href="{canonica}">' in html
+            assert '<meta property="og:title"' in html
+            assert f'<meta property="og:url" content="{canonica}">' in html
+            assert '<meta property="og:type" content="article">' in html
+            assert "noindex" not in html
+            assert "Copiar referência ABNT" in html
+            pre = re.search(r'<pre id="abnt-texto"[^>]*>(.*?)</pre>', html, re.S).group(1)
+            assert canonica in pre and "Disponível em:" in pre
+            assert 'id="fontes"' in html
+            assert 'class="sumario"' in html
+            assert 'href="../sobre/index.html"' not in html  # usa ../../sobre
+            assert 'href="../../sobre/index.html"' in html
+            assert 'href="../../normas/index.html"' in html
+    assert "11/11/2026" in (PUBLICO / "normas/index.html").read_text()
+    assert dados["planos"]
+
+
+def test_normas_sobre_independencia_e_prazos():
+    normas = (PUBLICO / "normas/index.html").read_text()
+    for data in ("11/11/2026", "10/05/2027", "11/11/2028", "31/12/2030"):
+        assert data in normas
+    assert "75 artigos" in normas
+    assert "Diário Oficial da União" in normas
+    assert "prevalece sempre o texto oficial" in normas
+    assert date(2026, 11, 11) + timedelta(days=180) == date(2027, 5, 10)
+
+    sobre = (PUBLICO / "sobre/index.html").read_text()
+    for trecho in (
+        "Cláudio Vinícius Araújo de Souza",
+        "Gestão na Educação Profissional e Tecnológica",
+        "Instituto Federal Baiano",
+        "Independência editorial",
+        "Ministério da Educação (MEC)",
+        "Conselho Nacional de Educação (CNE)",
+        "prevalece sempre o texto oficial",
+        "github.com/cvaraujo11",
+        "linkedin.com/in/claudio-vinicius-araujo-de-souza",
+        'href="../index.html#metodo"',
+    ):
+        assert trecho in sobre
+    publico_index = (PUBLICO / "index.html").read_text()
+    assert 'href="sobre/index.html"' in publico_index
+
+
+def test_feed_rss_consistente_com_paginas():
+    arvore = ET.parse(PUBLICO / "feed.xml")
+    raiz = arvore.getroot()
+    assert raiz.tag == "rss"
+    canal = raiz.find("channel")
+    assert canal.findtext("language") == "pt-BR"
+    itens = canal.findall("item")
+    links = [it.findtext("link") for it in itens]
+    assert len(links) == len(set(links))
+    assert any("/noticias/" in link for link in links)
+    assert any("/materias/" in link for link in links)
+    for it in itens:
+        link = it.findtext("link")
+        assert link.startswith("https://portalept.terrasolta.eco.br/")
+        rel = link.removeprefix("https://portalept.terrasolta.eco.br/")
+        secao, slug, vazio = rel.split("/")
+        assert secao in ("noticias", "materias") and vazio == ""
+        assert it.findtext("guid") == link
+        html = (PUBLICO / secao / slug / "index.html").read_text()
+        titulo = it.findtext("title")
+        assert titulo in html
+        indice = (PUBLICO / secao / "index.html").read_text()
+        assert f"{secao}/{slug}/index.html" in indice
+
+
+def test_sintaxe_javascript_classica_se_node_disponivel():
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node não instalado")
+    codigo = (
+        "const vm=require('vm'),fs=require('fs');"
+        "for (const f of process.argv.slice(1)) new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});"
+    )
+    r = subprocess.run(
+        [node, "-e", codigo, "portal.js", "explorar.js"],
+        cwd=BASE,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r.returncode == 0, r.stderr

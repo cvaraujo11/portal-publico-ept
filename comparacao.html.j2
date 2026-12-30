@@ -1,7 +1,7 @@
 <div class="comparar">
 <div class="legenda">
 <p><b>Expansão</b> reúne metas de novas matrículas ou vagas de estudantes. Goiás mede o incremento da oferta. Os valores em reais incluem despesas além das novas turmas.</p>
-<p>O traço indica que o dado não foi isolado para 2027. Abra o nome do estado para conferir as ressalvas, os cálculos e as páginas usadas.</p>
+<p>O traço indica que o dado não foi isolado para 2027: clique no próprio traço para ler o motivo, ou abra o nome do estado para conferir todas as ressalvas, cálculos e páginas usadas.</p>
 </div>
 <div class="rolagem" tabindex="0" role="region" aria-label="Comparativo estadual de 2027">
 <table>
@@ -11,36 +11,41 @@
 <th scope="col" {% if loop.first %}aria-sort="ascending"{% endif %}><button data-campo="{{campo}}">{{titulo}} <span aria-hidden="true">{{'↑' if loop.first else '↕'}}</span></button></th>
 {% endfor %}
 </tr></thead>
-{% for plano in lista %}
+{% for plano in planos %}
 {% set d = plano.indicadores %}
 <tbody data-uf="{{plano.uf}}">
 <tr>
 <th scope="row" data-valor="{{plano.estado}}"><button aria-expanded="false" aria-controls="nota-{{plano.uf}}">{{plano.estado}}</button></th>
-{% for key in ['expansao','direta','parcerias','turmas','recursos_ept'] %}
+{% for key,label in [('expansao','Expansão'),('direta','Rede própria'),('parcerias','Parcerias'),('turmas','Novas turmas'),('recursos_ept','Recursos para EPT')] %}
 {% set m = d[key] %}
-<td data-valor="{{m.valor if m.valor is not none else ''}}" {% if m.motivo %}title="{{m.motivo}}"{% endif %}>
-{% if key=='recursos_ept' %}{{m.valor|reais}}<span>{{d.natureza}}</span>
-{% else %}{{m.valor|numero}}{% if m.calculo %}<sup title="Soma de parcelas">∗</sup>{% endif %}
-{% if key=='expansao' and plano.uf in ['GO','RS','AL','PE','AC','AP','CE','RJ','RR'] %}<span>{{ {'GO':'Incremento','RS':'Inclui 2026','AL':'Ver divergência','PE':'Ano incerto','CE':'Preliminar','AC':'Ver divergência','AP':'Ver divergência','RJ':'Ver orçamento','RR':'Ver divergência'}[plano.uf] }}</span>{% endif %}
+<td data-valor="{{m.valor if m.valor is not none else ''}}">
+{% if key=='recursos_ept' %}
+  {% if m.valor is not none %}<b class="moeda">{{m.valor|reais_compacto}}</b><span class="valor-exato">{{m.valor|reais}}</span>{% else %}<details class="motivo-celula"><summary aria-label="{{label}} de {{plano.estado}}: motivo">—</summary><p>{{m.motivo}}</p></details>{% endif %}
+  <span>{{d.natureza}}</span>
+{% elif m.valor is not none %}
+  {{m.valor|numero}}{% if m.calculo %}<sup title="Soma de parcelas">∗</sup>{% endif %}
+  {% if key=='expansao' and plano.uf in ['GO','RS','AL','PE','AC','AP','CE','RJ','RR'] %}<span>{{ {'GO':'Incremento','RS':'Inclui 2026','AL':'Ver divergência','PE':'Ano incerto','CE':'Preliminar','AC':'Ver divergência','AP':'Ver divergência','RJ':'Ver orçamento','RR':'Ver divergência'}[plano.uf] }}</span>{% endif %}
+{% else %}
+  <details class="motivo-celula"><summary aria-label="{{label}} de {{plano.estado}}: motivo">—</summary><p>{{m.motivo}}</p></details>
 {% endif %}
 </td>
 {% endfor %}
 </tr>
 <tr id="nota-{{plano.uf}}" hidden><td colspan="6">
 <p>{{d.nota}}</p>
-{% for key,label in [('expansao','Expansão'),('direta','Rede própria'),('parcerias','Parcerias'),('turmas','Turmas')] %}
+<p>Recursos para EPT · {{d.recursos_ept.valor|reais}} ({{d.natureza}})</p>
+{% for key,label in [('expansao','Expansão'),('direta','Rede própria'),('parcerias','Parcerias'),('turmas','Turmas'),('recursos_ept','Recursos para EPT')] %}
 {% set m=d[key] %}
 {% if m.calculo %}<p>{{label}} · {{m.calculo.replace('+',' + ')}} = {{m.valor|numero}}</p>{% endif %}
-{% if m.motivo and (key=='turmas' or key=='expansao' or (key=='direta' and d.expansao.valor is not none) or (key=='parcerias' and d.direta.valor is not none)) %}<p>{{label}} · {{m.motivo}}</p>{% endif %}
+{% if m.motivo %}<p>{{label}} · {{m.motivo}}</p>{% endif %}
 {% endfor %}
 {% for fonte in plano.fontes_indicadores %}
-<a href="{{'publico/' if local}}{{fonte.imagem}}" target="_blank" rel="noopener">{{'Oferta' if fonte.pagina in d.expansao.paginas else ''}}{{' e ' if fonte.pagina in d.expansao.paginas and fonte.pagina in d.recursos_ept.paginas else ''}}{{'Recursos' if fonte.pagina in d.recursos_ept.paginas else ''}} · p. {{fonte.pagina}} ↗</a>
+<a href="{{base}}{{fonte.imagem}}" target="_blank" rel="noopener">{{'Oferta' if fonte.pagina in d.expansao.paginas else ''}}{{' e ' if fonte.pagina in d.expansao.paginas and fonte.pagina in d.recursos_ept.paginas else ''}}{{'Recursos' if fonte.pagina in d.recursos_ept.paginas else ''}} · p. {{fonte.pagina}} ↗</a>
 {% endfor %}
 </td></tr>
 </tbody>
 {% endfor %}
 </table>
 </div>
-<p class="rodape">∗ Soma de parcelas informadas no plano. Os valores financeiros representam previsões, orçamentos ou pisos de aplicação. A execução pode variar. <a href="{{'publico/' if local}}indicadores.schema.json" download>Baixar esquema JSON ↓</a></p>
+<p class="rodape">∗ Soma de parcelas informadas no plano. Os valores financeiros representam previsões, orçamentos ou pisos de aplicação. A execução pode variar. <a href="{{base}}indicadores.schema.json" download>Baixar esquema JSON ↓</a></p>
 </div>
-<h2>Fichas dos planos</h2>

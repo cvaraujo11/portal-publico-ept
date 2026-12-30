@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Observatório EPT — Notícias e Matérias</title>
+    <link>https://portalept.terrasolta.eco.br/</link>
+    <description>Notícias e matérias de estudo sobre Educação Profissional e Tecnológica.</description>
+    <language>pt-BR</language>
+    <lastBuildDate>Tue, 29 Dec 2026 23:00:31 -0300</lastBuildDate>
+    <item>
+      <title>Portal passa a reunir catálogo de planos de 2027, contratações e estudos sobre as DCNs</title>
+      <link>https://portalept.terrasolta.eco.br/noticias/portal-publica-catalogo-2027-e-formas-de-contratacao/</link>
+      <guid isPermaLink="true">https://portalept.terrasolta.eco.br/noticias/portal-publica-catalogo-2027-e-formas-de-contratacao/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 -0300</pubDate>
+      <description>O Observatório EPT reorganiza seu catálogo público e cria seções permanentes de notícias, matérias e normas didáticas para apoiar quem estuda e acompanha a educação profissional nas redes estaduais.</description>
+      <category>portal</category>
+      <category>planos de aplicação</category>
+      <category>contratação docente</category>
+      <category>DCN EPT</category>
+    </item>
+    <item>
+      <title>Resolução CNE/CP nº 2/2026: vigência, revogações e as quatro datas de transição na EPT</title>
+      <link>https://portalept.terrasolta.eco.br/materias/resolucao-cne-cp-2-2026-prazos-e-transicao/</link>
+      <guid isPermaLink="true">https://portalept.terrasolta.eco.br/materias/resolucao-cne-cp-2-2026-prazos-e-transicao/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Publicada em 11/11/2026, a nova DCN da Educação Profissional e Tecnológica tem 75 artigos e prazos distintos para normas complementares, adequação de cursos, docentes e revogações. Veja o mapa inicial para gestores e estudantes.</description>
+      <category>DCN EPT</category>
+      <category>Resolução CNE/CP nº 2/2026</category>
+      <category>prazos</category>
+      <category>PPC</category>
+      <category>docentes</category>
+    </item>
+  </channel>
+</rss>

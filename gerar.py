@@ -4,18 +4,44 @@ import csv
 import json
 import os
 import re
-from datetime import datetime
+import shutil
+import tempfile
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
 from hashlib import sha256
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
+from xml.etree import ElementTree as ET
 
 import pypdfium2 as pdf
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
 BASE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("EPT_DIR", BASE.parent / "ept"))
+SITE = "https://portalept.terrasolta.eco.br"
+AUTOR = "Cláudio Vinícius Araújo de Souza"
+ABNT_AUTOR = "SOUZA, Cláudio Vinícius Araújo de"
+FUSO_BR = timezone(timedelta(hours=-3))
+SECOES = {
+    "noticias": (
+        "Notícias",
+        "Notícia",
+        "notícia",
+        "Atualizações do portal, do acervo e da política educacional.",
+    ),
+    "materias": (
+        "Matérias",
+        "Matéria",
+        "matéria",
+        "Análises e explicações em profundidade sobre EPT, normas e dados estaduais.",
+    ),
+}
+CHAVES_FRONTMATTER = ("titulo", "data", "tipo", "resumo", "fontes", "tags")
 ESTADOS = dict(
     AC="Acre",
     AL="Alagoas",
@@ -46,14 +72,22 @@ def ler(nome):
 
 def eventos():
     fontes = {}
-    for caminho in (ROOT / "src/panorama/estados").glob("*/fontes.yaml"):
-        for fonte in yaml.safe_load(caminho.read_text())["fontes"]:
-            fontes[caminho.parent.name.upper(), fonte["id"]] = fonte
+    locais = yaml.safe_load((BASE / "fontes_eventos.yaml").read_text(encoding="utf-8"))["fontes"]
+    for fonte in locais:
+        fontes[fonte["uf"], fonte["id"]] = fonte
+    externas = ROOT / "src/panorama/estados"
+    if externas.is_dir():
+        for caminho in externas.glob("*/fontes.yaml"):
+            for fonte in yaml.safe_load(caminho.read_text(encoding="utf-8"))["fontes"]:
+                fontes[caminho.parent.name.upper(), fonte["id"]] = fonte
     itens = ler("eventos.csv")
     for item in itens:
         if item["etapa"] != "Edital":
             raise ValueError("A linha do tempo aceita somente editais de abertura.")
-        fonte = fontes[item["uf"], item["fonte"]]
+        chave = (item["uf"], item["fonte"])
+        if chave not in fontes:
+            raise ValueError(f"Fonte não cadastrada em fontes_eventos.yaml: {chave}")
+        fonte = fontes[chave]
         item.update(url=fonte["url"], titulo=fonte["titulo"], estado=ESTADOS[item["uf"]])
         item["ano"] = item["data"][-4:]
         if not item["url"].startswith(("http://", "https://")):
@@ -170,6 +204,17 @@ def reais(centavos):
     if centavos is None:
         return "—"
     return f"R$ {numero(centavos // 100)},{centavos % 100:02d}"
+
+
+def reais_compacto(centavos):
+    if centavos is None:
+        return "—"
+    valor = centavos / 100
+    for divisor, sufixo in ((1_000_000_000, "bi"), (1_000_000, "mi")):
+        if abs(valor) >= divisor:
+            texto = f"{valor / divisor:.1f}".replace(".", ",").removesuffix(",0")
+            return f"R$ {texto} {sufixo}"
+    return reais(centavos)
 
 
 def planos(destino):
@@ -307,28 +352,305 @@ def formas(destino):
     return sorted(fichas, key=lambda f: f["estado"])
 
 
+def validar_url(url):
+    if not isinstance(url, str):
+        raise ValueError(f"URL inválida: {url!r}")
+    partes = urlparse(url)
+    if partes.scheme not in ("http", "https") or not partes.netloc:
+        raise ValueError(f"URL deve ser http(s) válida: {url}")
+    return url
+
+
+def slug_texto(texto):
+    base = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+    return base or "secao"
+
+
+def normalizar_data(valor, origem):
+    if isinstance(valor, datetime):
+        valor = valor.date()
+    if isinstance(valor, date):
+        br = valor.strftime("%d/%m/%Y")
+    elif isinstance(valor, str):
+        br = valor.strip()
+        try:
+            if re.fullmatch(r"\d{2}/\d{2}/\d{4}", br):
+                dt = datetime.strptime(br, "%d/%m/%Y").date()
+            elif re.fullmatch(r"\d{4}", br):
+                dt = date(int(br), 1, 1)
+            else:
+                raise ValueError
+        except ValueError as exc:
+            raise ValueError(f"Data inválida em {origem}: use dd/mm/aaaa ou aaaa ({valor!r})") from exc
+        br = dt.strftime("%d/%m/%Y") if len(valor.strip()) == 10 else str(dt.year)
+    else:
+        raise ValueError(f"Data inválida em {origem}: {valor!r}")
+    completa = len(br) == 10
+    dt = datetime.strptime(br, "%d/%m/%Y").date() if completa else date(int(br), 1, 1)
+    return {
+        "data_br": br,
+        "data_iso": dt.isoformat() if completa else str(dt.year),
+        "ordem": (dt.year, dt.timetuple().tm_yday if completa else 0),
+        "pub_dt": datetime(dt.year, dt.month, dt.day, 12, 0, tzinfo=FUSO_BR),
+    }
+
+
+def render_markdown(md, corpo):
+    tokens = md.parse(corpo, {})
+    sumario = []
+    usados = {}
+    for i, tok in enumerate(tokens):
+        if tok.type == "heading_open" and tok.tag in ("h2", "h3") and i + 1 < len(tokens):
+            texto = tokens[i + 1].content
+            raiz = slug_texto(texto)
+            usados[raiz] = usados.get(raiz, 0) + 1
+            hid = raiz if usados[raiz] == 1 else f"{raiz}-{usados[raiz]}"
+            tok.attrSet("id", hid)
+            sumario.append({"nivel": int(tok.tag[1]), "id": hid, "texto": texto})
+    sumario.extend(
+        [
+            {"nivel": 2, "id": "citacao", "texto": "Como citar este texto"},
+            {"nivel": 2, "id": "fontes", "texto": "Referências e fontes"},
+        ]
+    )
+    return md.renderer.render(tokens, md.options, {}), sumario
+
+
+def ler_markdown(caminho, secao, md, acesso_br):
+    bruto = caminho.read_text(encoding="utf-8").replace("\r\n", "\n")
+    linhas = bruto.split("\n")
+    if not linhas or linhas[0].strip() != "---" or "---" not in linhas[1:]:
+        raise ValueError(f"Frontmatter ausente em {caminho}")
+    fim = linhas[1:].index("---") + 1
+    fm = yaml.safe_load("\n".join(linhas[1:fim]))
+    corpo = "\n".join(linhas[fim + 1 :])
+    if not isinstance(fm, dict):
+        raise ValueError(f"Frontmatter deve ser um mapa YAML em {caminho}")
+    for chave in CHAVES_FRONTMATTER:
+        if chave not in fm:
+            raise ValueError(f"Campo {chave} ausente no frontmatter de {caminho}")
+    for chave in ("titulo", "tipo", "resumo"):
+        if not isinstance(fm[chave], str) or not fm[chave].strip():
+            raise ValueError(f"Campo {chave} vazio em {caminho}")
+    slug = fm.get("slug") or caminho.stem
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(slug)) or slug in ("index", "feed"):
+        raise ValueError(f"Slug inválido em {caminho}: {slug}")
+    datas = normalizar_data(fm["data"], caminho)
+    fontes = []
+    if not isinstance(fm["fontes"], list) or not fm["fontes"]:
+        raise ValueError(f"Informe ao menos uma fonte em {caminho}")
+    for fonte in fm["fontes"]:
+        if isinstance(fonte, str) and fonte.strip():
+            fontes.append({"titulo": fonte.strip(), "url": None})
+        elif isinstance(fonte, dict) and fonte.get("titulo") and fonte.get("url"):
+            fontes.append({"titulo": str(fonte["titulo"]), "url": validar_url(fonte["url"])})
+        else:
+            raise ValueError(f"Fonte inválida em {caminho}: {fonte!r}")
+    if not isinstance(fm["tags"], list) or not all(isinstance(t, str) and t.strip() for t in fm["tags"]):
+        raise ValueError(f"Tags inválidas em {caminho}")
+    relacionados = fm.get("relacionados") or []
+    if not isinstance(relacionados, list):
+        raise ValueError(f"Relacionados deve ser lista em {caminho}")
+    for rel in relacionados:
+        if not isinstance(rel, dict) or not rel.get("rotulo") or not rel.get("url"):
+            raise ValueError(f"Item relacionado inválido em {caminho}")
+        if not (rel["url"].startswith("/") or rel["url"].startswith(("http://", "https://"))):
+            raise ValueError(f"URL relacionada deve ser /... ou http(s) em {caminho}: {rel['url']}")
+    secao_label, _, _, _ = SECOES[secao]
+    html_corpo, sumario = render_markdown(md, corpo)
+    url_canonica = f"{SITE}/{secao}/{slug}/"
+    abnt = (
+        f"{ABNT_AUTOR}. {fm['titulo'].strip()}. Observatório EPT, {datas['data_br']}, [online]. "
+        f"Disponível em: {url_canonica}. Acesso em: {acesso_br}."
+    )
+    return {
+        "secao": secao,
+        "secao_label": secao_label,
+        "slug": slug,
+        "titulo": fm["titulo"].strip(),
+        "tipo": fm["tipo"].strip(),
+        "resumo": fm["resumo"].strip(),
+        "autor": str(fm.get("autor") or AUTOR),
+        "tags": [t.strip() for t in fm["tags"]],
+        "didatico": bool(fm.get("didatico", False)),
+        "fontes": fontes,
+        "relacionados": relacionados,
+        "html": html_corpo,
+        "sumario": sumario,
+        "abnt": abnt,
+        "url_canonica": url_canonica,
+        **datas,
+    }
+
+
+def carregar_conteudo(ambiente, tmp):
+    md = MarkdownIt("commonmark", {"html": False, "breaks": False}).enable("table")
+    acesso_br = date.today().strftime("%d/%m/%Y")
+    por_secao = {}
+    for secao, (label, _, secao_singular, descricao) in SECOES.items():
+        itens = []
+        for caminho in sorted((BASE / "conteudo" / secao).glob("*.md")):
+            itens.append(ler_markdown(caminho, secao, md, acesso_br))
+        slugs = [it["slug"] for it in itens]
+        if len(set(slugs)) != len(slugs):
+            raise ValueError(f"Slugs duplicados na seção {secao}: {slugs}")
+        itens.sort(key=lambda it: it["ordem"], reverse=True)
+        por_secao[secao] = itens
+
+        pasta_indice = tmp / secao
+        pasta_indice.mkdir(parents=True, exist_ok=True)
+        url_indice = f"{SITE}/{secao}/"
+        (pasta_indice / "index.html").write_text(
+            ambiente.get_template("lista_artigos.html.j2").render(
+                base="../",
+                local=False,
+                secao=secao,
+                itens=itens,
+                secao_label=label,
+                secao_singular=secao_singular,
+                titulo_pagina=f"{label} · Observatório EPT",
+                descricao_pagina=descricao,
+                url_canonica=url_indice,
+            ),
+            encoding="utf-8",
+        )
+        for artigo in itens:
+            destino = tmp / secao / artigo["slug"]
+            destino.mkdir(parents=True, exist_ok=True)
+            (destino / "index.html").write_text(
+                ambiente.get_template("artigo.html.j2").render(
+                    artigo=artigo,
+                    base="../../",
+                    local=False,
+                    secao=secao,
+                    titulo_pagina=f"{artigo['titulo']} · Observatório EPT",
+                    descricao_pagina=artigo["resumo"],
+                    url_canonica=artigo["url_canonica"],
+                    og_tipo="article",
+                    og_data=artigo["data_iso"],
+                ),
+                encoding="utf-8",
+            )
+    return por_secao
+
+
+def montar_feed(por_secao, agora):
+    rss = ET.Element("rss", {"version": "2.0"})
+    canal = ET.SubElement(rss, "channel")
+    for tag, texto in [
+        ("title", "Observatório EPT — Notícias e Matérias"),
+        ("link", SITE + "/"),
+        ("description", "Notícias e matérias de estudo sobre Educação Profissional e Tecnológica."),
+        ("language", "pt-BR"),
+        ("lastBuildDate", format_datetime(agora)),
+    ]:
+        ET.SubElement(canal, tag).text = texto
+    artigos = sorted(
+        [it for lista in por_secao.values() for it in lista], key=lambda it: it["ordem"], reverse=True
+    )
+    for art in artigos:
+        item = ET.SubElement(canal, "item")
+        ET.SubElement(item, "title").text = art["titulo"]
+        ET.SubElement(item, "link").text = art["url_canonica"]
+        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = art["url_canonica"]
+        ET.SubElement(item, "pubDate").text = format_datetime(art["pub_dt"])
+        ET.SubElement(item, "description").text = art["resumo"]
+        for tag in art["tags"]:
+            ET.SubElement(item, "category").text = tag
+    ET.indent(rss, space="  ")
+    return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
+
+
 def gerar():
+    from checar_pii import verificar_diretorio, verificar_texto
+
     destino = BASE / "publico"
-    destino.mkdir(exist_ok=True)
-    ambiente = Environment(loader=FileSystemLoader(BASE), autoescape=True, undefined=StrictUndefined)
-    ambiente.filters.update(numero=numero, reais=reais)
-    modelo = ambiente.get_template("index.html.j2")
-    dados = {"eventos": eventos(), "planos": planos(destino)}
-    detalhar(dados["planos"])
-    dados["formas"] = formas(destino)
-    for local in (False, True):
-        pasta = BASE if local else destino
-        (pasta / "index.html").write_text(modelo.render(**dados, local=local), encoding="utf-8")
-    (destino / "detalhes.schema.json").write_text(
-        json.dumps(Detalhes.model_json_schema(), ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    esquema = Comparacao.model_json_schema()
-    esquema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
-    esquema["description"] = "Objeto planos[].indicadores do Observatório EPT, exercício 2027."
-    (destino / "indicadores.schema.json").write_text(
-        json.dumps(esquema, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (destino / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp = Path(tempfile.mkdtemp(prefix=".build-publico-", dir=BASE))
+    tmp.chmod(0o755)
+    try:
+        ambiente = Environment(loader=FileSystemLoader(BASE), autoescape=True, undefined=StrictUndefined)
+        ambiente.filters.update(numero=numero, reais=reais, reais_compacto=reais_compacto)
+        modelo = ambiente.get_template("index.html.j2")
+        dados = {"eventos": eventos(), "planos": planos(tmp)}
+        detalhar(dados["planos"])
+        dados["formas"] = formas(tmp)
+        for nome in ("estilo.css", "portal.js", "explorar.js"):
+            shutil.copyfile(BASE / nome, tmp / nome)
+        contexto_index = {
+            **dados,
+            "secao": "dados",
+            "titulo_pagina": "Observatório EPT · EPT nas redes estaduais",
+            "descricao_pagina": (
+                "Editais de abertura docente, formas de contratação, planos de aplicação de 2027 "
+                "e leitura didática das normas da Educação Profissional e Tecnológica."
+            ),
+            "url_canonica": SITE + "/",
+        }
+        (tmp / "index.html").write_text(
+            modelo.render(**contexto_index, local=False, base=""), encoding="utf-8"
+        )
+        html_local = modelo.render(**contexto_index, local=True, base="publico/")
+        erros_local = verificar_texto(html_local, "index.html (prévia local)")
+        if erros_local:
+            raise ValueError("Prévia local reprovada na verificação: " + "; ".join(erros_local))
+        (BASE / "index.html").write_text(html_local, encoding="utf-8")
+        (tmp / "detalhes.schema.json").write_text(
+            json.dumps(Detalhes.model_json_schema(), ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        esquema = Comparacao.model_json_schema()
+        esquema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+        esquema["description"] = "Objeto planos[].indicadores do Observatório EPT, exercício 2027."
+        (tmp / "indicadores.schema.json").write_text(
+            json.dumps(esquema, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        (tmp / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        por_secao = carregar_conteudo(ambiente, tmp)
+        materias = por_secao["materias"]
+        pasta_normas = tmp / "normas"
+        pasta_normas.mkdir(parents=True, exist_ok=True)
+        (pasta_normas / "index.html").write_text(
+            ambiente.get_template("normas.html.j2").render(
+                base="../",
+                local=False,
+                secao="normas",
+                materias=materias,
+                titulo_pagina="Normas em linguagem clara · Observatório EPT",
+                descricao_pagina=(
+                    "Leitura orientada da Resolução CNE/CP nº 2/2026: vigência, revogações, "
+                    "prazos de transição e separação entre texto oficial e estudo."
+                ),
+                url_canonica=f"{SITE}/normas/",
+            ),
+            encoding="utf-8",
+        )
+        pasta_sobre = tmp / "sobre"
+        pasta_sobre.mkdir(parents=True, exist_ok=True)
+        (pasta_sobre / "index.html").write_text(
+            ambiente.get_template("sobre.html.j2").render(
+                base="../",
+                local=False,
+                secao="sobre",
+                titulo_pagina="Sobre e autoria · Observatório EPT",
+                descricao_pagina=(
+                    "Apresentação profissional do autor, método de conferência, quatro pilares "
+                    "e aviso de independência editorial do Observatório EPT."
+                ),
+                url_canonica=f"{SITE}/sobre/",
+            ),
+            encoding="utf-8",
+        )
+        (tmp / "feed.xml").write_bytes(montar_feed(por_secao, datetime.now(FUSO_BR).replace(microsecond=0)))
+        erros_pii = verificar_diretorio(tmp)
+        if erros_pii:
+            raise ValueError("Publicação bloqueada por dados pessoais: " + "; ".join(erros_pii))
+        if destino.exists():
+            shutil.rmtree(destino)
+        tmp.rename(destino)
+    finally:
+        if tmp.exists():
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

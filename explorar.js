@@ -1,5 +1,6 @@
-{
- const planos={{planos|tojson}};
+(()=>{
+ const secao=document.getElementById('explorar');
+ if(!secao)return;
  const el=id=>document.getElementById(id);
  const criar=(tag,texto)=>{const x=document.createElement(tag);x.textContent=texto;return x};
  const meses='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' ');
@@ -9,23 +10,56 @@
  const [rede,termo,grupo,recorte]=campos;
  const reais=n=>n===null?'—':(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  const qtd=n=>n.toLocaleString('pt-BR');
- const porUF=new Map(planos.map(p=>[p.uf,p]));
- const linhas=[[],[]];
- for(const {uf,estado,detalhes:d} of planos){
-  for(const o of d.ofertas){
-   const eixo=o.eixo_declarado ? {eixo:o.eixo_declarado,uf,pagina:o.pagina,inferido:false} : d.eixos[o.curso];
-   const tipo=o.curso&&o.escola?'Vínculo explícito':o.curso?'Curso sem escola':o.escola?'Escola sem curso':'Diagnóstico';
-   const g=eixo?.eixo || (o.curso?'Eixo não identificado':'Sem curso associado');
-   const busca=norm([uf,estado,o.municipio,o.escola,o.curso,o.oferta,g].join(' '));
-   linhas[0].push({...o,uf,eixo,tipo,g,busca});
-  }
-  for(const a of d.investimentos){
-   const busca=norm([uf,estado,a.acao,a.categoria,a.periodo].join(' '));
-   linhas[1].push({...a,uf,g:a.categoria,busca});
+ const previewLocal=document.documentElement.dataset.local==='1';
+ let modo=0,pagina=0,carregado=false,promessa=null,porUF=new Map(),linhas=[[],[]];
+
+ function montar(planos){
+  porUF=new Map(planos.map(p=>[p.uf,p]));
+  linhas=[[],[]];
+  for(const {uf,estado,detalhes:d} of planos){
+   if(!d)continue;
+   for(const o of d.ofertas){
+    const eixo=o.eixo_declarado ? {eixo:o.eixo_declarado,uf,pagina:o.pagina,inferido:false} : d.eixos[o.curso];
+    const tipo=o.curso&&o.escola?'Vínculo explícito':o.curso?'Curso sem escola':o.escola?'Escola sem curso':'Diagnóstico';
+    const g=eixo?.eixo || (o.curso?'Eixo não identificado':'Sem curso associado');
+    const busca=norm([uf,estado,o.municipio,o.escola,o.curso,o.oferta,g].join(' '));
+    linhas[0].push({...o,uf,eixo,tipo,g,busca});
+   }
+   for(const a of d.investimentos){
+    const busca=norm([uf,estado,a.acao,a.categoria,a.periodo].join(' '));
+    linhas[1].push({...a,uf,g:a.categoria,busca});
+   }
   }
  }
- let modo=0,pagina=0;
- const tamanho=20;
+
+ function carregar(){
+  if(carregado){
+   el('painel-explorar').hidden=false;
+   return Promise.resolve();
+  }
+  if(promessa)return promessa;
+  el('inicio-explorar').hidden=true;
+  el('erro-explorar').hidden=true;
+  el('carga-status').hidden=false;
+  promessa=fetch(secao.dataset.urlDados,{headers:{Accept:'application/json'}})
+   .then(r=>{if(!r.ok)throw new Error('código '+r.status);return r.json()})
+   .then(dados=>{
+    if(!Array.isArray(dados.planos)||!dados.planos.length)throw new Error('estrutura inesperada do JSON');
+    montar(dados.planos);
+    carregado=true;
+    el('painel-explorar').hidden=false;
+    iniciar(modo);
+   })
+   .catch(err=>{
+    promessa=null;
+    const caixa=el('erro-explorar');
+    caixa.querySelector('p').textContent='Não foi possível carregar os dados detalhados ('+err.message+'). Verifique a conexão ou abra o JSON diretamente.';
+    caixa.hidden=false;
+   })
+   .finally(()=>{el('carga-status').hidden=true});
+  return promessa;
+ }
+
  function opcoes(campo,rotulo,itens){
   campo.replaceChildren(new Option(rotulo,''),...itens.map(x=>new Option(x,x)));
  }
@@ -46,7 +80,8 @@
   atualizar();
  }
  function atualizar(){
-  const palavras=norm(termo.value.trim()).split(/\s+/);
+  if(!carregado)return;
+  const palavras=norm(termo.value.trim()).split(/\s+/).filter(Boolean);
   const m=meses.indexOf(recorte.value)+1, bi=bimestres.indexOf(recorte.value)+1;
   const dados=linhas[modo].filter(x=>(!rede.value||x.uf===rede.value)&&(!grupo.value||x.g===grupo.value)
    &&(!recorte.value||(!modo?x.tipo===recorte.value:m?x.meses?.includes(m):bi?x.bimestres?.includes(bi):!x.meses))
@@ -69,7 +104,7 @@
   if(rede.value)notas.append(criar('p',porUF.get(rede.value).detalhes.nota));
   else{
    const d=criar('details','');d.append(criar('summary','Cobertura e ressalvas por estado'));
-   for(const p of planos)d.append(criar('p',p.uf+' · '+p.detalhes.nota));
+   for(const [uf,p] of porUF)d.append(criar('p',uf+' · '+p.detalhes.nota));
    notas.append(d);
   }
   const body=el('linhas').tBodies[0];body.replaceChildren();
@@ -87,21 +122,26 @@
     c.dataset.label=el('linhas').tHead.rows[0].cells[i].textContent;row.append(c);
    });
    const ref=criar('td','p. '+x.pagina);
-   {% if local %}
-   const link=criar('a',ref.textContent+' ↗');link.href='../planos/'+porUF.get(x.uf).arquivo+'#page='+x.pagina;link.target='_blank';link.rel='noopener';ref.replaceChildren(link);
-   {% endif %}
+   if(previewLocal){
+    const link=criar('a',ref.textContent+' ↗');link.href='planos/'+porUF.get(x.uf).arquivo+'#page='+x.pagina;link.target='_blank';link.rel='noopener';ref.replaceChildren(link);
+   }
    ref.dataset.label='Fonte';row.append(ref);body.append(row);
   }
   el('linhas').hidden=!n;
   el('posicao').textContent=n?'Página '+(pagina+1)+' de '+Math.ceil(n/tamanho):'';
   el('anterior').disabled=!pagina;el('proxima').disabled=(pagina+1)*tamanho>=n;
  }
- botoes.forEach((b,i)=>b.onclick=()=>iniciar(i));
- el('pesquisa').onsubmit=e=>e.preventDefault();
- el('pesquisa').oninput=()=>{pagina=0;atualizar()};
- el('limpar').onclick=()=>{rede.value='';iniciar(modo)};
- for(const [id,passo] of [['anterior',-1],['proxima',1]])el(id).onclick=()=>{
-  pagina+=passo;atualizar();el('linhas').scrollIntoView();
- };
- iniciar(0);
-}
+ const tamanho=20;
+ botoes.forEach((b,i)=>b.addEventListener('click',()=>iniciar(i)));
+ el('pesquisa').addEventListener('submit',e=>e.preventDefault());
+ el('pesquisa').addEventListener('input',()=>{pagina=0;atualizar()});
+ el('limpar').addEventListener('click',()=>{rede.value='';iniciar(modo)});
+ for(const [id,passo] of [['anterior',-1],['proxima',1]])el(id).addEventListener('click',()=>{
+  pagina+=passo;atualizar();el('linhas').parentElement.scrollIntoView({block:'nearest'});
+ });
+ el('botao-carregar').addEventListener('click',carregar);
+ el('tentar-explorar').addEventListener('click',carregar);
+ document.querySelectorAll('a[href="#explorar"]').forEach(a=>a.addEventListener('click',carregar));
+ window.addEventListener('hashchange',()=>{if(location.hash==='#explorar')carregar()});
+ if(location.hash==='#explorar')carregar();
+})();

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap pagina-indice">
+<nav class="trilha" aria-label="Trilha de navegação"><a href="{{base}}index.html">Início</a> <span aria-hidden="true">/</span> <span>{{secao_label}}</span></nav>
+<h1>{{secao_label}}</h1>
+<p class="chamada">{{descricao_pagina}}</p>
+{% if itens %}
+<div class="grade-posts">
+{% for it in itens %}
+<article class="card-post">
+<div class="meta-artigo"><span class="selo">{{it.tipo}}</span> <time datetime="{{it.data_iso}}">{{it.data_br}}</time></div>
+<h2><a href="{{base}}{{it.secao}}/{{it.slug}}/index.html">{{it.titulo}}</a></h2>
+<p>{{it.resumo}}</p>
+{% if it.tags %}<ul class="tags" aria-label="Assuntos">{% for t in it.tags %}<li>{{t}}</li>{% endfor %}</ul>{% endif %}
+<a class="ler" href="{{base}}{{it.secao}}/{{it.slug}}/index.html">Ler {{secao_singular}} completa →</a>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<p class="estado-vazio">Novas publicações serão listadas aqui. As atualizações também saem no <a href="{{base}}feed.xml">feed RSS</a>.</p>
+{% endif %}
+</main>
+{% include '_rodape_geral.html.j2' %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+[project]
+name = "portal-publico-ept"
+version = "0.2.0"
+description = "Observatório EPT: catálogo público de planos 2027, editais de abertura e materiais de estudo."
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1",
+    "markdown-it-py>=3.0",
+    "pillow>=10.0",
+    "pydantic>=2.8",
+    "pypdfium2>=4.30",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

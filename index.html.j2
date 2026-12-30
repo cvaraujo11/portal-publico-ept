@@ -1,68 +1,82 @@
 <!doctype html>
-<html lang="pt-BR">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Observatório EPT · Redes estaduais</title>
-<meta name="description" content="Histórico de seleções docentes e planos de expansão da Educação Profissional e Tecnológica nas redes estaduais.">
-{% if local %}<meta name="robots" content="noindex">{% endif %}
-<style>{% include 'estilo.css' %}</style>
-<header><div class="wrap bar">
-<a class="brand" href="#inicio"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true"><path fill="#174dc1" d="M1 7 18 13V36L1 29ZM21 13 38 7V29L21 36Z"/><path fill="#ff6836" d="M20 0 36 5 20 10 4 5Z"/></svg>Observatório <b>EPT</b></a>
-<nav><a href="#formas">Contratações</a><a href="#planos">Planos</a><a href="#metodo">Metodologia</a></nav>
-<a class="export" href="{{ 'publico/' if local }}dados.json" download>Baixar dados <span aria-hidden="true">↓</span></a>
-</div></header>
-<main class="wrap">
+<html lang="pt-BR"{% if local %} data-local="1"{% endif %}>
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap">
 <div class="hero">
 <div><small>Educação Profissional e Tecnológica</small>
 <h1>EPT nas redes estaduais</h1>
-<p>Conheça as formas de contratação docente e consulte os planos de expansão da educação profissional por estado.</p></div>
+<p>Edições autorais, leitura das normas e dados oficiais sobre contratação docente e planos de expansão da educação profissional por estado.</p>
+<ul class="atalhos-editoriais">
+<li><a href="{{base}}noticias/index.html">Notícias</a></li>
+<li><a href="{{base}}materias/index.html">Matérias</a></li>
+<li><a href="{{base}}normas/index.html">Normas em linguagem clara</a></li>
+</ul></div>
 {% include 'escola.svg' %}
 </div>
-<div class="tabs">
-<a href="#inicio"><svg viewBox="0 0 24 24"><path d="M5 2v20M10 6h12M10 12h8M10 18h10"/><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/></svg>Linha do tempo</a>
+<nav class="tabs" aria-label="Seções do catálogo">
+<a href="#inicio" class="active">Linha do tempo</a>
 <a href="#formas"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 12v5"/></svg>Formas de Contratação</a>
-<a href="#planos"><svg viewBox="0 0 24 24"><path d="M3 5h7l3 3h8v12H3zM3 11h18"/></svg>Planos de aplicação<span>{{planos|length}}</span></a>
+<a href="#planos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h7l3 3h8v12H3zM3 11h18"/></svg>Planos de aplicação<span>{{planos|length}}</span></a>
 <a href="#explorar">Explorar dados</a>
-</div>
-{% include 'formas.html.j2' %}
-{% include 'explorar.html.j2' %}
-{% for sec,lista in [('inicio',eventos),('planos',planos)] %}
-{% set cron = sec=='inicio' %}
-<section id="{{sec}}" class="pane">
-<h2>{{'Editais de contratação docente' if cron else 'Planos de aplicação de 2027'}}</h2>
-{% if not cron %}<p>Consulte os planos estaduais do programa Juros por Educação (PROPAG). As metas de matrícula são projeções. Consulte os editais para confirmar as vagas docentes. <a href="#explorar">Explorar ofertas e investimentos →</a></p>{% endif %}
-<form>
-<label class="busca"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Buscar" placeholder="{{'Buscar edital, órgão ou palavra-chave' if cron else 'Buscar plano ou tema'}}"></label>
-{% for key,label in [('estado','Todos os estados'),('forma','Todas as formas'),('ano','Todos os anos')] if cron or key=='estado' %}
+</nav>
+
+<section id="inicio" class="pane" data-filtravel>
+<h2>Editais de contratação docente</h2>
+<p>Aberturas documentadas de seleção para professores da EPT nas redes estaduais. O ano de 2027 restringe os planos de aplicação, não os exemplos históricos de abertura.</p>
+<form class="filtros-js" action="#inicio" method="get">
+<label class="busca"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Buscar na linha do tempo" placeholder="Buscar edital, órgão ou palavra-chave"></label>
+{% for key,label in [('estado','Todos os estados'),('forma','Todas as formas'),('ano','Todos os anos')] %}
 <select name="{{key}}" aria-label="{{key|capitalize}}"><option value="">{{label}}</option>
-{% for val in lista|map(attribute=key)|unique|sort(reverse=key in ['ano','periodo']) %}<option>{{val}}</option>{% endfor %}
+{% for val in eventos|map(attribute=key)|unique|sort(reverse=key=='ano') %}<option>{{val}}</option>{% endfor %}
 </select>
 {% endfor %}
 </form>
-<div class="status"><span aria-live="polite"></span><button type="reset" hidden>Limpar filtros</button>
-{% if cron %}<button class="sort">Mais recentes ↓</button>{% endif %}</div>
-{% if not cron %}{% include 'comparacao.html.j2' %}{% endif %}
-<div class="{{'timeline' if cron else 'grid'}}">
-{% for i in lista %}
-<article data-uf="{{i.uf}}" data-estado="{{i.estado}}" {% if cron %}data-forma="{{i.forma}}" data-ano="{{i.ano}}" data-order="{{loop.index}}" {% endif %}>
-{% if cron %}
-<time>{{ i.data if i.data|length>4 else i.data+' (sem dia)' }}</time>
-<div class="entry"><div class="meta"><b>{{i.uf}}</b>{{i.estado}}<em>{{i.etapa}}</em></div>
+<div class="status filtros-status"><span aria-live="polite"></span><button type="reset" hidden>Limpar filtros</button><button type="button" class="sort">Mais recentes ↓</button></div>
+<div class="timeline">
+{% for i in eventos %}
+<article data-uf="{{i.uf}}" data-estado="{{i.estado}}" data-forma="{{i.forma}}" data-ano="{{i.ano}}" data-order="{{loop.index}}">
+<time>{{i.data if i.data|length>4 else i.data+' (sem dia)'}}</time>
+<div class="entry"><div class="meta"><b>{{i.uf}}</b>{{i.estado}}</div>
 <h3>{{i.processo}}</h3><strong>{{i.forma}}</strong>
 <p>{{i.resumo}}</p>
 <a target="_blank" rel="noopener noreferrer" href="{{i.url}}" title="{{i.titulo}}">Consultar edital ↗</a></div>
-{% else %}
-<div class="meta"><b>{{i.uf}}</b>{{i.estado}}</div>
-<h3>{{i.tipo}} · {{i.periodo}}</h3>
-<strong>{{i.tema}}</strong><p>{{i.descricao}}</p>
-<a target="_blank" rel="noopener" href="{{'publico/' if local}}{{i.imagem}}">Ver página {{i.pagina}} de {{i.paginas}} ↗</a>
-{% if local %}<a href="planos/{{i.arquivo}}#page={{i.pagina}}" target="_blank" rel="noopener">PDF local ↗</a>{% endif %}
-{% endif %}
 </article>
 {% endfor %}
 </div>
 </section>
+
+{% include 'formas.html.j2' %}
+
+<section id="planos" class="pane" data-filtravel>
+<h2>Planos de aplicação de 2027</h2>
+<p>Consulte os planos estaduais do programa Juros por Educação (PROPAG). As metas de matrícula são projeções: para saber as vagas docentes oferecidas, confira o edital correspondente. <a href="#explorar">Explorar ofertas e investimentos →</a></p>
+{% include 'comparacao.html.j2' %}
+<h2>Fichas dos planos</h2>
+<p class="nota-filtro">A busca e o filtro abaixo afetam apenas as fichas. O quadro comparativo acima mantém todas as 19 redes para comparação.</p>
+<form class="filtros-js" action="#planos" method="get">
+<label class="busca"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Buscar plano ou tema" placeholder="Buscar plano ou tema"></label>
+<select name="estado" aria-label="Estado do plano"><option value="">Todos os estados</option>
+{% for val in planos|map(attribute='estado')|unique|sort %}<option>{{val}}</option>{% endfor %}
+</select>
+</form>
+<div class="status filtros-status"><span aria-live="polite"></span><button type="reset" hidden>Limpar filtros</button></div>
+<div class="grid">
+{% for i in planos %}
+<article data-uf="{{i.uf}}" data-estado="{{i.estado}}">
+<div class="meta"><b>{{i.uf}}</b>{{i.estado}}</div>
+<h3>{{i.tipo}} · {{i.periodo}}</h3>
+<strong>{{i.tema}}</strong><p>{{i.descricao}}</p>
+<a target="_blank" rel="noopener" href="{{base}}{{i.imagem}}">Ver página {{i.pagina}} de {{i.paginas}} ↗</a>
+{% if local %}<a href="planos/{{i.arquivo}}#page={{i.pagina}}" target="_blank" rel="noopener">PDF local ↗</a>{% endif %}
+</article>
 {% endfor %}
+</div>
+</section>
+
+{% include 'explorar.html.j2' %}
+
 <footer id="metodo">
 <h2>Como os dados foram obtidos</h2>
 <p>Em Formas de Contratação, cada ficha resume um exemplo de seleção docente a partir de um edital ou comunicado institucional. A ficha vale para o programa indicado e não informa se há inscrições abertas.</p>
@@ -71,107 +85,14 @@
 <p>As categorias de investimento foram agrupadas para facilitar a consulta. O detalhamento combina quadros lidos pelo LlamaParse com tabelas extraídas localmente dos PDFs. Cada linha conserva a página física. Quando o plano separa cursos e escolas, as listas permanecem independentes. O eixo de um curso com nome correspondente em outro plano aparece como inferência.</p>
 <h2>Limitações</h2>
 <p>O levantamento é parcial e inclui seleções estudadas inicialmente pela oferta de TI. Confira prazos e retificações no órgão responsável. A versão pública traz páginas selecionadas para evitar a divulgação de dados pessoais. O índice do PDF da Bahia está incompleto. A oferta territorial de MG depende do Anexo I. Os planos usam categorias financeiras e períodos diferentes. Consulte as notas de cada estado antes de comparar.</p>
+<p>As metas de expansão dos planos descrevem matrículas ou vagas estudantis previstas, não vagas docentes. Não estime contratações de professores a partir da expansão da rede.</p>
 <h2>Fontes</h2>
-<p>Os links da linha do tempo levam às publicações dos órgãos e das bancas. As fichas dos planos usam a posição da página no PDF do acervo. O <a href="{{'publico/' if local}}dados.json">arquivo JSON</a> inclui as referências e o identificador SHA-256 de cada original.</p>
-<a href="#inicio">Voltar ao início ↑</a>
+<p>Os links da linha do tempo levam às publicações dos órgãos e das bancas. As fichas dos planos usam a posição da página no PDF do acervo. O <a href="{{base}}dados.json">arquivo JSON</a> inclui as referências e o identificador SHA-256 de cada original. Para a norma federal, prevalece sempre o texto publicado no Diário Oficial da União.</p>
+<p>Conheça a <a href="{{base}}sobre/index.html">autoria, o método e o aviso de independência editorial</a>.</p>
 </footer>
 </main>
-<script>
-const panes = document.querySelectorAll('.pane');
-function navigate() {
- const id = ['#planos','#explorar','#formas'].includes(location.hash) ? location.hash.slice(1) : 'inicio';
- document.querySelector('#formas').hidden=id!=='formas';
- document.querySelector('#explorar').hidden=id!=='explorar';
- for (const pane of panes) pane.hidden = pane.id !== id;
- document.querySelectorAll('nav a,.tabs a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
- if(location.hash==='#metodo') document.querySelector('footer').scrollIntoView();
- else if(id==='explorar'||id==='formas')document.querySelector('.tabs').scrollIntoView();
- else window.scrollTo(0,0);
-}
-function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-for(const pane of panes){
- const form=pane.querySelector('form'), reset=pane.querySelector('[type=reset]'), sort=pane.querySelector('.sort');
- const items=[...pane.querySelectorAll('article')];
- const filters=[...form.querySelectorAll('select')];
- const texts=items.map(a=>norm(a.textContent));
- function update(){
-  const q=norm(form.querySelector('input').value.trim()).split(/\s+/);
-  const states=new Set(); let n=0;
-  items.forEach((a,i)=>{
-   a.hidden=filters.some(f=>f.value && a.dataset[f.name]!==f.value)||q.some(word=>!texts[i].includes(word));
-   const row=pane.querySelector('tbody[data-uf="'+a.dataset.uf+'"]');
-   if(row)row.hidden=a.hidden;
-   if(!a.hidden){states.add(a.dataset.estado);n++}
-  });
-  if(!sort)pane.querySelector('.comparar').hidden=!n;
-  reset.hidden=!q[0]&&!filters.some(f=>f.value);
-  pane.querySelector('[aria-live]').textContent=n ? n+' '+(sort?(n===1?'edital':'editais'):(n===1?'plano':'planos'))+' em '+states.size+' estado'+(states.size===1?'':'s') : 'Nenhum resultado. Ajuste os filtros.';
- }
- form.oninput=update;form.onsubmit=e=>e.preventDefault();reset.onclick=()=>{form.reset();update()};
- let asc=false;
- if(sort) sort.onclick=()=>{
-  asc=!asc;
-  sort.textContent=asc?'Mais antigos ↑':'Mais recentes ↓';
-  const ordered=[...items].sort((a,b)=>{
-   const year=Number(a.dataset.ano)-Number(b.dataset.ano);
-   if(year)return asc?year:-year;
-   const missing=x=>x.querySelector('time').textContent.includes('sem dia');
-   return missing(a)-missing(b)||(a.dataset.order-b.dataset.order)*(asc?-1:1)
-  });
-  pane.querySelector('.timeline').append(...ordered);
- };
- update();
-}
-const formas=document.querySelector('#formas');
-const filtro=formas.querySelector('form');
-const limparFormas=formas.querySelector('button');
-const fichas=[...formas.querySelectorAll('article')];
-function filtrarFormas(){
- const busca=norm(filtro.querySelector('input').value.trim());
- const uf=filtro.elements.estado.value;
- const tipo=filtro.elements.modalidade.value;
- let total=0;
- for(const f of fichas){
-  f.hidden=Boolean((uf&&uf!==f.dataset.uf)||(tipo&&tipo!==f.dataset.forma)||
-   !busca.split(/\s+/).every(t=>norm(f.textContent).includes(t)));
-  if(!f.hidden)total++;
- }
- formas.querySelector('[aria-live]').textContent=total?total+(total===1?' UF':' UFs'):'Nenhuma rede encontrada. Ajuste os filtros.';
- limparFormas.hidden=!(busca||uf||tipo);
-}
-filtro.oninput=filtrarFormas;
-filtro.onsubmit=e=>e.preventDefault();
-limparFormas.onclick=()=>{filtro.reset();filtrarFormas()};
-filtrarFormas();
-const tabela=document.querySelector('.comparar table');
-for(const b of tabela.querySelectorAll('tbody button')){
- b.onclick=()=>{
-  const tr=document.getElementById(b.getAttribute('aria-controls'));
-  tr.hidden=!tr.hidden;
-  b.setAttribute('aria-expanded',String(!tr.hidden));
-  if(!tr.hidden)tabela.parentElement.scrollLeft=0;
- };
-}
-for(const b of tabela.querySelectorAll('thead button')){
- b.onclick=()=>{
-  const th=b.parentElement, idx=th.cellIndex;
-  const asc=th.hasAttribute('aria-sort')?th.getAttribute('aria-sort')==='descending':idx===0;
-  for(const other of tabela.querySelectorAll('thead th')){
-   other.removeAttribute('aria-sort');
-   other.querySelector('span').textContent='↕';
-  }
-  th.setAttribute('aria-sort',asc?'ascending':'descending');
-  b.querySelector('span').textContent=asc?'↑':'↓';
-  const valor=body=>body.rows[0].cells[idx].dataset.valor;
-  const rows=[...tabela.tBodies].sort((a,b)=>{
-   const x=valor(a),y=valor(b);
-   if(!x||!y)return Number(!x)-Number(!y);
-   return (asc?1:-1)*(idx===0?x.localeCompare(y,'pt-BR'):Number(x)-Number(y));
-  });
-  tabela.append(...rows);
- };
-}
-{% include 'explorar.js' %}
-addEventListener('hashchange',navigate);navigate();
-</script>
+{% include '_rodape_geral.html.j2' %}
+<script src="{{base}}portal.js"></script>
+<script src="{{base}}explorar.js"></script>
+</body>
 </html>

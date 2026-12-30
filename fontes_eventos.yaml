@@ -1,0 +1,25 @@
+fontes:
+- uf: RN
+  id: edital_03_2026
+  url: https://www.educacao.rn.gov.br/wp-json/nextcloud/v1/download?filePath=SEEC-GOVRN%2FDocumentos%2FEditais%2Fedital003-2026-PSS-Educa%C3%A7%C3%A3o%20Profissional.pdf
+  titulo: 'Edital nº 03/2026 SEEC: PSS para Professor da Educação Profissional (cadastro de reserva)'
+- uf: SE
+  id: selecao_2026
+  url: https://siae.seduc.se.gov.br/siae.servicefile/api/File/Downloads/1b00af45-3b4a-43aa-8b1b-e280c227d01e
+  titulo: PSS nº 33/2026/GS/SEED — Educador Profissional (abertura e retificação)
+- uf: RO
+  id: edital_2_2026_idep_dip
+  url: https://diof.ro.gov.br/data/uploads/2026/05/DOE-21-05-2026.pdf
+  titulo: 'Edital nº 2/2026/IDEP-DIP: credenciamento de Professor-Instrutor para Cursos Técnicos (DOE nº 97, 21/05/2026)'
+- uf: AP
+  id: edital_014_2026
+  url: https://editor.amapa.gov.br/arquivos_portais/publicacoes/EDUCA%C3%A7%C3%A3O_f82f85d7dfd6bcafe0ee6a3f1db9f40e.pdf
+  titulo: 'Edital nº 014/2026-GAB/SEED: Chamada Pública para Banco de Docentes da EPT (19/05/2026)'
+- uf: CE
+  id: edital_021_2026
+  url: https://www.centec.org.br/wp-content/uploads/2026/05/EDITAL-021_2026-PROCESSO-SELETIVO-PARA-FORMACAO-DE-CADASTRO-DE-RESERVA-PROF.-EEEP-e-EEMTI.docx.pdf
+  titulo: 'Centec, Edital nº 021/2026: Processo Seletivo para cadastro de reserva de professores EMI (EEEP e EEMTI)'
+- uf: RN
+  id: edital_002_2024
+  url: http://www.adcon.rn.gov.br/ACERVO/seec/DOC/DOC000000000339313.PDF
+  titulo: 'Edital nº 02/2024 SEEC/SEAD: PSS para Professor da Educação Profissional (IERNs e complemento do 001/2023)'

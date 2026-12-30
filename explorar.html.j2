@@ -1,5 +1,23 @@
-<section id="explorar" hidden>
+<section id="explorar" class="pane" data-url-dados="{{base}}dados.json">
 <h2>Oferta e investimentos em 2027</h2>
+<p>Pesquise linhas de oferta e ações de investimento dos 19 planos. Para manter a página inicial leve, o detalhamento é carregado sob demanda.</p>
+<noscript>
+<div class="aviso-sem-js">
+<p>A tabela interativa de detalhes precisa de JavaScript. As fichas dos 19 planos, o quadro comparativo, as formas de contratação e a linha do tempo continuam legíveis normalmente nesta página.</p>
+<p>Você também pode baixar diretamente o <a href="{{base}}dados.json" download>arquivo JSON completo</a> e o <a href="{{base}}detalhes.schema.json" download>esquema do detalhamento</a>.</p>
+</div>
+</noscript>
+<div class="js-only">
+<div id="inicio-explorar" class="carga-inicial">
+<p>Carregue a tabela de detalhes quando quiser pesquisar cursos, escolas, municípios, eixos ou ações de investimento.</p>
+<button type="button" id="botao-carregar">Carregar tabela interativa</button>
+</div>
+<p id="carga-status" class="carga-status" role="status" hidden>Carregando dados detalhados dos planos…</p>
+<div id="erro-explorar" class="erro-carga" role="alert" hidden>
+<p>Não foi possível carregar os dados detalhados. Verifique a conexão e tente novamente, ou <a href="{{base}}dados.json" download>baixe o arquivo JSON</a>.</p>
+<button type="button" id="tentar-explorar">Tentar novamente</button>
+</div>
+<div id="painel-explorar" hidden>
 <div class="modos"><button type="button" aria-pressed="true">Cursos e escolas</button><button type="button" aria-pressed="false">Investimentos e cronograma</button></div>
 <p id="instrucoes"></p>
 <form id="pesquisa">
@@ -9,12 +27,14 @@
 <select id="grupo" aria-label="Eixo ou categoria"></select>
 <select id="recorte" aria-label="Tipo de registro ou mês"></select>
 </form>
-<div class="status"><span id="quantos" aria-live="polite"></span><button id="limpar">Limpar filtros</button></div>
+<div class="status"><span id="quantos" aria-live="polite"></span><button id="limpar" type="button">Limpar filtros</button></div>
 <div id="resumo"></div>
 <div id="notas"></div>
 <div class="rolagem" role="region" tabindex="0" aria-label="Detalhamento dos planos">
 <table id="linhas"><thead></thead><tbody></tbody></table>
 </div>
-<div class="paginacao"><button id="anterior">← Anterior</button><span id="posicao"></span><button id="proxima">Próxima →</button></div>
-<p class="rodape">As páginas seguem a ordem física do PDF. Os dados completos estão em <a href="{{'publico/' if local}}dados.json" download>JSON</a> e seguem o <a href="{{'publico/' if local}}detalhes.schema.json" download>esquema do detalhamento</a>.</p>
+<div class="paginacao"><button id="anterior" type="button">← Anterior</button><span id="posicao"></span><button id="proxima" type="button">Próxima →</button></div>
+</div>
+</div>
+<p class="rodape">As páginas seguem a ordem física do PDF. Os dados completos estão em <a href="{{base}}dados.json" download>JSON</a> e seguem o <a href="{{base}}detalhes.schema.json" download>esquema do detalhamento</a>.</p>
 </section>

@@ -1,0 +1,18 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo_pagina}}</title>
+<meta name="description" content="{{descricao_pagina}}">
+{% if local %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{url_canonica}}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Observatório EPT">
+<meta property="og:title" content="{{titulo_pagina}}">
+<meta property="og:description" content="{{descricao_pagina}}">
+<meta property="og:type" content="{{og_tipo|default('website')}}">
+<meta property="og:url" content="{{url_canonica}}">
+{% if og_data|default(none) %}<meta property="article:published_time" content="{{og_data}}">{% endif %}
+<link rel="alternate" type="application/rss+xml" title="Feed RSS do Observatório EPT" href="{{base}}feed.xml">
+<link rel="stylesheet" href="{{base}}estilo.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>

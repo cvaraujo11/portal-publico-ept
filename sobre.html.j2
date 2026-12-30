@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap pagina-indice sobre-pagina">
+<nav class="trilha" aria-label="Trilha de navegação"><a href="{{base}}index.html">Início</a> <span aria-hidden="true">/</span> <span>Sobre</span></nav>
+<h1>Sobre o projeto e a autoria</h1>
+<p class="chamada">O Observatório EPT é um projeto pessoal de pesquisa, organização de dados públicos e escrita didática sobre Educação Profissional e Tecnológica.</p>
+
+<aside class="aviso-independencia" role="note" aria-label="Aviso de independência editorial">
+<strong>Independência editorial</strong>
+<p>Este é um projeto de estudo e divulgação desenvolvido de forma independente pelo autor. Não é um canal oficial do Ministério da Educação (MEC), do Conselho Nacional de Educação (CNE), do CONIF, do Instituto Federal Baiano ou de qualquer secretaria de educação, e não conta com endosso institucional desses órgãos. A identidade visual própria do portal não utiliza logotipos oficiais.</p>
+</aside>
+
+<section aria-labelledby="bio-titulo">
+<h2 id="bio-titulo">Autoria</h2>
+<p class="assinatura">Cláudio Vinícius Araújo de Souza</p>
+<p>Analista de sistemas e desenvolvedor com atuação em plataformas web de gestão pública, dados, interoperabilidade e segurança de aplicações. É tecnólogo em Análise e Desenvolvimento de Sistemas e pós-graduando em <strong>Gestão na Educação Profissional e Tecnológica</strong> pelo Instituto Federal Baiano (Campus Valença, na modalidade a distância), além de cursar formações na área de tecnologia da informação e letramento digital.</p>
+<p>Sua atuação técnica inclui arquitetura e desenvolvimento full-stack, produto digital para gestão municipal e educação, pipelines de dados e governança e proteção de dados pessoais (LGPD). É autor de um framework aberto de ETL, validação e anonimização de dados com foco em interoperabilidade de bases públicas e participa da liderança técnica de produtos de tecnologia voltados à educação.</p>
+<p>Esse percurso une duas trajetórias: o trabalho cotidiano com software, dados e serviço público e o interesse pela organização da EPT estudado na pós-graduação. A experiência anterior com pesquisa socioambiental e dados de campo na Caatinga — incluindo iniciação científica na Estação Ecológica do Raso da Catarina, extensão universitária no semiárido e projetos comunitários de tecnologia aberta — também marcou a forma de tratar evidências: partir do território, conferir a fonte primária e deixar claro o que os dados sustentam e o que deixam de fora.</p>
+<p>O portal nasce para apoiar colegas da pós-graduação, professores, gestores escolares e pesquisadores que precisam ler documentos densos, encontrar a página exata de uma tabela e separar a regra normativa da realidade planejada nos estados.</p>
+<h3>Perfis e projetos públicos</h3>
+<ul class="links-profissionais">
+<li><a href="https://github.com/cvaraujo11" target="_blank" rel="noopener noreferrer">GitHub — cvaraujo11 ↗</a></li>
+<li><a href="https://www.linkedin.com/in/claudio-vinicius-araujo-de-souza" target="_blank" rel="noopener noreferrer">LinkedIn — Cláudio Vinícius Araújo de Souza ↗</a></li>
+<li><a href="https://terrasolta.eco.br" target="_blank" rel="noopener noreferrer">Plataforma Terra Solta ↗</a></li>
+<li><a href="https://portalept.terrasolta.eco.br">Observatório EPT — endereço deste portal</a></li>
+</ul>
+<p>Por opção editorial e de proteção de dados pessoais, esta página não publica currículo em PDF, CPF, telefone pessoal ou endereço de e-mail.</p>
+</section>
+
+<section aria-labelledby="pilares-titulo">
+<h2 id="pilares-titulo">Os quatro pilares do portal</h2>
+<div class="pilares">
+<div class="pilar"><h3>1. Notícias e Matérias</h3><p>Textos autorais sobre a EPT, com links estáveis para compartilhar, referências ao final e citação pronta em formato ABNT. Feed RSS sem cadastro de leitores.</p><a href="{{base}}noticias/index.html">Ver Notícias →</a> · <a href="{{base}}materias/index.html">Ver Matérias →</a></div>
+<div class="pilar"><h3>2. Normas em linguagem clara</h3><p>Sistematização didática das Diretrizes Curriculares Nacionais da EPT, começando pela Resolução CNE/CP nº 2/2026, com separação visual entre texto oficial e explicação de estudo.</p><a href="{{base}}normas/index.html">Ver Normas →</a></div>
+<div class="pilar"><h3>3. Observatório de Dados</h3><p>Catálogo empírico com editais de abertura de seleção docente, fichas de formas de contratação e planos estaduais de aplicação de 2027, com metas, ofertas, investimentos e recortes das fontes.</p><a href="{{base}}index.html#planos">Ver Planos e dados →</a></div>
+<div class="pilar"><h3>4. Autoria, método e limites</h3><p>Transparência sobre como os dados foram extraídos, o que cada fonte comprova e as lacunas que permanecem. Esta página reúne a bio curada e os avisos institucionais.</p><a href="{{base}}index.html#metodo">Ler metodologia completa →</a></div>
+</div>
+</section>
+
+<section aria-labelledby="metodo-resumo">
+<h2 id="metodo-resumo">Como os dados e os textos são conferidos</h2>
+<p>Os editais do portal são exclusivamente de abertura de processo seletivo ou credenciamento para docência na EPT estadual, com identificação do documento, data e URL oficial. Etapas individuais de processos seletivos, classificações, listas de aprovados e folhas de pagamento não entram no acervo público.</p>
+<p>Nos planos de 2027, apenas documentos do exercício correspondente entram no catálogo. Cada arquivo original tem sua impressão digital (SHA-256) verificada antes da geração; os valores e a página física de origem são conferidos diretamente no PDF, e os motivos de ausência acompanham os campos vazios. Antes da publicação, imagens de recortes são verificadas quanto à presença de dados pessoais.</p>
+<p>Todos os arquivos gerados em HTML, JSON e XML passam por verificação automatizada de dados pessoais (CPF, e-mail e telefone) antes de entrar na edição pública. Metas de matrículas, quantidade de turmas previstas e vagas docentes em edital são tratadas como medidas distintas.</p>
+</section>
+
+{% include '_aviso_oficial.html.j2' %}
+</main>
+{% include '_rodape_geral.html.j2' %}
+</body>
+</html>

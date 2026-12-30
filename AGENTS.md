@@ -1,6 +1,6 @@
 # Instruções para o Observatório EPT
 
-Leia o [README do portal](README.md), o [README da raiz](../README.md) e as [instruções gerais](../AGENTS.md) antes de editar. Estas orientações se aplicam a `portal-publico/`. Mantenha os panoramas internos separados da edição pública.
+Leia o [README](README.md) antes de editar. Este diretório é a raiz do repositório do portal. Se houver um acervo externo (`../ept` ou `EPT_DIR`), mantenha panoramas internos, extrações brutas e PDFs pessoais totalmente separados da edição pública.
 
 ## Escopo editorial
 
@@ -13,14 +13,15 @@ Leia o [README do portal](README.md), o [README da raiz](../README.md) e as [ins
 ## Coleta e conferência
 
 1. Trabalhe com uma UF por vez. Respeite os limites de acesso da raiz. Registre a fonte e as limitações. Não extrapole a cobertura para estados sem documentação.
-2. Para um edital, confira a fonte em `../src/panorama/estados/<uf>/fontes.yaml`. Prefira o documento de abertura. Revise também o título e a URL que o gerador incorpora ao JSON. Mantenha uma linha por edital em [eventos.csv](eventos.csv), com `etapa` igual a `Edital`.
+2. Para um edital, confira a fonte em [fontes_eventos.yaml](fontes_eventos.yaml) (e em `src/panorama/estados/<uf>/fontes.yaml` do acervo externo, se disponível). Prefira o documento de abertura. Revise também o título e a URL que o gerador incorpora ao JSON. Mantenha uma linha por edital em [eventos.csv](eventos.csv), com `etapa` igual a `Edital`.
 3. Para um plano, confirme UF e exercício no conteúdo. Compare o SHA-256 e investigue versões divergentes. Registre em [planos.csv](planos.csv) a página física do PDF, contando a capa como 1. Confira tabelas, notas e margens diretamente no original.
-4. Se usar LlamaParse, restrinja o envio ao material autorizado e livre de dados pessoais. Não envie originais que contenham identificadores pessoais. Guarde extrações brutas fora da publicação, em `../dados/<uf>/bruto/`. Confira os valores no PDF e registre página, unidade e contexto. Use `null` e motivo para ausências em dados estruturados. Identifique inferências.
+4. Se usar LlamaParse, restrinja o envio ao material autorizado e livre de dados pessoais. Não envie originais que contenham identificadores pessoais. Guarde extrações brutas fora do repositório público, no acervo externo (`$EPT_DIR/dados/<uf>/bruto/`), nunca em `publico/` nem em `conteudo/`. Confira os valores no PDF e registre página, unidade e contexto. Use `null` e motivo para ausências em dados estruturados. Identifique inferências.
 5. Revise o texto em português claro. Use datas completas em `dd/mm/aaaa` ou somente o ano quando faltar precisão. Preserve as seções finais de método, limitações e fontes.
 
 ## Antes de entregar
 
-- Edite os CSVs, o gerador e o modelo. Regenere a saída conforme o [README](README.md#gerar-e-validar). Não corrija o HTML ou JSON gerado à mão.
-- Confira as duas abas, filtros, links e contagens no computador e no celular. Inspecione cada imagem pública visualmente, inclusive assinaturas, QR codes e rodapés. A busca textual não cobre todo o conteúdo visual.
-- Execute os testes, o Ruff e a verificação de dados pessoais. Confira se `publico/` contém apenas HTML, JSON e recortes referenciados. Retire arquivos obsoletos da distribuição sem destruir os originais.
+- Edite os CSVs, os Markdown em `conteudo/`, o gerador e os modelos `.j2`. Regenere a saída conforme o [README](README.md#gerar-e-validar). Não corrija o HTML, o JSON ou o `feed.xml` gerados à mão.
+- Em notícias e matérias, cite fontes oficiais, diferencie síntese didática de texto literal da norma e mantenha o aviso de que prevalece o texto oficial publicado no DOU. Não publique dados pessoais em nenhum arquivo de `conteudo/`.
+- Confira as abas da página inicial, os filtros das fichas (sem esconder linhas da tabela comparativa), a carga sob demanda de Explorar dados, o botão de copiar ABNT, os links entre páginas e as URLs `/noticias/<slug>/` no computador e no celular (390 px). Inspecione cada imagem pública visualmente, inclusive assinaturas, QR codes e rodapés. A busca textual não cobre todo o conteúdo visual.
+- Execute `uv run pytest`, `uv run ruff check .` e `uv run python checar_pii.py`. Confira se `publico/` contém apenas os arquivos previstos na lista permitida dos testes (HTML, CSS/JS próprios, JSON, schemas, `feed.xml` e recortes `.webp` referenciados). O gerador recria `publico/` do zero para não deixar arquivos obsoletos.
 - Publique somente `publico/` quando houver autorização de hospedagem. Nunca exponha a raiz do repositório, a prévia local, credenciais ou dados brutos.

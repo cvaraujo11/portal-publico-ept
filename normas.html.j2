@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap pagina-indice">
+<nav class="trilha" aria-label="Trilha de navegação"><a href="{{base}}index.html">Início</a> <span aria-hidden="true">/</span> <span>Normas</span></nav>
+<h1>Normas em linguagem clara</h1>
+<p class="chamada">Leitura orientada das normas que organizam a Educação Profissional e Tecnológica, com separação estrita entre o texto oficial e a explicação didática.</p>
+{% include '_aviso_oficial.html.j2' %}
+
+<section class="destaque-norma" aria-labelledby="titulo-dcn">
+<div class="meta-artigo"><span class="selo">DCN vigente</span> <time datetime="2026-11-11">11/11/2026</time></div>
+<h2 id="titulo-dcn">Resolução CNE/CP nº 2, de 11 de novembro de 2026</h2>
+<p>Institui as Diretrizes Curriculares Nacionais para a Educação Profissional e Tecnológica. Publicada no Diário Oficial da União de 11/11/2026 (Seção 1, pág. 141), a partir do Parecer CNE/CP nº 21, de 06/10/2026. São 14 capítulos e 75 artigos, em vigor desde 11/11/2026.</p>
+
+<h3>Prazos legais para acompanhar</h3>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de prazos da Resolução">
+<table class="tabela-prazos">
+<thead><tr><th scope="col">Marco</th><th scope="col">Data</th><th scope="col">Base legal</th></tr></thead>
+<tbody>
+<tr><td>Publicação e vigência</td><td><strong>11/11/2026</strong></td><td>Art. 75</td></tr>
+<tr><td>Normas complementares dos sistemas de ensino (até 180 dias da publicação)</td><td><strong>10/05/2027</strong></td><td>Art. 73</td></tr>
+<tr><td>Adequação de cursos técnicos e superiores de tecnologia em oferta (até 2 anos)</td><td><strong>11/11/2028</strong></td><td>Art. 71 e parágrafo único</td></tr>
+<tr><td>Implantação definitiva das regras docentes do Capítulo XIII</td><td><strong>31/12/2030</strong></td><td>Art. 72</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Revogações (art. 74)</h3>
+<p>As normas revogadas pela nova resolução estão listadas no art. 74, incisos I a V, sem prejuízo da regra de conclusão garantida aos estudantes matriculados até 11/11/2026 pelo parágrafo único do art. 71. A lista detalhada está no <a href="{{base}}materias/resolucao-cne-cp-2-2026-prazos-e-transicao/index.html">estudo inicial de vigência e transição</a>.</p>
+
+<div class="aviso-andamento">
+<h3>O que já está disponível e o que vem na sequência</h3>
+<p>O leitor artigo por artigo dos 75 artigos, com texto literal separado da síntese didática, glossário dos 29 termos do art. 2º e fichas de gestão, está em preparação na Etapa 2 do projeto. O acompanhamento das normas complementares publicadas pelos órgãos estaduais até 10/05/2027 será a próxima frente de monitoramento recorrente.</p>
+</div>
+</section>
+
+<section aria-labelledby="materias-norma">
+<h2 id="materias-norma">Estudos e matérias sobre a norma</h2>
+<ul class="lista-simples">
+{% for m in materias %}
+<li><a href="{{base}}materias/{{m.slug}}/index.html">{{m.titulo}}</a> <span>({{m.data_br}})</span></li>
+{% endfor %}
+</ul>
+</section>
+</main>
+{% include '_rodape_geral.html.j2' %}
+</body>
+</html>
