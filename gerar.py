@@ -565,6 +565,7 @@ def montar_feed(por_secao, agora):
 def gerar():
     from checar_pii import verificar_diretorio, verificar_texto
     from extrair_resolucao import carregar_leitor_norma
+    from glossario_resolucao import montar_glossario, preparar_destacador_inline
 
     destino = BASE / "publico"
     tmp = Path(tempfile.mkdtemp(prefix=".build-publico-", dir=BASE))
@@ -576,7 +577,7 @@ def gerar():
         dados = {"eventos": eventos(), "planos": planos(tmp)}
         detalhar(dados["planos"])
         dados["formas"] = formas(tmp)
-        for nome in ("estilo.css", "portal.js", "explorar.js", "leitor_norma.js"):
+        for nome in ("estilo.css", "portal.js", "explorar.js", "leitor_norma.js", "glossario_norma.js"):
             shutil.copyfile(BASE / nome, tmp / nome)
         contexto_index = {
             **dados,
@@ -610,6 +611,8 @@ def gerar():
         por_secao = carregar_conteudo(ambiente, tmp)
         materias = por_secao["materias"]
         norma_dcn = carregar_leitor_norma()
+        glossario_dcn = montar_glossario(norma_dcn)
+        anotar_bloco_dcn = preparar_destacador_inline(glossario_dcn, url_glossario="glossario/index.html")
         pasta_normas = tmp / "normas"
         pasta_normas.mkdir(parents=True, exist_ok=True)
         (pasta_normas / "index.html").write_text(
@@ -636,12 +639,31 @@ def gerar():
                 local=False,
                 secao="normas",
                 norma=norma_dcn,
+                anotar_bloco=anotar_bloco_dcn,
                 titulo_pagina="Resolução CNE/CP nº 2/2026 (DCNs da EPT) · Leitor oficial e didático",
                 descricao_pagina=(
                     "Texto integral dos 75 artigos da Resolução CNE/CP nº 2/2026 (DCNs da EPT) "
                     "com navegação por capítulos, busca por tema de gestão e camada didática separada."
                 ),
                 url_canonica=f"{SITE}/normas/resolucao-cne-cp-2-2026/",
+            ),
+            encoding="utf-8",
+        )
+        pasta_glossario = pasta_dcn / "glossario"
+        pasta_glossario.mkdir(parents=True, exist_ok=True)
+        (pasta_glossario / "index.html").write_text(
+            ambiente.get_template("glossario_norma.html.j2").render(
+                base="../../../",
+                local=False,
+                secao="normas",
+                norma=norma_dcn,
+                glossario=glossario_dcn,
+                titulo_pagina="Glossário da Resolução CNE/CP nº 2/2026 · 29 verbetes do art. 2º e art. 48",
+                descricao_pagina=(
+                    "Definições literais dos 29 verbetes do art. 2º e dos 8 termos do art. 48 da "
+                    "Resolução CNE/CP nº 2/2026, com artigos relacionados e comparações didáticas."
+                ),
+                url_canonica=f"{SITE}/normas/resolucao-cne-cp-2-2026/glossario/",
             ),
             encoding="utf-8",
         )

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap pagina-glossario-norma">
+<nav class="trilha" aria-label="Trilha de navegação">
+<a href="{{base}}index.html">Início</a> <span aria-hidden="true">/</span> <a href="{{base}}normas/index.html">Normas</a> <span aria-hidden="true">/</span> <a href="../index.html">Resolução CNE/CP nº 2/2026</a> <span aria-hidden="true">/</span> <span>Glossário</span>
+</nav>
+
+<header class="cabecalho-leitor-norma">
+<div class="meta-artigo">
+<span class="selo">Glossário normativo · 29 verbetes do art. 2º + 8 do art. 48</span>
+<time datetime="{{norma.metadados.data_publicacao_iso}}">Resolução CNE/CP nº 2/2026</time>
+</div>
+<h1>Glossário interativo da Resolução CNE/CP nº 2/2026</h1>
+<p class="chamada">Consulta rápida aos <strong>29 verbetes oficiais do art. 2º</strong> (incisos I a XXIX, pp. 1–4) e aos <strong>8 termos de formatos de oferta do art. 48</strong> (incisos I a VIII, p. 26), com transcrição literal do PDF, mapeamento dos artigos onde cada termo aparece e quadro didático separado para pares confundíveis.</p>
+<div class="links-oficiais-barra">
+<a href="../index.html">← Voltar ao leitor dos 75 artigos</a>
+<a href="#verbetes-oficiais">Ir direto aos 37 verbetes</a>
+<a href="#comparacoes-didaticas">Comparações (PPC × PPP × PPCP e outros)</a>
+<a href="{{norma.metadados.url_oficial_dou}}" target="_blank" rel="noopener noreferrer">Publicação oficial no DOU ↗</a>
+</div>
+</header>
+
+{% include '_aviso_oficial.html.j2' %}
+
+<section id="comparacoes-didaticas" class="secao-comparacoes-glossario" aria-labelledby="titulo-comparacoes">
+<div class="cabecalho-comparacoes">
+<span class="etiqueta-camada etiqueta-didatica">Bloco didático separado · síntese comparativa de estudo</span>
+<h2 id="titulo-comparacoes">Pares e trios que mais geram dúvida na gestão</h2>
+<p>{{glossario.aviso_comparacoes}}</p>
+</div>
+<div class="grade-comparacoes-glossario">
+{% for comp in glossario.comparacoes %}
+<article class="card-comparacao-didatica" id="comp-{{comp.id}}">
+<header>
+<h3>{{comp.titulo}}</h3>
+<p class="subtitulo-comp">{{comp.subtitulo}} · <span>{{comp.fundamento}}</span></p>
+</header>
+<p class="sintese-comp">{{comp.sintese}}</p>
+<div class="itens-comparacao">
+{% for it in comp.itens %}
+<div class="item-comparado">
+<div class="topo-item-comparado">
+<strong>{{it.termo}}</strong>
+<a href="../index.html#{{it.ancora_leitor}}">{{it.base}} →</a>
+</div>
+<p><b>Alcance:</b> {{it.escopo}}</p>
+<p><b>Na prática:</b> {{it.para_que_serve}}</p>
+</div>
+{% endfor %}
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+
+<section id="verbetes-oficiais" aria-labelledby="titulo-verbetes-oficiais">
+<h2 id="titulo-verbetes-oficiais">Verbetes oficiais (arts. 2º e 48)</h2>
+
+<div class="painel-filtros-norma filtros-js" aria-label="Busca e filtros do glossário">
+<form id="controles-glossario" class="controles-glossario">
+<label class="busca busca-leitor" for="busca-glossario">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="busca-glossario" name="q" type="search" placeholder="Buscar termo ou definição (ex.: itinerário, PPC, estágio, síncrona mediada)..." autocomplete="off">
+</label>
+<select id="filtro-origem-glossario" name="origem" aria-label="Filtrar por artigo de origem">
+<option value="">Todas as origens ({{glossario.verbetes|length}} verbetes)</option>
+<option value="2">Art. 2º — Definições gerais ({{glossario.verbetes_art_2|length}})</option>
+<option value="48">Art. 48 — Formatos de oferta ({{glossario.verbetes_art_48|length}})</option>
+</select>
+<button type="reset" id="limpar-glossario" class="botao-secundario" hidden>Limpar filtros</button>
+</form>
+
+<div class="barra-alfabetica" role="toolbar" aria-label="Filtro alfabético">
+<button type="button" class="botao-letra" data-letra="" aria-pressed="true">Todas</button>
+{% for letra in glossario.letras %}
+<button type="button" class="botao-letra" data-letra="{{letra}}" aria-pressed="false">{{letra}}</button>
+{% endfor %}
+</div>
+
+<p id="status-glossario" class="status-glossario" role="status" aria-live="polite">Exibindo {{glossario.verbetes|length}} verbetes ({{glossario.verbetes_art_2|length}} do art. 2º e {{glossario.verbetes_art_48|length}} do art. 48).</p>
+</div>
+
+<div class="lista-verbetes" id="lista-verbetes">
+{% for v in glossario.verbetes %}
+<article class="card-verbete" id="{{v.id}}" data-origem="{{v.origem_artigo}}" data-letra="{{v.letra}}">
+<header class="topo-verbete">
+<div class="origem-verbete">
+<span class="selo-origem selo-origem-{{v.origem_artigo}}">{{v.origem_rotulo}}</span>
+<span class="pagina-verbete">{% if v.pagina_inicial == v.pagina_final %}PDF p. {{v.pagina_inicial}}{% else %}PDF pp. {{v.pagina_inicial}}–{{v.pagina_final}}{% endif %}</span>
+</div>
+<a class="ir-origem" href="../index.html#{{v.ancora_origem}}">Abrir no leitor ({{v.origem_rotulo}}) →</a>
+</header>
+
+<div class="definicao-oficial-verbete">
+<span class="etiqueta-camada etiqueta-oficial">Definição oficial literal</span>
+<h3><a class="ancora-verbete" href="#{{v.id}}">{{v.termo}}</a></h3>
+<p class="texto-definicao-literal">{{v.definicao}}</p>
+</div>
+
+<div class="ocorrencias-verbete">
+<div class="grupo-ocorrencias">
+<span class="rotulo-ocorrencia">Correspondência exata nos demais artigos ({{v.ocorrencias_exatas|length}}):</span>
+{% if v.ocorrencias_exatas %}
+<ul class="pilulas-artigos" aria-label="Artigos com correspondência exata de {{v.termo}}">
+{% for oc in v.ocorrencias_exatas %}
+<li><a class="pilula-exata" href="../index.html#{{oc.ancora}}">{{oc.rotulo}}</a></li>
+{% endfor %}
+</ul>
+{% else %}
+<span class="sem-ocorrencia">Forma literal completa restrita ao dispositivo de definição (<a href="../index.html#{{v.ancora_origem}}">{{v.origem_rotulo}}</a>).</span>
+{% endif %}
+</div>
+
+{% if v.ocorrencias_proximas %}
+<div class="grupo-ocorrencias">
+<span class="rotulo-ocorrencia">Expressões próximas, flexões ou sigla ({{v.ocorrencias_proximas|length}}):</span>
+<ul class="pilulas-artigos" aria-label="Artigos com expressões próximas a {{v.termo}}">
+{% for oc in v.ocorrencias_proximas %}
+<li><a class="pilula-proxima" href="../index.html#{{oc.ancora}}">{{oc.rotulo}}</a></li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+</main>
+{% include '_rodape_geral.html.j2' %}
+<script src="{{base}}portal.js"></script>
+<script src="{{base}}leitor_norma.js"></script>
+<script src="{{base}}glossario_norma.js"></script>
+</body>
+</html>

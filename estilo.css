@@ -386,3 +386,62 @@ mark.destaque-busca{background:#fde047;color:#142951;padding:0 2px;border-radius
  .grade-links-artigos{grid-template-columns:repeat(3,minmax(0,1fr))}
  .barra-camada{padding:8px 12px}
 }
+
+/* Destaque discreto de termos definidos nos artigos e pagina de Glossario */
+.acoes-destaque-norma{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.acoes-destaque-norma .cta-leitor-norma{margin-top:0}
+.cta-secundario-norma{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid #b6c8eb;border-radius:8px;background:#f5f8ff;font-size:14.5px;font-weight:700}
+.termo-definido{color:inherit;font-size:inherit;font-weight:inherit;text-decoration:underline dotted #6a88c2;text-decoration-thickness:1.5px;text-underline-offset:3px;position:relative}
+.termo-definido:hover,.termo-definido:focus-visible{color:var(--blue);background:#eef4ff;border-radius:3px;text-decoration-style:solid}
+.termo-definido:focus-visible::after{content:attr(title);position:absolute;left:0;bottom:calc(100% + 6px);width:min(320px,80vw);background:#142951;color:#fff;font-size:12.5px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:8px;box-shadow:0 8px 22px rgba(20,41,81,.24);z-index:30;pointer-events:none}
+.pagina-glossario-norma{padding-bottom:36px}
+.secao-comparacoes-glossario{margin:22px 0 30px;background:#fff9ec;border:1px solid #f0d295;border-left:5px solid #c26a00;border-radius:12px;padding:18px 20px}
+.cabecalho-comparacoes h2{margin:6px 0 6px;font-size:23px}
+.cabecalho-comparacoes p{font-size:14.5px;color:#5c3a0f}
+.grade-comparacoes-glossario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.card-comparacao-didatica{background:#fffdf8;border:1px solid #efd5a1;border-radius:10px;padding:16px 18px}
+.card-comparacao-didatica h3{margin:0;font-size:19px;color:#6e3600}
+.subtitulo-comp{font-size:13px;color:#6b4c26;margin-top:4px}
+.subtitulo-comp span{font-weight:700}
+.sintese-comp{font-size:14.5px;color:#2e2213;margin:10px 0 12px;line-height:1.55}
+.itens-comparacao{display:flex;flex-direction:column;gap:10px}
+.item-comparado{background:#fff;border:1px solid #f2dfb7;border-radius:8px;padding:10px 12px}
+.topo-item-comparado{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:4px}
+.topo-item-comparado strong{color:#142951;font-size:14.5px}
+.topo-item-comparado a{font-size:12.5px;min-height:36px;display:inline-flex;align-items:center}
+.item-comparado p{font-size:13.5px;line-height:1.5;color:#2b354b;margin:4px 0 0}
+.controles-glossario{margin-top:0;display:grid;grid-template-columns:minmax(220px,1.8fr) minmax(200px,1fr) auto;gap:10px;align-items:center}
+.barra-alfabetica{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.botao-letra{border:1px solid #c9d6ed;border-radius:8px;background:#fff;padding:6px 12px;min-width:44px;min-height:44px;font-size:13.5px;font-weight:700;color:#1d396e}
+.botao-letra[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.status-glossario{font-size:14px;color:#475875;margin-top:10px}
+.lista-verbetes{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.card-verbete{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;scroll-margin-top:18px}
+.card-verbete:target,.card-verbete.verbete-focado{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,77,191,.24),0 8px 22px rgba(20,41,81,.09)}
+.topo-verbete{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}
+.origem-verbete{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.selo-origem{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.selo-origem-2{background:#e7efff;color:#1648b5}
+.selo-origem-48{background:#e3f6f5;color:#0f5c5c}
+.pagina-verbete{font-size:12.5px;font-weight:600;color:#536381}
+.ir-origem{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+.definicao-oficial-verbete{background:#fbfdff;border:1px solid #d4e0f5;border-left:4px solid var(--blue);border-radius:9px;padding:12px 15px}
+.definicao-oficial-verbete h3{margin:4px 0 6px;font-size:19px}
+.ancora-verbete{color:var(--ink);font-size:19px;font-weight:800}
+.texto-definicao-literal{font-size:15.5px;line-height:1.65;color:#182746;max-width:82ch}
+.ocorrencias-verbete{margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.grupo-ocorrencias{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.rotulo-ocorrencia{font-weight:700;color:#3d5075}
+.sem-ocorrencia{color:#536381}
+.pilulas-artigos{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.pilulas-artigos a{display:inline-flex;align-items:center;min-height:36px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pilula-exata{background:#e8effe;color:#1646a6;border:1px solid #bfd1f5}
+.pilula-proxima{background:#f3f5fa;color:#34476b;border:1px solid #d5ddec}
+@media(max-width:900px){
+ .grade-comparacoes-glossario{grid-template-columns:1fr}
+ .controles-glossario{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .secao-comparacoes-glossario{padding:14px}
+ .card-verbete{padding:14px}
+}

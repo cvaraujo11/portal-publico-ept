@@ -1,0 +1,105 @@
+{
+  "norma_id": "resolucao-cne-cp-2-2026",
+  "aviso": "Comparações didáticas autorais separadas das definições literais dos arts. 2º e 48. Prevalece sempre o texto oficial publicado no DOU.",
+  "comparacoes": [
+    {
+      "id": "ppc-ppp-ppcp",
+      "titulo": "PPC × PPP × PPCP",
+      "subtitulo": "Três documentos orientadores com alcances diferentes na instituição",
+      "fundamento": "Art. 2º, incisos XXIV, XXV e XXVI; arts. 14, 26, 28, 35 e 43",
+      "sintese": "O PPP define a identidade da escola inteira; o PPC planeja um curso específico e seu itinerário; o PPCP organiza apenas o serviço formal de certificação profissional de saberes adquiridos na vida e no trabalho.",
+      "itens": [
+        {
+          "termo": "PPP (Projeto Político-Pedagógico)",
+          "base": "Art. 2º, XXVI (p. 4)",
+          "ancora_leitor": "art-2-inc-xxvi",
+          "escopo": "Instituição de ensino como um todo.",
+          "para_que_serve": "Expressa identidade, princípios, objetivos e parâmetros gerais de gestão, trabalho pedagógico e avaliação da escola."
+        },
+        {
+          "termo": "PPC (Projeto Pedagógico de Curso)",
+          "base": "Art. 2º, XXV (p. 4) e art. 28 (pp. 14–15)",
+          "ancora_leitor": "art-2-inc-xxv",
+          "escopo": "Cada curso técnico, FIC cadastrável ou CST ofertado.",
+          "para_que_serve": "Detalha perfil de conclusão, matriz, cargas presencial/não presencial, frequência, prática/estágio, acessibilidade, infraestrutura e acompanhamento de egressos (18 incisos no art. 28)."
+        },
+        {
+          "termo": "PPCP (Projeto Pedagógico de Certificação Profissional)",
+          "base": "Art. 2º, XXIV (pp. 3–4) e art. 43 (pp. 22–23)",
+          "ancora_leitor": "art-2-inc-xxiv",
+          "escopo": "Processo formal de certificação de saberes e competências.",
+          "para_que_serve": "Rege a avaliação individual e presencial de trabalhadores em instituição credenciada para certificação (vedado em cursos experimentais; ciclo mínimo de 1 ou 3 meses no Sistec)."
+        }
+      ]
+    },
+    {
+      "id": "eixo-area-tecnologica",
+      "titulo": "Eixo tecnológico × Área tecnológica",
+      "subtitulo": "Agrupamento amplo de matrizes versus recorte específico de processos e serviços",
+      "fundamento": "Art. 2º, incisos VII e XVII; arts. 6º, 9º, 11, 12 e 49, § 8º",
+      "sintese": "Todo curso pertence a um eixo tecnológico do CNCT/CNCST; dentro do eixo, a área tecnológica recorta um subconjunto de cursos com processos produtivos ou de serviços comuns — podendo inclusive ter regras próprias de formato.",
+      "itens": [
+        {
+          "termo": "Eixo tecnológico",
+          "base": "Art. 2º, XVII (p. 3)",
+          "ancora_leitor": "art-2-inc-xvii",
+          "escopo": "Macroestrutura de organização da EPT nos Catálogos (CNCT e CNCST).",
+          "para_que_serve": "Agrupa cursos segundo matrizes e fundamentos científico-tecnológicos amplos (ex.: Ambiente e Saúde; Informação e Comunicação), orientando o PPC e o vínculo de pós-técnicos (art. 20)."
+        },
+        {
+          "termo": "Área tecnológica",
+          "base": "Art. 2º, VII (p. 2) e art. 9º, § 1º (p. 7)",
+          "ancora_leitor": "art-2-inc-vii",
+          "escopo": "Segmentação interna de um eixo tecnológico.",
+          "para_que_serve": "Dá identidade distintiva a cursos que compartilham processos específicos — por exemplo, a área 'Gestão e Promoção da Saúde e Bem-Estar' (dentro de Ambiente e Saúde) exige oferta exclusivamente presencial (art. 49, § 8º). Se não houver área distinta, valem as regras gerais do eixo."
+        }
+      ]
+    },
+    {
+      "id": "estagio-pratica-profissional",
+      "titulo": "Estágio profissional supervisionado × Prática profissional supervisionada",
+      "subtitulo": "O que entra dentro da carga horária mínima e o que soma por fora",
+      "fundamento": "Art. 2º, incisos XVIII e XXIII; arts. 28, § 1º, III–IV, 36 e 37",
+      "sintese": "A prática profissional é obrigatória em todo curso técnico e CST e faz parte da carga horária mínima; já o estágio só é obrigatório quando a ocupação, a lei ou o PPC exigirem e suas horas são somadas além da carga horária mínima.",
+      "itens": [
+        {
+          "termo": "Prática profissional supervisionada",
+          "base": "Art. 2º, XXIII (p. 3) e art. 36 (pp. 18–19)",
+          "ancora_leitor": "art-36",
+          "escopo": "Obrigatória em 100% dos cursos técnicos e CSTs (integra a CH mínima).",
+          "para_que_serve": "Desenvolvida transversalmente ou em componentes próprios, em oficinas, laboratórios (inclusive simuladores/remotos, art. 53, § 8º) ou parceiros, dentro das 800/1.000/1.200h mínimas."
+        },
+        {
+          "termo": "Estágio profissional supervisionado",
+          "base": "Art. 2º, XVIII (p. 3) e art. 37 (p. 19)",
+          "ancora_leitor": "art-37",
+          "escopo": "Obrigatório apenas quando exigido por lei, ocupação ou PPC (acrescido à CH mínima).",
+          "para_que_serve": "Realizado obrigatoriamente de modo presencial em ambiente real de trabalho (Lei nº 11.788/2008), com professor orientador + supervisor da concedente e teto de 1/3 da CH mínima do CNCT quando obrigatório na EPTNM."
+        }
+      ]
+    },
+    {
+      "id": "ead-educacao-mediada-tecnologia",
+      "titulo": "Educação a distância (EaD) × Educação mediada por tecnologia",
+      "subtitulo": "Formatos juridicamente distintos na Resolução 2/2026",
+      "fundamento": "Art. 48, incisos I e VIII e parágrafo único; arts. 49, §§ 5º–6º, 52 e 53",
+      "sintese": "Na EaD, estudante e docente estão em lugares ou tempos diversos (com Polos EaD e mínimo de 10% + 10% no formato a distância). Na educação mediada por tecnologia, a aula é transmitida ao vivo de um estúdio para uma sala de aula com professores presentes nas duas pontas — e a Resolução declara que ela não é EaD.",
+      "itens": [
+        {
+          "termo": "Educação a distância (EaD)",
+          "base": "Art. 48, I (p. 26) e arts. 52–53 (pp. 28–29)",
+          "ancora_leitor": "art-48-inc-i",
+          "escopo": "Atividades síncronas ou assíncronas em lugares ou tempos diversos.",
+          "para_que_serve": "Vedada no ensino médio integrado, na concomitância intercomplementar, em magistério e em Gestão e Promoção da Saúde (art. 49). Como formato de curso, exige Polos EaD próprios, provas presenciais e mínimo de 10% presencial + 10% presencial/síncrona mediada."
+        },
+        {
+          "termo": "Educação mediada por tecnologia",
+          "base": "Art. 48, VIII e parágrafo único (pp. 26–27) e art. 49, § 6º (p. 27)",
+          "ancora_leitor": "art-48-inc-viii",
+          "escopo": "Estratégia pedagógica ao vivo que não se caracteriza como EaD.",
+          "para_que_serve": "Exige transmissão simultânea e presença de professores atuando como mediadores tanto no estúdio transmissor quanto na sala receptora; pode ser usada excepcionalmente no técnico integrado ou intercomplementar noturno."
+        }
+      ]
+    }
+  ]
+}

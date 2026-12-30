@@ -54,10 +54,12 @@ def test_publicacao_limitada_ao_catalogo():
         "portal.js",
         "explorar.js",
         "leitor_norma.js",
+        "glossario_norma.js",
         "fonte-rr-2027-p54.webp",
         "sobre/index.html",
         "normas/index.html",
         "normas/resolucao-cne-cp-2-2026/index.html",
+        "normas/resolucao-cne-cp-2-2026/glossario/index.html",
         "noticias/index.html",
         "materias/index.html",
     }
@@ -412,7 +414,7 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
         "for (const f of process.argv.slice(1)) new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});"
     )
     r = subprocess.run(
-        [node, "-e", codigo, "portal.js", "explorar.js", "leitor_norma.js"],
+        [node, "-e", codigo, "portal.js", "explorar.js", "leitor_norma.js", "glossario_norma.js"],
         cwd=BASE,
         capture_output=True,
         text=True,
@@ -553,3 +555,79 @@ def test_leitor_resolucao_dupla_camada_e_busca():
         )
         proc = subprocess.run([node, "-e", script], cwd=BASE, capture_output=True, text=True, check=False)
         assert proc.returncode == 0, proc.stderr
+
+
+def test_glossario_29_verbetes_ocorrencias_e_fidelidade_inline():
+    ext = runpy.run_path(str(BASE / "extrair_resolucao.py"))
+    gl_mod = runpy.run_path(str(BASE / "glossario_resolucao.py"))
+    norma = ext["carregar_leitor_norma"]()
+    glossario = gl_mod["montar_glossario"](norma)
+
+    assert len(glossario["verbetes_art_2"]) == 29
+    assert [v["inciso"] for v in glossario["verbetes_art_2"]] == ext["INCISOS_ART_2"]
+    assert len(glossario["verbetes_art_48"]) == 8
+    assert [v["inciso"] for v in glossario["verbetes_art_48"]] == ext["INCISOS_ART_48"]
+
+    # Exemplo nominal da issue #7: "itinerário formativo profissional" nos arts. 1º, 6º, 7º, 9º, 17º etc.
+    itinerario = glossario["por_chave"][(2, "XXI")]
+    exatas_it = {o["numero"] for o in itinerario["ocorrencias_exatas"]}
+    proximas_it = {o["numero"] for o in itinerario["ocorrencias_proximas"]}
+    assert {7, 9} <= exatas_it
+    assert {1, 6, 17} <= proximas_it
+    assert not (exatas_it & proximas_it)
+
+    arq_glossario = PUBLICO / "normas/resolucao-cne-cp-2-2026/glossario/index.html"
+    arq_leitor = PUBLICO / "normas/resolucao-cne-cp-2-2026/index.html"
+    assert arq_glossario.is_file()
+    html_glossario = arq_glossario.read_text(encoding="utf-8")
+    html_leitor = arq_leitor.read_text(encoding="utf-8")
+
+    canonica = "https://portalept.terrasolta.eco.br/normas/resolucao-cne-cp-2-2026/glossario/"
+    assert f'<link rel="canonical" href="{canonica}">' in html_glossario
+    ids_glossario = re.findall(r'\bid="([^"]+)"', html_glossario)
+    assert len(ids_glossario) == len(set(ids_glossario))
+    ids_leitor = set(re.findall(r'\bid="([^"]+)"', html_leitor))
+
+    # Definições literais idênticas à extração validada do PDF
+    defs_renderizadas = [
+        unescape(t)
+        for t in re.findall(r'<p class="texto-definicao-literal">(.*?)</p>', html_glossario, re.S)
+    ]
+    defs_esperadas = [v["definicao"] for v in norma["verbetes_art_2"] + norma["verbetes_art_48"]]
+    assert len(defs_renderizadas) == 37
+    assert defs_renderizadas == defs_esperadas
+
+    # Todos os links de ocorrência e de origem apontam para âncoras válidas do leitor
+    ancoras_referenciadas = re.findall(r'href="\.\./index\.html#([^"]+)"', html_glossario)
+    assert len(ancoras_referenciadas) >= 80
+    for anc in ancoras_referenciadas:
+        assert anc in ids_leitor, f"Âncora inválida referenciada pelo glossário: {anc}"
+
+    # Comparações didáticas presentes em bloco separado das definições oficiais
+    for titulo_par in (
+        "PPC × PPP × PPCP",
+        "Eixo tecnológico × Área tecnológica",
+        "Estágio profissional supervisionado × Prática profissional supervisionada",
+        "Educação a distância (EaD) × Educação mediada por tecnologia",
+    ):
+        assert titulo_par in html_glossario
+    for bloco_def in re.findall(r'<div class="definicao-oficial-verbete">(.*?)</div>', html_glossario, re.S):
+        assert "PPC × PPP × PPCP" not in bloco_def
+
+    # Destaque discreto nos artigos do leitor sem alterar um único caractere do texto oficial
+    links_termos = re.findall(
+        r'<a class="termo-definido" href="glossario/index\.html#([^"]+)" title="([^"]+)"[^>]*>',
+        html_leitor,
+    )
+    assert len(links_termos) >= 100
+    set_ids_glossario = set(ids_glossario)
+    for vid, tip in links_termos:
+        assert vid in set_ids_glossario, f"Termo destacado aponta para verbete inexistente: {vid}"
+        assert unescape(tip).startswith(("Art. 2º, inc. ", "Art. 48, inc. "))
+
+    paragrafos_leitor = [
+        unescape(re.sub(r"<[^>]+>", "", p))
+        for p in re.findall(r'<p class="disp-bloco[^"]*"[^>]*>(.*?)</p>', html_leitor, re.S)
+    ]
+    blocos_literais_pdf = [b["texto"] for art in norma["artigos"] for b in art["blocos"]]
+    assert paragrafos_leitor == blocos_literais_pdf

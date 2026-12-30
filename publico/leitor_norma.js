@@ -111,7 +111,9 @@
     const alvosTexto = [...el.querySelectorAll('.disp-bloco, .campo-didatico dd')].map((nodo) => ({
       nodo,
       original: nodo.textContent,
+      htmlOriginal: nodo.innerHTML,
       ehDidatico: Boolean(nodo.closest('.camada-didatica')),
+      alterado: false,
     }));
     const cabecalho = el.querySelector('.identificacao-artigo');
     const textoOficial = alvosTexto
@@ -137,8 +139,9 @@
 
   function restaurarTextoArtigo(item) {
     for (const alvo of item.alvosTexto) {
-      if (alvo.nodo.querySelector && alvo.nodo.querySelector('mark')) {
-        alvo.nodo.textContent = alvo.original;
+      if (alvo.alterado) {
+        alvo.nodo.innerHTML = alvo.htmlOriginal;
+        alvo.alterado = false;
       }
     }
     if (item.contagemEl) {
@@ -147,24 +150,37 @@
     }
   }
 
-  function destacarNodo(nodo, original, intervalos) {
-    const frag = document.createDocumentFragment();
-    let cursor = 0;
-    for (const [ini, fim] of intervalos) {
-      if (ini > cursor) {
-        frag.appendChild(document.createTextNode(original.slice(cursor, ini)));
+  function destacarArvore(raizNodo, termos) {
+    const walker = document.createTreeWalker(raizNodo, NodeFilter.SHOW_TEXT);
+    const nodosTexto = [];
+    let atualNodo;
+    while ((atualNodo = walker.nextNode())) {
+      if (atualNodo.nodeValue) nodosTexto.push(atualNodo);
+    }
+    let total = 0;
+    for (const tn of nodosTexto) {
+      const texto = tn.nodeValue;
+      const { intervalos, ocorrencias } = localizarIntervalos(texto, termos);
+      if (!ocorrencias) continue;
+      total += ocorrencias;
+      const frag = document.createDocumentFragment();
+      let cursor = 0;
+      for (const [ini, fim] of intervalos) {
+        if (ini > cursor) {
+          frag.appendChild(document.createTextNode(texto.slice(cursor, ini)));
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'destaque-busca';
+        mark.textContent = texto.slice(ini, fim);
+        frag.appendChild(mark);
+        cursor = fim;
       }
-      const mark = document.createElement('mark');
-      mark.className = 'destaque-busca';
-      mark.textContent = original.slice(ini, fim);
-      frag.appendChild(mark);
-      cursor = fim;
+      if (cursor < texto.length) {
+        frag.appendChild(document.createTextNode(texto.slice(cursor)));
+      }
+      tn.replaceWith(frag);
     }
-    if (cursor < original.length) {
-      frag.appendChild(document.createTextNode(original.slice(cursor)));
-    }
-    nodo.textContent = '';
-    nodo.appendChild(frag);
+    return total;
   }
 
   function atualizar() {
@@ -202,9 +218,9 @@
         let ocorrenciasArtigo = 0;
         for (const alvo of item.alvosTexto) {
           if (!incluirDidatico && alvo.ehDidatico) continue;
-          const { intervalos, ocorrencias } = localizarIntervalos(alvo.original, termos);
+          const ocorrencias = destacarArvore(alvo.nodo, termos);
           if (ocorrencias > 0) {
-            destacarNodo(alvo.nodo, alvo.original, intervalos);
+            alvo.alterado = true;
             ocorrenciasArtigo += ocorrencias;
           }
         }
