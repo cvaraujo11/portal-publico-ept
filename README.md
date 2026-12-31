@@ -133,6 +133,15 @@ O PDF oficial de referência fica fora de `publico/` e fora do controle de vers�
 
 Para reextrair localmente a partir do PDF (35 páginas físicas, 14 capítulos, 75 artigos e 29 verbetes no art. 2º), execute `uv run python extrair_resolucao.py`. Não substitua o PDF em `normas/` sem revisar o SHA-256, as páginas físicas (`1..35`) e a transcrição completa. A camada de leitura didática (campos *Em linguagem clara*, *O que exige na gestão*, *Prazo e responsável* e *Exemplo prático* dos 75 artigos) fica separada em [conteudo/normas/resolucao-cne-cp-2-2026-didatico.json](conteudo/normas/resolucao-cne-cp-2-2026-didatico.json) e é validada pelo modelo Pydantic antes de gerar `/normas/resolucao-cne-cp-2-2026/`.
 
-## Implantação (somente com autorização)
+## Implantação no Cloudflare Workers
 
-O `wrangler.jsonc` publica exclusivamente `./publico` no domínio `portalept.terrasolta.eco.br` (assets estáticos da Cloudflare, com URLs limpas como `/noticias/<slug>/`). Execute `npm run deploy` apenas quando houver autorização explícita de hospedagem, depois de rodar geração, testes e verificação de dados pessoais.
+O [workflow Portal EPT](.github/workflows/portal.yml) gera o portal, executa os testes, o Ruff e a verificação de dados pessoais e simula o deploy com o Wrangler. Pull requests para `main` passam por essas verificações. Um push para `main`, inclusive um merge, autoriza a publicação automática após a validação. Revise os recortes visualmente antes do merge.
+
+O [wrangler.jsonc](wrangler.jsonc) publica somente `./publico` no Worker `portal-publico-ept` em [portalept.terrasolta.eco.br](https://portalept.terrasolta.eco.br). O build usa os arquivos versionados e dispensa o acervo externo.
+
+Configure em **Settings → Secrets and variables → Actions** os dois segredos de repositório usados na etapa de publicação.
+
+- `CLOUDFLARE_ACCOUNT_ID` identifica a conta que hospeda o Worker.
+- `CLOUDFLARE_API_TOKEN` deve ser um token dedicado ao CI. Siga o [guia do Cloudflare](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) e restrinja o modelo **Edit Cloudflare Workers** à conta do portal e à zona `terrasolta.eco.br`.
+
+Para publicar novamente após corrigir um segredo, abra **Actions → Portal EPT → Run workflow** e selecione `main`. O fluxo ignora a publicação de commits superados. Para um deploy manual local autorizado, execute `npm ci` e `npm run deploy` após gerar e validar o portal.
