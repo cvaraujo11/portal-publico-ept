@@ -8,6 +8,7 @@ O portal reúne os editais de abertura para professores da Educação Profission
 
 | Seção | Cobertura inicial | Como consultar |
 |---|---|---|
+| [Estados](publico/estados/index.html) | 26 estados e Distrito Federal | Busque por sigla, nome ou região. Consulte as fontes e lacunas de cada rede. |
 | Linha do tempo | 6 editais de AP, CE, RN, RO e SE | Busque por órgão, número ou termo. Filtre por estado, forma de contratação e ano. |
 | Formas de Contratação | 26 redes com referências de seleção ou contratação e uma ficha de planejamento (RR) | Filtre por UF, órgão ou forma de contratação e consulte a fonte de cada ficha. |
 | Planos de 2027 | 19 planos de AC, AL, AM, AP, BA, CE, ES, GO, MG, PB, PE, RJ, RN, RO, RR, RS, SE, SP e TO | Busque por tema ou estado e abra a página que fundamenta cada síntese. |
@@ -19,6 +20,17 @@ O portal reúne os editais de abertura para professores da Educação Profission
 A linha do tempo documenta como as redes abrem seleções. Uma chamada pública pode ser a modalidade de abertura de um edital. Convocações de candidatos, resultados, classificações, dados de folha e outras etapas individuais ficam fora do portal, inclusive dos downloads.
 
 O catálogo apresenta uma ficha por plano e um comparativo com links para as tabelas e os trechos consultados. As metas de expansão descrevem o planejamento das redes. Para saber quantas vagas docentes foram oferecidas, consulte o edital correspondente. A cobertura é parcial.
+
+## Diretório e fichas estaduais
+
+O gerador publica o diretório em `/estados/` e uma página por rede em `/estados/<uf>/`, com sigla minúscula. O [exemplo do RN](publico/estados/rn/index.html) reúne os documentos já catalogados. A lista e as fichas funcionam sem JavaScript. Com JavaScript, os links de retorno como `/?uf=RN#planos` selecionam a rede nas fichas e mantêm todas as linhas do comparativo.
+
+Para atualizar uma rede, trabalhe com uma UF por vez.
+
+1. Confira nome e sigla em [estados.csv](estados.csv). A região vem de `REGIOES` em [gerar.py](gerar.py). O gerador confere o cadastro e reúne por sigla os registros de formas de contratação, editais de abertura e planos de 2027. Não repita indicadores no texto editorial.
+2. Para incluir uma notícia ou matéria estadual, siga o formato de [publicações editoriais](#publicações-editoriais-notícias-matérias-e-normas) e acrescente a sigla em maiúsculas a `tags`. Use `tags: ["RN", "contexto-institucional"]` para destacar o resumo e o link no contexto da rede, ou `tags: ["RN", "estudo-de-caso"]` para um caso documentado. Use apenas uma categoria especial por texto. Publique somente referências públicas conferidas, sem dados pessoais.
+3. Atualize `revisao` em `dd/mm/aaaa` ao revisar a composição da ficha. Essa data não indica nova verificação de todos os documentos originais. Os temas do diretório são calculados a partir das fontes presentes. Uma lacuna não representa oferta zero.
+4. Gere e valide o portal. Confira as referências e os links de ida e volta no computador e em 390 px.
 
 ## Comparar os planos de 2027
 
@@ -67,7 +79,7 @@ O gerador usa arquivos locais. Ele dispensa o LlamaParse e não envia documentos
 ## Atualizar o acervo
 
 1. **Editais.** Em [eventos.csv](eventos.csv), registre uma linha por abertura. Use `Edital` em `etapa` e o identificador da fonte oficial da UF em `fonte`. Cadastre `titulo` e `url` oficiais dessa fonte em [fontes_eventos.yaml](fontes_eventos.yaml). Se o acervo externo estiver presente (em `../ept` ou na variável `EPT_DIR`), o gerador também lê `src/panorama/estados/<uf>/fontes.yaml`. Se souber apenas o ano, registre quatro dígitos.
-2. **Planos.** Confira o exercício no PDF e compare o SHA-256 com os registros existentes. Use o nome `planos/plano-de-aplicacao-uf-2027.pdf` com a sigla minúscula. Em [planos.csv](planos.csv), informe UF, período, página física a partir de 1, tema e síntese. Para uma UF nova, atualize também `ESTADOS` em [gerar.py](gerar.py).
+2. **Planos.** Confira o exercício no PDF e compare o SHA-256 com os registros existentes. Use o nome `planos/plano-de-aplicacao-uf-2027.pdf` com a sigla minúscula. Em [planos.csv](planos.csv), informe UF, período, página física a partir de 1, tema e síntese. Confira a sigla e o nome em [estados.csv](estados.csv).
 3. **Revisão.** Execute os comandos acima. Confira os recortes e a relação de arquivos públicos. Alguns PDFs contêm CPFs. A verificação automática não identifica todos os dados pessoais em imagens. Os recortes públicos são refeitos a cada geração dentro da pasta temporária, sem acumular versões antigas.
 
 ## Proveniência dos planos

@@ -42,32 +42,36 @@ SECOES = {
     ),
 }
 CHAVES_FRONTMATTER = ("titulo", "data", "tipo", "resumo", "fontes", "tags")
-ESTADOS = dict(
-    AC="Acre",
-    AL="Alagoas",
-    AM="Amazonas",
-    AP="Amapá",
-    BA="Bahia",
-    CE="Ceará",
-    ES="Espírito Santo",
-    GO="Goiás",
-    MG="Minas Gerais",
-    PB="Paraíba",
-    PE="Pernambuco",
-    RJ="Rio de Janeiro",
-    RN="Rio Grande do Norte",
-    RO="Rondônia",
-    RR="Roraima",
-    RS="Rio Grande do Sul",
-    SE="Sergipe",
-    SP="São Paulo",
-    TO="Tocantins",
-)
+REGIOES = {
+    "Norte": "AC AP AM PA RO RR TO".split(),
+    "Nordeste": "AL BA CE MA PB PE PI RN SE".split(),
+    "Centro-Oeste": "DF GO MT MS".split(),
+    "Sudeste": "ES MG RJ SP".split(),
+    "Sul": "PR RS SC".split(),
+}
 
 
 def ler(nome):
     with (BASE / nome).open(encoding="utf-8", newline="") as arquivo:
         return list(csv.DictReader(arquivo))
+
+
+def cadastro_estados(linhas):
+    regioes = {uf: regiao for regiao, ufs in REGIOES.items() for uf in ufs}
+    cadastro = {}
+    for item in linhas:
+        uf = item["uf"]
+        if uf not in regioes or uf in cadastro or not item["estado"].strip():
+            raise ValueError(f"UF inválida ou duplicada no cadastro: {uf}")
+        datetime.strptime(item["revisao"], "%d/%m/%Y")
+        cadastro[uf] = dict(item, regiao=regioes[uf])
+    if cadastro.keys() != regioes.keys():
+        raise ValueError("O cadastro deve conter as 27 UFs")
+    return cadastro
+
+
+CADASTRO = cadastro_estados(ler("estados.csv"))
+ESTADOS = {uf: item["estado"] for uf, item in CADASTRO.items()}
 
 
 def eventos():
@@ -562,6 +566,76 @@ def montar_feed(por_secao, agora):
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 
 
+def fichas_estaduais(dados, por_secao):
+    fichas = {
+        uf: dict(item, forma=None, plano=None, editais=[], noticias=[], materias=[], casos=[], contexto=[])
+        for uf, item in CADASTRO.items()
+    }
+    for grupo, campo in (("formas", "forma"), ("planos", "plano"), ("eventos", "editais")):
+        for registro in dados[grupo]:
+            uf = registro["uf"]
+            if uf not in fichas or registro["estado"] != ESTADOS[uf]:
+                raise ValueError(f"UF incompatível em {grupo}: {uf}")
+            if grupo == "eventos":
+                fichas[uf]["editais"].append(registro)
+            else:
+                if fichas[uf][campo] is not None:
+                    raise ValueError(f"Registro duplicado em {grupo}: {uf}")
+                fichas[uf][campo] = registro
+    for secao, itens in por_secao.items():
+        for artigo in itens:
+            destino = "casos" if "estudo-de-caso" in artigo["tags"] else secao
+            if "contexto-institucional" in artigo["tags"]:
+                destino = "contexto"
+            for uf in fichas.keys() & set(artigo["tags"]):
+                fichas[uf][destino].append(artigo)
+    for ficha in fichas.values():
+        ficha["cobertura"] = [
+            nome
+            for campo, nome in (
+                ("forma", "Docência"),
+                ("plano", "Plano 2027"),
+                ("editais", "Editais"),
+                ("contexto", "Contexto institucional"),
+                ("casos", "Estudos de caso"),
+                ("noticias", "Notícias"),
+                ("materias", "Matérias"),
+            )
+            if ficha[campo]
+        ]
+    return fichas
+
+
+def gerar_estados(ambiente, tmp, dados, por_secao):
+    fichas = fichas_estaduais(dados, por_secao)
+    pasta = tmp / "estados"
+    pasta.mkdir()
+    contexto = dict(local=False, secao="estados")
+    diretorio = ambiente.get_template("estados.html.j2").render(
+        **contexto,
+        base="../",
+        regioes={nome: [fichas[uf] for uf in ufs] for nome, ufs in REGIOES.items()},
+        titulo_pagina="Estados e Distrito Federal · Observatório EPT",
+        descricao_pagina="Consulte a oferta de EPT, os planos de 2027 e a docência por rede estadual ou distrital.",
+        url_canonica=f"{SITE}/estados/",
+    )
+    (pasta / "index.html").write_text(diretorio, encoding="utf-8")
+    modelo = ambiente.get_template("estado.html.j2")
+    for uf, ficha in fichas.items():
+        destino = pasta / uf.lower()
+        destino.mkdir()
+        nome = ficha["estado"]
+        html = modelo.render(
+            **contexto,
+            base="../../",
+            ficha=ficha,
+            titulo_pagina=f"{nome} ({uf}) · Observatório EPT",
+            descricao_pagina=f"{nome} · Fontes e limites da cobertura da Educação Profissional e Tecnológica em {uf}.",
+            url_canonica=f"{SITE}/estados/{uf.lower()}/",
+        )
+        (destino / "index.html").write_text(html, encoding="utf-8")
+
+
 def gerar():
     from checar_pii import verificar_diretorio, verificar_texto
     from extrair_resolucao import carregar_leitor_norma
@@ -620,6 +694,7 @@ def gerar():
         (tmp / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
 
         por_secao = carregar_conteudo(ambiente, tmp)
+        gerar_estados(ambiente, tmp, dados, por_secao)
         materias = por_secao["materias"]
         norma_dcn = carregar_leitor_norma()
         glossario_dcn = montar_glossario(norma_dcn)

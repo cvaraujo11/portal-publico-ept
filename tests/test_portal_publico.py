@@ -12,6 +12,7 @@ import yaml
 
 BASE = Path(__file__).resolve().parents[1]
 PUBLICO = BASE / "publico"
+UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
 
 
 def mod_gerar():
@@ -45,6 +46,8 @@ def test_publicacao_limitada_ao_catalogo():
         assert "../planos/" not in texto
         assert "curriculo-claudio" not in texto
     permitidos = {
+        "estados/index.html",
+        *(f"estados/{uf.lower()}/index.html" for uf in UFS),
         "index.html",
         "dados.json",
         "indicadores.schema.json",
@@ -223,8 +226,7 @@ def test_matrizes_de_2027():
 def test_formas_por_uf():
     dados = json.loads((PUBLICO / "dados.json").read_text())
     fichas = dados["formas"]
-    ufs = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
-    assert sorted(f["uf"] for f in fichas) == ufs.split()
+    assert sorted(f["uf"] for f in fichas) == UFS
     assert all(all(f.values()) for f in fichas)
     for pasta in [BASE, PUBLICO]:
         html = (pasta / "index.html").read_text()
@@ -910,3 +912,58 @@ def test_caderno_local():
     if not node:
         pytest.skip("node não instalado")
     subprocess.run([node, "--test", "tests/caderno.test.js"], cwd=BASE, check=True)
+
+
+def test_diretorio_e_fichas_estaduais():
+    from urllib.parse import urlsplit
+
+    dados = json.loads((PUBLICO / "dados.json").read_text())
+    pasta = PUBLICO / "estados"
+    diretorio = (pasta / "index.html").read_text()
+    inicio = (PUBLICO / "index.html").read_text()
+    assert sorted(re.findall(r'<li data-uf="([A-Z]+)">', diretorio)) == UFS
+    assert diretorio.count("<section data-regiao=") == 5
+    assert 'href="estados/index.html"' in inicio
+    for uf in UFS:
+        slug = uf.lower()
+        assert diretorio.count(f'href="{slug}/index.html"') == 1
+        assert f'href="estados/{slug}/index.html"' in inicio
+        caminho = pasta / slug / "index.html"
+        html = caminho.read_text()
+        url = f"https://portalept.terrasolta.eco.br/estados/{slug}/"
+        assert f'<link rel="canonical" href="{url}">' in html
+        assert f'<meta property="og:url" content="{url}">' in html
+        assert f'index.html?uf={uf}#formas' in html
+        assert 'href="../index.html"' in html
+        for e in dados["eventos"]:
+            assert (e["url"] in unescape(html)) == (e["uf"] == uf)
+        for plano in dados["planos"]:
+            assert (plano["imagem"] in html) == (plano["uf"] == uf)
+        for href in re.findall(r'(?:href|src)="([^"]+)"', html):
+            link = urlsplit(href)
+            if link.scheme:
+                continue
+            alvo = caminho.parent / link.path if link.path else caminho
+            assert alvo.resolve().is_relative_to(PUBLICO) and alvo.is_file()
+            if link.fragment:
+                assert f'id="{link.fragment}"' in alvo.read_text()
+    rn = (pasta / "rn/index.html").read_text()
+    assert "Rio Grande do Norte" in rn and "338" in rn and "formalização" in rn
+    df = (pasta / "df/index.html").read_text()
+    assert "Rede distrital" in df and "ainda não inclui um plano" in df
+
+
+def test_cadastro_e_cobertura_parcial():
+    g = mod_gerar()
+    linhas = g["ler"]("estados.csv")
+    for invalido in (linhas[:-1], linhas + linhas[:1], [dict(linhas[0], uf="XX"), *linhas[1:]]):
+        with pytest.raises(ValueError, match="UF"):
+            g["cadastro_estados"](invalido)
+    dados = dict(planos=[], formas=[], eventos=[])
+    itens = {"materias": [{"tags": ["RN", "contexto-institucional"]}, {"tags": ["RN", "estudo-de-caso"]}]}
+    fichas = g["fichas_estaduais"](dados, itens)
+    assert not fichas["DF"]["cobertura"]
+    assert fichas["RN"]["contexto"] == itens["materias"][:1]
+    assert fichas["RN"]["casos"] == itens["materias"][1:]
+    with pytest.raises(ValueError, match="UF"):
+        g["fichas_estaduais"](dict(dados, formas=[{"uf": "../"}]), {})

@@ -1,5 +1,45 @@
 function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 
+const diretorio=document.getElementById('buscar-rede');
+if(diretorio){
+ const grupos=document.querySelectorAll('[data-regiao]');
+ const siglas=new Set([...document.querySelectorAll('.diretorio [data-uf]')].map(item=>norm(item.dataset.uf)));
+ function filtrarRedes(){
+  const termo=norm(diretorio.elements.termo.value.trim()).replace(/\s+/g,' ');
+  const regiao=diretorio.elements.regiao.value;
+  const sigla=siglas.has(termo);
+  let total=0;
+  for(const grupo of grupos){
+   let visiveis=0;
+   for(const item of grupo.querySelectorAll('[data-uf]')){
+    const nome=norm(item.querySelector('strong').textContent);
+    const corresponde=sigla ? termo===norm(item.dataset.uf) : nome.includes(termo);
+    item.hidden=!corresponde||Boolean(regiao&&grupo.dataset.regiao!==regiao);
+    if(!item.hidden)visiveis++;
+   }
+   grupo.hidden=!visiveis;
+   total+=visiveis;
+  }
+  document.getElementById('total-redes').textContent=total
+   ? total+(total===1?' rede encontrada':' redes encontradas')
+   : 'Nenhuma rede encontrada. Revise o nome ou limpe os filtros.';
+ }
+ diretorio.addEventListener('input',filtrarRedes);
+ diretorio.addEventListener('submit',e=>e.preventDefault());
+ diretorio.addEventListener('reset',()=>setTimeout(filtrarRedes,0));
+ filtrarRedes();
+}
+
+const ufInicial=new URLSearchParams(location.search).get('uf')?.toUpperCase();
+if(ufInicial && /^[A-Z]{2}$/.test(ufInicial)){
+ for(const secao of document.querySelectorAll('[data-filtravel], #formas')){
+  const ficha=secao.querySelector('article[data-uf="'+ufInicial+'"]');
+  if(ficha)secao.querySelector('select[name="estado"]').value=ficha.dataset.estado||ufInicial;
+ }
+ const redeInicial=document.getElementById('rede');
+ if(redeInicial && redeInicial.querySelector('option[value="'+ufInicial+'"]'))redeInicial.value=ufInicial;
+}
+
 for(const pane of document.querySelectorAll('[data-filtravel]')){
  const form=pane.querySelector('form.filtros-js'), reset=pane.querySelector('[type=reset]'), sort=pane.querySelector('.sort');
  if(!form)continue;

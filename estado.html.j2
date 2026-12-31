@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+{% set uf = ficha.uf %}
+{% set plano = ficha.plano %}
+{% set forma = ficha.forma %}
+{% set catalogo = base ~ 'index.html?uf=' ~ uf %}
+<main id="conteudo" class="wrap paginas-uf">
+<nav class="trilha" aria-label="Trilha de navegação"><a href="{{base}}index.html">Início</a> / <a href="../index.html">Estados</a> / {{uf}}</nav>
+<small>{{ficha.regiao}} · Rede {{'distrital' if uf == 'DF' else 'estadual'}} de EPT</small>
+<h1>{{ficha.estado}} <span>({{uf}})</span></h1>
+<p>Cobertura parcial · Ficha revisada em {{ficha.revisao}}</p>
+<div class="corpo-uf">
+<nav aria-label="Nesta ficha" class="indice-uf">
+{% if ficha.contexto %}<a href="#contexto">Contexto institucional</a>{% endif %}
+<a href="#oferta">Oferta e planejamento</a>
+<a href="#docencia">Docência</a>
+<a href="#governanca">Governança e estudos de caso</a>
+<a href="#publicacoes">Notícias e matérias</a>
+<a href="#fontes">Método, limites e fontes</a>
+</nav>
+<div>
+{% if ficha.contexto %}
+<section id="contexto">
+<h2>Contexto institucional</h2>
+{% for item in ficha.contexto %}
+<p>{{item.resumo}}</p><a href="{{base}}{{item.secao}}/{{item.slug}}/index.html">{{item.titulo}}</a>
+{% endfor %}
+</section>
+{% endif %}
+<section id="oferta">
+<h2>Oferta e planejamento</h2>
+{% if plano %}
+{% set d = plano.indicadores %}
+<p>{{plano.tipo}} de {{plano.periodo}} · {{plano.tema}}</p>
+<dl class="medidas-uf">
+{% for campo,rotulo in [('expansao','Novas matrículas ou vagas'),('turmas','Novas turmas previstas'),('recursos_ept',d.natureza)] %}
+{% set m = d[campo] %}
+<div><dt>{{rotulo}}</dt>
+<dd{% if m.valor is none %} class="ressalva-uf"{% endif %}>{% if m.valor is none %}{{m.motivo}}{% elif campo == 'recursos_ept' %}{{m.valor|reais}}{% else %}{{m.valor|numero}}{% endif %}</dd></div>
+{% endfor %}
+</dl>
+<p>{{plano.descricao}}</p>
+{% if d.nota %}<p>{{d.nota}}</p>{% endif %}
+{% if plano.detalhes.nota %}<p>{{plano.detalhes.nota}}</p>{% endif %}
+<p><a href="{{catalogo}}#planos">Consultar a ficha do plano</a> · <a href="{{catalogo}}#explorar">Explorar dados · {{uf}}</a></p>
+{% else %}
+<p>O catálogo ainda não inclui um plano de aplicação de 2027 desta rede. A oferta e as metas ficam em aberto.</p>
+{% endif %}
+</section>
+<section id="docencia">
+<h2>Docência</h2>
+{% if forma %}
+<h3>{{forma.forma}}</h3>
+<p>{{forma.orgao}}</p>
+<p>{{forma.descricao}}</p>
+<p><a href="{{catalogo}}#formas">Ver a ficha de contratação · {{uf}}</a></p>
+{% endif %}
+<h3>Editais de abertura</h3>
+{% for e in ficha.editais %}
+<div class="edital-uf">
+<p>{{e.data}} · {{e.forma}}</p>
+<a href="{{e.url}}">{{e.processo}} ↗</a>
+<p>{{e.resumo}}</p>
+</div>
+{% else %}
+<p>A linha do tempo ainda não inclui editais de abertura desta rede.</p>
+{% endfor %}
+{% if ficha.editais %}<p><a href="{{catalogo}}#inicio">Linha do tempo · {{uf}}</a></p>{% endif %}
+</section>
+{% for id, titulo, itens in [('governanca','Governança e estudos de caso',ficha.casos),('publicacoes','Notícias e matérias',ficha.noticias + ficha.materias)] %}
+<section id="{{id}}">
+<h2>{{titulo}}</h2>
+{% for item in itens %}
+<p>{{item.data_br}} · <a href="{{base}}{{item.secao}}/{{item.slug}}/index.html">{{item.titulo}}</a></p>
+{% else %}
+<p>{{'Ainda não há estudo de caso publicado sobre a gestão desta rede.' if id == 'governanca' else 'Ainda não há publicações específicas desta rede.'}}</p>
+{% endfor %}
+</section>
+{% endfor %}
+<section id="fontes">
+<h2>Método, limites e fontes</h2>
+<p>Esta ficha reúne os documentos do catálogo associados a {{uf}}. A ausência de um documento aqui não significa que ele não exista. As metas estudantis não indicam vagas docentes. Os editais registram aberturas históricas e não informam se ainda há inscrições.</p>
+<ul>
+{% if forma %}<li>Docência · <a href="{{base if uf=='RR' else ''}}{{forma.url}}">{{forma.referencia}}</a></li>{% endif %}
+{% if plano %}
+<li>Plano de 2027 · <a href="{{base}}{{plano.imagem}}">{{plano.tema}} (p. {{plano.pagina}})</a></li>
+<li>Indicadores de 2027 · {% for f in plano.fontes_indicadores %}<a href="{{base}}{{f.imagem}}">p. {{f.pagina}}</a>{{', ' if not loop.last}}{% endfor %}</li>
+{% endif %}
+{% for e in ficha.editais %}<li><a href="{{e.url}}">{{e.titulo}}</a></li>{% endfor %}
+<li><a href="{{base}}index.html#metodo">Como os dados foram obtidos</a></li>
+</ul>
+<a href="../index.html">← Todas as redes</a>
+</section>
+</div>
+</div>
+</main>
+{% include '_rodape_geral.html.j2' %}
+</body>
+</html>

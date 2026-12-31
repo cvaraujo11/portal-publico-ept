@@ -38,7 +38,7 @@
 {% for i in eventos %}
 <article data-uf="{{i.uf}}" data-estado="{{i.estado}}" data-forma="{{i.forma}}" data-ano="{{i.ano}}" data-order="{{loop.index}}">
 <time>{{i.data if i.data|length>4 else i.data+' (sem dia)'}}</time>
-<div class="entry"><div class="meta"><b>{{i.uf}}</b>{{i.estado}}</div>
+<div class="entry"><div class="meta"><b>{{i.uf}}</b><a class="link-uf" href="{{base}}estados/{{i.uf|lower}}/index.html">{{i.estado}}</a></div>
 <h3>{{i.processo}}</h3><strong>{{i.forma}}</strong>
 <p>{{i.resumo}}</p>
 <a target="_blank" rel="noopener noreferrer" href="{{i.url}}" title="{{i.titulo}}">Consultar edital ↗</a></div>
@@ -65,7 +65,7 @@
 <div class="grid">
 {% for i in planos %}
 <article data-uf="{{i.uf}}" data-estado="{{i.estado}}">
-<div class="meta"><b>{{i.uf}}</b>{{i.estado}}</div>
+<div class="meta"><b>{{i.uf}}</b><a class="link-uf" href="{{base}}estados/{{i.uf|lower}}/index.html">{{i.estado}}</a></div>
 <h3>{{i.tipo}} · {{i.periodo}}</h3>
 <strong>{{i.tema}}</strong><p>{{i.descricao}}</p>
 <a target="_blank" rel="noopener" href="{{base}}{{i.imagem}}">Ver página {{i.pagina}} de {{i.paginas}} ↗</a>

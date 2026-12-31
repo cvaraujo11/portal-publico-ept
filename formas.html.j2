@@ -12,7 +12,7 @@
 <div class="grid">
 {% for f in formas %}
 <article data-uf="{{f.uf}}" data-forma="{{f.forma}}">
-<div class="meta"><b>{{f.uf}}</b><h3>{{f.estado}}</h3></div>
+<div class="meta"><b>{{f.uf}}</b><h3><a href="{{base}}estados/{{f.uf|lower}}/index.html">{{f.estado}}</a></h3></div>
 <strong>{{f.forma}}</strong>
 <div class="orgao">{{f.orgao}}</div>
 <p>{{f.descricao}}</p>
