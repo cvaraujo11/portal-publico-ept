@@ -127,6 +127,12 @@ Regras do formato:
 - `publico/feed.xml` é o RSS 2.0 estático de notícias e matérias. Novos textos entram automaticamente no feed e nas páginas `/noticias/` e `/materias/`.
 - Nunca inclua nos arquivos de `conteudo/` telefone, e-mail, CPF, endereço, links para o currículo em PDF ou dados de terceiros. `checar_pii.py` verifica todos os HTML, JSON, XML, CSS e JS de `publico/` antes de a pasta ser publicada e impede qualquer publicação se encontrar padrão de dados pessoais.
 
+### Caderno de estudo
+
+No [leitor da resolução](https://portalept.terrasolta.eco.br/normas/resolucao-cne-cp-2-2026/), use **Favorito** ou **Anotar** em qualquer artigo. **Meus marcadores** reúne favoritos e artigos com nota (até 1.000 caracteres por artigo). Apague o texto para remover uma nota.
+
+O caderno fica no `localStorage` deste navegador e aparelho. Se o armazenamento falhar, exporte antes de fechar a aba. **Exportar caderno** baixa um JSON com as notas em texto aberto. Guarde-o em local privado. **Importar caderno** aceita arquivos da mesma resolução (versão 1, até 1 MB), reúne favoritos e mantém a nota local em caso de conflito. **Limpar caderno** pede confirmação e afeta só esta resolução.
+
 ### Extração local das normas (Resolução CNE/CP nº 2/2026)
 
 O PDF oficial de referência fica fora de `publico/` e fora do controle de versão, em `normas/resolucao-cne-cp-2-2026.pdf` (`/normas/*.pdf` está no `.gitignore`). A publicação e o repositório guardam somente o texto normativo validado (ato público) e os metadados em [conteudo/normas/resolucao-cne-cp-2-2026.json](conteudo/normas/resolucao-cne-cp-2-2026.json), enquanto a impressão SHA-256 e as URLs oficiais (DOU e CNE/MEC) ficam registradas em [originais_normas.json](originais_normas.json).

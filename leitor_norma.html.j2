@@ -62,8 +62,22 @@
 </div>
 </section>
 
+<p id="aviso-caderno" role="alert" hidden></p>
 <div class="estrutura-leitor">
 <aside class="navegacao-norma" aria-label="Índice por Capítulo, Seção e Artigo">
+<details id="caderno" class="js-only">
+<summary class="resumo-gaveta">Meus marcadores <span id="total-marcadores">0</span></summary>
+<div class="painel-caderno">
+<p>Favoritos e notas ficam só neste navegador e aparelho. Exporte uma cópia antes de limpar os dados do navegador.</p>
+<ul id="marcadores"></ul>
+<button type="button" id="exportar-caderno">Exportar caderno</button>
+<button type="button" id="importar-caderno">Importar caderno</button>
+<input type="file" id="arquivo-caderno" accept=".json,application/json" hidden>
+<p>A importação combina favoritos e mantém suas notas em caso de conflito.</p>
+<button type="button" id="limpar-caderno">Limpar caderno</button>
+<p role="status" id="status-caderno"></p>
+</div>
+</details>
 <details class="gaveta-capitulos" id="gaveta-capitulos" open>
 <summary class="resumo-gaveta">Índice: Capítulos, Seções e Artigos <span>(14 cap. · 75 art.)</span></summary>
 <div class="lista-capitulos-nav">
@@ -116,11 +130,19 @@
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo {{art.numero}}">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-{{art.numero}}" aria-label="Nota do artigo {{art.numero}}">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="{{art.ancora}}" data-rotulo="{{art.rotulo.rstrip('.')}}">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-{{art.numero}}" hidden>
+<label for="texto-{{art.numero}}">Minha nota · {{art.rotulo.rstrip('.')}} (até 1.000 caracteres)</label>
+<textarea id="texto-{{art.numero}}" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de {{art.rotulo.rstrip('.')}}">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -180,5 +202,6 @@
 {% include '_rodape_geral.html.j2' %}
 <script src="{{base}}portal.js"></script>
 <script src="{{base}}leitor_norma.js"></script>
+<script src="{{base}}caderno.js"></script>
 </body>
 </html>

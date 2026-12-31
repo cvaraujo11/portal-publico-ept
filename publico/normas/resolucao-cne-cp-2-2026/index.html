@@ -139,8 +139,22 @@
 </div>
 </section>
 
+<p id="aviso-caderno" role="alert" hidden></p>
 <div class="estrutura-leitor">
 <aside class="navegacao-norma" aria-label="Índice por Capítulo, Seção e Artigo">
+<details id="caderno" class="js-only">
+<summary class="resumo-gaveta">Meus marcadores <span id="total-marcadores">0</span></summary>
+<div class="painel-caderno">
+<p>Favoritos e notas ficam só neste navegador e aparelho. Exporte uma cópia antes de limpar os dados do navegador.</p>
+<ul id="marcadores"></ul>
+<button type="button" id="exportar-caderno">Exportar caderno</button>
+<button type="button" id="importar-caderno">Importar caderno</button>
+<input type="file" id="arquivo-caderno" accept=".json,application/json" hidden>
+<p>A importação combina favoritos e mantém suas notas em caso de conflito.</p>
+<button type="button" id="limpar-caderno">Limpar caderno</button>
+<p role="status" id="status-caderno"></p>
+</div>
+</details>
 <details class="gaveta-capitulos" id="gaveta-capitulos" open>
 <summary class="resumo-gaveta">Índice: Capítulos, Seções e Artigos <span>(14 cap. · 75 art.)</span></summary>
 <div class="lista-capitulos-nav">
@@ -582,11 +596,19 @@
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 1">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-1" aria-label="Nota do artigo 1">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-1" data-rotulo="Art. 1º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-1" hidden>
+<label for="texto-1">Minha nota · Art. 1º (até 1.000 caracteres)</label>
+<textarea id="texto-1" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 1º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -644,11 +666,19 @@ PDF p. 1
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 2">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-2" aria-label="Nota do artigo 2">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-2" data-rotulo="Art. 2º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-2" hidden>
+<label for="texto-2">Minha nota · Art. 2º (até 1.000 caracteres)</label>
+<textarea id="texto-2" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 2º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -775,11 +805,19 @@ PDF pp. 1–4
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 3">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-3" aria-label="Nota do artigo 3">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-3" data-rotulo="Art. 3º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-3" hidden>
+<label for="texto-3">Minha nota · Art. 3º (até 1.000 caracteres)</label>
+<textarea id="texto-3" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 3º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -873,11 +911,19 @@ PDF pp. 4–5
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 4">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-4" aria-label="Nota do artigo 4">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-4" data-rotulo="Art. 4º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-4" hidden>
+<label for="texto-4">Minha nota · Art. 4º (até 1.000 caracteres)</label>
+<textarea id="texto-4" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 4º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -947,11 +993,19 @@ PDF p. 5
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 5">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-5" aria-label="Nota do artigo 5">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-5" data-rotulo="Art. 5º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-5" hidden>
+<label for="texto-5">Minha nota · Art. 5º (até 1.000 caracteres)</label>
+<textarea id="texto-5" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 5º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1026,11 +1080,19 @@ PDF pp. 5–6
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 6">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-6" aria-label="Nota do artigo 6">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-6" data-rotulo="Art. 6º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-6" hidden>
+<label for="texto-6">Minha nota · Art. 6º (até 1.000 caracteres)</label>
+<textarea id="texto-6" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 6º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1096,11 +1158,19 @@ PDF p. 6
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 7">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-7" aria-label="Nota do artigo 7">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-7" data-rotulo="Art. 7º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-7" hidden>
+<label for="texto-7">Minha nota · Art. 7º (até 1.000 caracteres)</label>
+<textarea id="texto-7" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 7º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1188,11 +1258,19 @@ PDF pp. 6–7
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 8">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-8" aria-label="Nota do artigo 8">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-8" data-rotulo="Art. 8º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-8" hidden>
+<label for="texto-8">Minha nota · Art. 8º (até 1.000 caracteres)</label>
+<textarea id="texto-8" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 8º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1254,11 +1332,19 @@ PDF p. 7
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 9">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-9" aria-label="Nota do artigo 9">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-9" data-rotulo="Art. 9º">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-9" hidden>
+<label for="texto-9">Minha nota · Art. 9º (até 1.000 caracteres)</label>
+<textarea id="texto-9" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 9º">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1342,11 +1428,19 @@ PDF pp. 7–8
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 10">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-10" aria-label="Nota do artigo 10">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-10" data-rotulo="Art. 10">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-10" hidden>
+<label for="texto-10">Minha nota · Art. 10 (até 1.000 caracteres)</label>
+<textarea id="texto-10" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 10">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1400,11 +1494,19 @@ PDF p. 8
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 11">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-11" aria-label="Nota do artigo 11">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-11" data-rotulo="Art. 11">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-11" hidden>
+<label for="texto-11">Minha nota · Art. 11 (até 1.000 caracteres)</label>
+<textarea id="texto-11" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 11">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1458,11 +1560,19 @@ PDF p. 9
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 12">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-12" aria-label="Nota do artigo 12">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-12" data-rotulo="Art. 12">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-12" hidden>
+<label for="texto-12">Minha nota · Art. 12 (até 1.000 caracteres)</label>
+<textarea id="texto-12" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 12">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1539,11 +1649,19 @@ PDF p. 9
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 13">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-13" aria-label="Nota do artigo 13">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-13" data-rotulo="Art. 13">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-13" hidden>
+<label for="texto-13">Minha nota · Art. 13 (até 1.000 caracteres)</label>
+<textarea id="texto-13" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 13">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1609,11 +1727,19 @@ PDF pp. 9–10
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 14">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-14" aria-label="Nota do artigo 14">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-14" data-rotulo="Art. 14">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-14" hidden>
+<label for="texto-14">Minha nota · Art. 14 (até 1.000 caracteres)</label>
+<textarea id="texto-14" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 14">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1689,11 +1815,19 @@ PDF p. 10
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 15">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-15" aria-label="Nota do artigo 15">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-15" data-rotulo="Art. 15">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-15" hidden>
+<label for="texto-15">Minha nota · Art. 15 (até 1.000 caracteres)</label>
+<textarea id="texto-15" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 15">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1747,11 +1881,19 @@ PDF p. 10
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 16">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-16" aria-label="Nota do artigo 16">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-16" data-rotulo="Art. 16">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-16" hidden>
+<label for="texto-16">Minha nota · Art. 16 (até 1.000 caracteres)</label>
+<textarea id="texto-16" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 16">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1818,11 +1960,19 @@ PDF p. 10
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 17">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-17" aria-label="Nota do artigo 17">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-17" data-rotulo="Art. 17">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-17" hidden>
+<label for="texto-17">Minha nota · Art. 17 (até 1.000 caracteres)</label>
+<textarea id="texto-17" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 17">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1892,11 +2042,19 @@ PDF pp. 10–11
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 18">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-18" aria-label="Nota do artigo 18">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-18" data-rotulo="Art. 18">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-18" hidden>
+<label for="texto-18">Minha nota · Art. 18 (até 1.000 caracteres)</label>
+<textarea id="texto-18" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 18">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -1968,11 +2126,19 @@ PDF pp. 11–12
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 19">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-19" aria-label="Nota do artigo 19">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-19" data-rotulo="Art. 19">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-19" hidden>
+<label for="texto-19">Minha nota · Art. 19 (até 1.000 caracteres)</label>
+<textarea id="texto-19" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 19">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2026,11 +2192,19 @@ PDF p. 12
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 20">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-20" aria-label="Nota do artigo 20">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-20" data-rotulo="Art. 20">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-20" hidden>
+<label for="texto-20">Minha nota · Art. 20 (até 1.000 caracteres)</label>
+<textarea id="texto-20" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 20">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2084,11 +2258,19 @@ PDF p. 12
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 21">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-21" aria-label="Nota do artigo 21">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-21" data-rotulo="Art. 21">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-21" hidden>
+<label for="texto-21">Minha nota · Art. 21 (até 1.000 caracteres)</label>
+<textarea id="texto-21" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 21">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2142,11 +2324,19 @@ PDF p. 12
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 22">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-22" aria-label="Nota do artigo 22">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-22" data-rotulo="Art. 22">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-22" hidden>
+<label for="texto-22">Minha nota · Art. 22 (até 1.000 caracteres)</label>
+<textarea id="texto-22" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 22">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2222,11 +2412,19 @@ PDF pp. 12–13
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 23">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-23" aria-label="Nota do artigo 23">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-23" data-rotulo="Art. 23">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-23" hidden>
+<label for="texto-23">Minha nota · Art. 23 (até 1.000 caracteres)</label>
+<textarea id="texto-23" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 23">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2280,11 +2478,19 @@ PDF p. 13
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 24">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-24" aria-label="Nota do artigo 24">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-24" data-rotulo="Art. 24">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-24" hidden>
+<label for="texto-24">Minha nota · Art. 24 (até 1.000 caracteres)</label>
+<textarea id="texto-24" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 24">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2340,11 +2546,19 @@ PDF p. 13
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 25">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-25" aria-label="Nota do artigo 25">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-25" data-rotulo="Art. 25">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-25" hidden>
+<label for="texto-25">Minha nota · Art. 25 (até 1.000 caracteres)</label>
+<textarea id="texto-25" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 25">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2398,11 +2612,19 @@ PDF p. 13
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 26">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-26" aria-label="Nota do artigo 26">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-26" data-rotulo="Art. 26">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-26" hidden>
+<label for="texto-26">Minha nota · Art. 26 (até 1.000 caracteres)</label>
+<textarea id="texto-26" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 26">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2480,11 +2702,19 @@ PDF pp. 13–14
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 27">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-27" aria-label="Nota do artigo 27">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-27" data-rotulo="Art. 27">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-27" hidden>
+<label for="texto-27">Minha nota · Art. 27 (até 1.000 caracteres)</label>
+<textarea id="texto-27" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 27">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2538,11 +2768,19 @@ PDF p. 14
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 28">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-28" aria-label="Nota do artigo 28">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-28" data-rotulo="Art. 28">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-28" hidden>
+<label for="texto-28">Minha nota · Art. 28 (até 1.000 caracteres)</label>
+<textarea id="texto-28" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 28">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2650,11 +2888,19 @@ PDF pp. 14–15
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 29">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-29" aria-label="Nota do artigo 29">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-29" data-rotulo="Art. 29">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-29" hidden>
+<label for="texto-29">Minha nota · Art. 29 (até 1.000 caracteres)</label>
+<textarea id="texto-29" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 29">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2718,11 +2964,19 @@ PDF pp. 15–16
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 30">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-30" aria-label="Nota do artigo 30">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-30" data-rotulo="Art. 30">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-30" hidden>
+<label for="texto-30">Minha nota · Art. 30 (até 1.000 caracteres)</label>
+<textarea id="texto-30" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 30">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2778,11 +3032,19 @@ PDF p. 16
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 31">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-31" aria-label="Nota do artigo 31">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-31" data-rotulo="Art. 31">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-31" hidden>
+<label for="texto-31">Minha nota · Art. 31 (até 1.000 caracteres)</label>
+<textarea id="texto-31" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 31">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2849,11 +3111,19 @@ PDF p. 16
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 32">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-32" aria-label="Nota do artigo 32">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-32" data-rotulo="Art. 32">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-32" hidden>
+<label for="texto-32">Minha nota · Art. 32 (até 1.000 caracteres)</label>
+<textarea id="texto-32" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 32">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -2919,11 +3189,19 @@ PDF pp. 16–17
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 33">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-33" aria-label="Nota do artigo 33">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-33" data-rotulo="Art. 33">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-33" hidden>
+<label for="texto-33">Minha nota · Art. 33 (até 1.000 caracteres)</label>
+<textarea id="texto-33" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 33">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3001,11 +3279,19 @@ PDF p. 17
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 34">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-34" aria-label="Nota do artigo 34">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-34" data-rotulo="Art. 34">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-34" hidden>
+<label for="texto-34">Minha nota · Art. 34 (até 1.000 caracteres)</label>
+<textarea id="texto-34" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 34">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3065,11 +3351,19 @@ PDF pp. 17–18
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 35">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-35" aria-label="Nota do artigo 35">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-35" data-rotulo="Art. 35">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-35" hidden>
+<label for="texto-35">Minha nota · Art. 35 (até 1.000 caracteres)</label>
+<textarea id="texto-35" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 35">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3144,11 +3438,19 @@ PDF p. 18
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 36">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-36" aria-label="Nota do artigo 36">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-36" data-rotulo="Art. 36">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-36" hidden>
+<label for="texto-36">Minha nota · Art. 36 (até 1.000 caracteres)</label>
+<textarea id="texto-36" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 36">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3212,11 +3514,19 @@ PDF pp. 18–19
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 37">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-37" aria-label="Nota do artigo 37">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-37" data-rotulo="Art. 37">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-37" hidden>
+<label for="texto-37">Minha nota · Art. 37 (até 1.000 caracteres)</label>
+<textarea id="texto-37" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 37">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3299,11 +3609,19 @@ PDF p. 19
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 38">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-38" aria-label="Nota do artigo 38">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-38" data-rotulo="Art. 38">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-38" hidden>
+<label for="texto-38">Minha nota · Art. 38 (até 1.000 caracteres)</label>
+<textarea id="texto-38" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 38">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3381,11 +3699,19 @@ PDF pp. 19–20
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 39">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-39" aria-label="Nota do artigo 39">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-39" data-rotulo="Art. 39">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-39" hidden>
+<label for="texto-39">Minha nota · Art. 39 (até 1.000 caracteres)</label>
+<textarea id="texto-39" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 39">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3441,11 +3767,19 @@ PDF pp. 20–21
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 40">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-40" aria-label="Nota do artigo 40">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-40" data-rotulo="Art. 40">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-40" hidden>
+<label for="texto-40">Minha nota · Art. 40 (até 1.000 caracteres)</label>
+<textarea id="texto-40" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 40">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3505,11 +3839,19 @@ PDF p. 21
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 41">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-41" aria-label="Nota do artigo 41">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-41" data-rotulo="Art. 41">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-41" hidden>
+<label for="texto-41">Minha nota · Art. 41 (até 1.000 caracteres)</label>
+<textarea id="texto-41" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 41">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3576,11 +3918,19 @@ PDF p. 21
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 42">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-42" aria-label="Nota do artigo 42">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-42" data-rotulo="Art. 42">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-42" hidden>
+<label for="texto-42">Minha nota · Art. 42 (até 1.000 caracteres)</label>
+<textarea id="texto-42" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 42">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3646,11 +3996,19 @@ PDF pp. 21–22
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 43">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-43" aria-label="Nota do artigo 43">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-43" data-rotulo="Art. 43">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-43" hidden>
+<label for="texto-43">Minha nota · Art. 43 (até 1.000 caracteres)</label>
+<textarea id="texto-43" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 43">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3747,11 +4105,19 @@ PDF pp. 22–23
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 44">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-44" aria-label="Nota do artigo 44">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-44" data-rotulo="Art. 44">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-44" hidden>
+<label for="texto-44">Minha nota · Art. 44 (até 1.000 caracteres)</label>
+<textarea id="texto-44" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 44">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3817,11 +4183,19 @@ PDF p. 23
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 45">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-45" aria-label="Nota do artigo 45">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-45" data-rotulo="Art. 45">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-45" hidden>
+<label for="texto-45">Minha nota · Art. 45 (até 1.000 caracteres)</label>
+<textarea id="texto-45" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 45">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3895,11 +4269,19 @@ PDF pp. 23–24
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 46">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-46" aria-label="Nota do artigo 46">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-46" data-rotulo="Art. 46">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-46" hidden>
+<label for="texto-46">Minha nota · Art. 46 (até 1.000 caracteres)</label>
+<textarea id="texto-46" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 46">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -3970,11 +4352,19 @@ PDF p. 24
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 47">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-47" aria-label="Nota do artigo 47">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-47" data-rotulo="Art. 47">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-47" hidden>
+<label for="texto-47">Minha nota · Art. 47 (até 1.000 caracteres)</label>
+<textarea id="texto-47" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 47">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4081,11 +4471,19 @@ PDF pp. 24–26
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 48">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-48" aria-label="Nota do artigo 48">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-48" data-rotulo="Art. 48">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-48" hidden>
+<label for="texto-48">Minha nota · Art. 48 (até 1.000 caracteres)</label>
+<textarea id="texto-48" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 48">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4157,11 +4555,19 @@ PDF pp. 26–27
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 49">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-49" aria-label="Nota do artigo 49">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-49" data-rotulo="Art. 49">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-49" hidden>
+<label for="texto-49">Minha nota · Art. 49 (até 1.000 caracteres)</label>
+<textarea id="texto-49" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 49">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4237,11 +4643,19 @@ PDF p. 27
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 50">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-50" aria-label="Nota do artigo 50">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-50" data-rotulo="Art. 50">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-50" hidden>
+<label for="texto-50">Minha nota · Art. 50 (até 1.000 caracteres)</label>
+<textarea id="texto-50" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 50">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4299,11 +4713,19 @@ PDF p. 27
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 51">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-51" aria-label="Nota do artigo 51">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-51" data-rotulo="Art. 51">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-51" hidden>
+<label for="texto-51">Minha nota · Art. 51 (até 1.000 caracteres)</label>
+<textarea id="texto-51" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 51">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4367,11 +4789,19 @@ PDF pp. 27–28
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 52">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-52" aria-label="Nota do artigo 52">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-52" data-rotulo="Art. 52">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-52" hidden>
+<label for="texto-52">Minha nota · Art. 52 (até 1.000 caracteres)</label>
+<textarea id="texto-52" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 52">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4437,11 +4867,19 @@ PDF p. 28
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 53">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-53" aria-label="Nota do artigo 53">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-53" data-rotulo="Art. 53">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-53" hidden>
+<label for="texto-53">Minha nota · Art. 53 (até 1.000 caracteres)</label>
+<textarea id="texto-53" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 53">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4513,11 +4951,19 @@ PDF pp. 28–29
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 54">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-54" aria-label="Nota do artigo 54">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-54" data-rotulo="Art. 54">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-54" hidden>
+<label for="texto-54">Minha nota · Art. 54 (até 1.000 caracteres)</label>
+<textarea id="texto-54" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 54">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4588,11 +5034,19 @@ PDF p. 29
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 55">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-55" aria-label="Nota do artigo 55">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-55" data-rotulo="Art. 55">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-55" hidden>
+<label for="texto-55">Minha nota · Art. 55 (até 1.000 caracteres)</label>
+<textarea id="texto-55" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 55">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4646,11 +5100,19 @@ PDF p. 29
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 56">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-56" aria-label="Nota do artigo 56">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-56" data-rotulo="Art. 56">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-56" hidden>
+<label for="texto-56">Minha nota · Art. 56 (até 1.000 caracteres)</label>
+<textarea id="texto-56" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 56">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4732,11 +5194,19 @@ PDF pp. 29–30
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 57">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-57" aria-label="Nota do artigo 57">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-57" data-rotulo="Art. 57">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-57" hidden>
+<label for="texto-57">Minha nota · Art. 57 (até 1.000 caracteres)</label>
+<textarea id="texto-57" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 57">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4812,11 +5282,19 @@ PDF p. 31
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 58">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-58" aria-label="Nota do artigo 58">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-58" data-rotulo="Art. 58">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-58" hidden>
+<label for="texto-58">Minha nota · Art. 58 (até 1.000 caracteres)</label>
+<textarea id="texto-58" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 58">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4878,11 +5356,19 @@ PDF p. 31
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 59">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-59" aria-label="Nota do artigo 59">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-59" data-rotulo="Art. 59">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-59" hidden>
+<label for="texto-59">Minha nota · Art. 59 (até 1.000 caracteres)</label>
+<textarea id="texto-59" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 59">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -4948,11 +5434,19 @@ PDF p. 32
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 60">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-60" aria-label="Nota do artigo 60">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-60" data-rotulo="Art. 60">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-60" hidden>
+<label for="texto-60">Minha nota · Art. 60 (até 1.000 caracteres)</label>
+<textarea id="texto-60" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 60">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5006,11 +5500,19 @@ PDF p. 32
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 61">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-61" aria-label="Nota do artigo 61">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-61" data-rotulo="Art. 61">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-61" hidden>
+<label for="texto-61">Minha nota · Art. 61 (até 1.000 caracteres)</label>
+<textarea id="texto-61" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 61">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5068,11 +5570,19 @@ PDF p. 32
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 62">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-62" aria-label="Nota do artigo 62">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-62" data-rotulo="Art. 62">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-62" hidden>
+<label for="texto-62">Minha nota · Art. 62 (até 1.000 caracteres)</label>
+<textarea id="texto-62" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 62">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5134,11 +5644,19 @@ PDF pp. 32–33
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 63">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-63" aria-label="Nota do artigo 63">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-63" data-rotulo="Art. 63">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-63" hidden>
+<label for="texto-63">Minha nota · Art. 63 (até 1.000 caracteres)</label>
+<textarea id="texto-63" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 63">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5213,11 +5731,19 @@ PDF p. 33
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 64">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-64" aria-label="Nota do artigo 64">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-64" data-rotulo="Art. 64">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-64" hidden>
+<label for="texto-64">Minha nota · Art. 64 (até 1.000 caracteres)</label>
+<textarea id="texto-64" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 64">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5289,11 +5815,19 @@ PDF pp. 33–34
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 65">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-65" aria-label="Nota do artigo 65">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-65" data-rotulo="Art. 65">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-65" hidden>
+<label for="texto-65">Minha nota · Art. 65 (até 1.000 caracteres)</label>
+<textarea id="texto-65" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 65">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5355,11 +5889,19 @@ PDF p. 34
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 66">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-66" aria-label="Nota do artigo 66">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-66" data-rotulo="Art. 66">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-66" hidden>
+<label for="texto-66">Minha nota · Art. 66 (até 1.000 caracteres)</label>
+<textarea id="texto-66" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 66">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5417,11 +5959,19 @@ PDF p. 34
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 67">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-67" aria-label="Nota do artigo 67">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-67" data-rotulo="Art. 67">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-67" hidden>
+<label for="texto-67">Minha nota · Art. 67 (até 1.000 caracteres)</label>
+<textarea id="texto-67" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 67">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5477,11 +6027,19 @@ PDF p. 34
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 68">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-68" aria-label="Nota do artigo 68">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-68" data-rotulo="Art. 68">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-68" hidden>
+<label for="texto-68">Minha nota · Art. 68 (até 1.000 caracteres)</label>
+<textarea id="texto-68" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 68">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5535,11 +6093,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 69">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-69" aria-label="Nota do artigo 69">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-69" data-rotulo="Art. 69">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-69" hidden>
+<label for="texto-69">Minha nota · Art. 69 (até 1.000 caracteres)</label>
+<textarea id="texto-69" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 69">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5593,11 +6159,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 70">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-70" aria-label="Nota do artigo 70">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-70" data-rotulo="Art. 70">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-70" hidden>
+<label for="texto-70">Minha nota · Art. 70 (até 1.000 caracteres)</label>
+<textarea id="texto-70" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 70">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5651,11 +6225,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 71">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-71" aria-label="Nota do artigo 71">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-71" data-rotulo="Art. 71">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-71" hidden>
+<label for="texto-71">Minha nota · Art. 71 (até 1.000 caracteres)</label>
+<textarea id="texto-71" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 71">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5711,11 +6293,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 72">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-72" aria-label="Nota do artigo 72">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-72" data-rotulo="Art. 72">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-72" hidden>
+<label for="texto-72">Minha nota · Art. 72 (até 1.000 caracteres)</label>
+<textarea id="texto-72" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 72">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5769,11 +6359,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 73">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-73" aria-label="Nota do artigo 73">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-73" data-rotulo="Art. 73">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-73" hidden>
+<label for="texto-73">Minha nota · Art. 73 (até 1.000 caracteres)</label>
+<textarea id="texto-73" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 73">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5827,11 +6425,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 74">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-74" aria-label="Nota do artigo 74">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-74" data-rotulo="Art. 74">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-74" hidden>
+<label for="texto-74">Minha nota · Art. 74 (até 1.000 caracteres)</label>
+<textarea id="texto-74" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 74">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5895,11 +6501,19 @@ PDF p. 35
 </div>
 <div class="acoes-artigo">
 <span class="contagem-ocorrencias" hidden></span>
+<button type="button" class="favorito js-only" aria-pressed="false" aria-label="Favorito do artigo 75">☆ Favorito</button>
+<button type="button" class="anotar js-only" aria-expanded="false" aria-controls="nota-75" aria-label="Nota do artigo 75">Anotar</button>
 <button type="button" class="copiar-link-artigo js-only" data-ancora="art-75" data-rotulo="Art. 75">Copiar link</button>
 <span class="status-link-artigo" aria-live="polite"></span>
 </div>
 </header>
 
+<div class="nota-pessoal" id="nota-75" hidden>
+<label for="texto-75">Minha nota · Art. 75 (até 1.000 caracteres)</label>
+<textarea id="texto-75" rows="3" maxlength="1000" autocomplete="off" spellcheck="false" translate="no"></textarea>
+<span>Salvamento automático só neste navegador e aparelho.</span>
+<a href="#caderno">Meus marcadores ↑</a>
+</div>
 <div class="camada-oficial" role="region" aria-label="Texto oficial de Art. 75">
 <div class="barra-camada barra-oficial">
 <span class="etiqueta-camada etiqueta-oficial">Texto oficial · transcrição literal</span>
@@ -5971,5 +6585,6 @@ PDF p. 35
 </div>
 <script src="../../portal.js"></script>
 <script src="../../leitor_norma.js"></script>
+<script src="../../caderno.js"></script>
 </body>
 </html>

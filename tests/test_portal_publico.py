@@ -54,6 +54,7 @@ def test_publicacao_limitada_ao_catalogo():
         "portal.js",
         "explorar.js",
         "leitor_norma.js",
+        "caderno.js",
         "glossario_norma.js",
         "regua_vigencia.js",
         "simulador_carga.js",
@@ -425,6 +426,7 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
             "portal.js",
             "explorar.js",
             "leitor_norma.js",
+            "caderno.js",
             "glossario_norma.js",
             "regua_vigencia.js",
             "simulador_carga.js",
@@ -894,3 +896,17 @@ assert.strictEqual(r.valido, false, 'Gestão e Promoção da Saúde fora do pres
 """
         proc = subprocess.run([node, "-e", script], cwd=BASE, capture_output=True, text=True, check=False)
         assert proc.returncode == 0, proc.stderr
+
+
+def test_caderno_local():
+    import shutil
+    import subprocess
+
+    html = (PUBLICO / "normas/resolucao-cne-cp-2-2026/index.html").read_text()
+    assert html.count('class="favorito js-only"') == 75
+    assert html.count('maxlength="1000"') == 75
+    assert "Meus marcadores" in html and 'src="../../caderno.js"' in html
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node não instalado")
+    subprocess.run([node, "--test", "tests/caderno.test.js"], cwd=BASE, check=True)

@@ -584,6 +584,7 @@ def gerar():
             "portal.js",
             "explorar.js",
             "leitor_norma.js",
+            "caderno.js",
             "glossario_norma.js",
             "regua_vigencia.js",
             "simulador_carga.js",
