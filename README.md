@@ -13,7 +13,7 @@ O portal reúne os editais de abertura para professores da Educação Profission
 | Planos de 2027 | 19 planos de AC, AL, AM, AP, BA, CE, ES, GO, MG, PB, PE, RJ, RN, RO, RR, RS, SE, SP e TO | Busque por tema ou estado e abra a página que fundamenta cada síntese. |
 | Explorar dados | Ofertas (município, escola, curso, eixo) e investimentos de 2027 | A tabela carrega o JSON sob demanda ao abrir a seção, sem pesar a página inicial. |
 | [Notícias](publico/noticias/index.html) e [Matérias](publico/materias/index.html) | Publicações editoriais próprias com URL limpa, Open Graph, citação ABNT e feed RSS | Leitura direta em `/noticias/<slug>/` e `/materias/<slug>/`. |
-| [Normas](publico/normas/index.html) | Leitor dos 75 artigos da Resolução CNE/CP nº 2/2026, glossário dos 37 verbetes (arts. 2º e 48) e régua de vigência, transição e direito adquirido | Leitura em `/normas/resolucao-cne-cp-2-2026/`, glossário em `/normas/resolucao-cne-cp-2-2026/glossario/` e régua em `/normas/resolucao-cne-cp-2-2026/vigencia/`. |
+| [Normas](publico/normas/index.html) | Leitor dos 75 artigos da Resolução CNE/CP nº 2/2026, glossário (37 verbetes), régua de vigência e 10 fichas de gestão com simulador de carga horária | `/normas/resolucao-cne-cp-2-2026/`, `/glossario/`, `/vigencia/` e `/fichas-e-simulador/`. |
 | [Sobre](publico/sobre/index.html) | Autoria, quatro pilares, método e independência editorial | Sem currículo em PDF, CPF, telefone ou e-mail pessoal. |
 
 A linha do tempo documenta como as redes abrem seleções. Uma chamada pública pode ser a modalidade de abertura de um edital. Convocações de candidatos, resultados, classificações, dados de folha e outras etapas individuais ficam fora do portal, inclusive dos downloads.

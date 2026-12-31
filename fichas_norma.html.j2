@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+<main id="conteudo" class="wrap pagina-fichas-norma">
+<nav class="trilha" aria-label="Trilha de navegação">
+<a href="{{base}}index.html">Início</a> <span aria-hidden="true">/</span> <a href="{{base}}normas/index.html">Normas</a> <span aria-hidden="true">/</span> <a href="../index.html">Resolução CNE/CP nº 2/2026</a> <span aria-hidden="true">/</span> <span>Fichas de gestão e simulador</span>
+</nav>
+
+<header class="cabecalho-leitor-norma">
+<div class="meta-artigo">
+<span class="selo">Gestão escolar na EPT · 10 fichas curadas + simulador de formatos</span>
+<time datetime="{{norma.metadados.data_publicacao_iso}}">Resolução CNE/CP nº 2/2026</time>
+</div>
+<h1>Fichas didáticas de gestão e simulador de carga horária por formato</h1>
+<p class="chamada">Material de estudo e planejamento curricular para gestores, coordenadores e colegas da especialização em EPT: teste composições de carga horária nos formatos presencial, semipresencial e EaD e consulte as <strong>10 fichas temáticas revisadas</strong> com artigos e páginas físicas exatas.</p>
+<div class="links-oficiais-barra">
+<a href="../index.html">← Leitor dos 75 artigos</a>
+<a href="../glossario/index.html">Glossário (37 verbetes)</a>
+<a href="../vigencia/index.html">Régua de vigência e transição</a>
+<a href="#simulador-carga">Simulador de carga horária</a>
+<a href="#fichas-gestao">10 fichas didáticas</a>
+</div>
+</header>
+
+{% include '_aviso_oficial.html.j2' %}
+
+<section id="simulador-carga" class="secao-simulador-carga" aria-labelledby="titulo-simulador">
+<div class="cabecalho-simulador">
+<span class="etiqueta-camada etiqueta-didatica">Ferramenta interativa de simulação didática</span>
+<h2 id="titulo-simulador">Simulador de carga horária por formato (EPTNM — Cap. XII)</h2>
+<p class="aviso-simulador"><strong>Aviso:</strong> esta calculadora tem finalidade exclusivamente didática e de pré-conferência. Na aprovação e oferta de cursos prevalecem sempre o texto oficial no DOU, o Catálogo Nacional de Cursos Técnicos (CNCT), as normas complementares do sistema de ensino, o PPC aprovado e o parecer jurídico institucional.</p>
+</div>
+
+<div class="rolagem resumo-estatico-formatos" tabindex="0" role="region" aria-label="Quadro-resumo dos limites por formato">
+<table class="tabela-prazos">
+<thead>
+<tr>
+<th scope="col">Formato</th>
+<th scope="col">Piso presencial (inc. I)</th>
+<th scope="col">Piso cumulativo sem sobreposição (inc. II)</th>
+<th scope="col">Teto / travas</th>
+<th scope="col">Base legal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Presencial</strong></td>
+<td>≥ 70% presencial (100% no integrado/intercomplementar diurno)</td>
+<td>Até 30% não presencial com mediação docente no concomitante/subsequente</td>
+<td>Avaliações presenciais até 5% da CH total</td>
+<td><a href="../index.html#art-50">Art. 50</a>, <a href="../index.html#art-28-par-2">Art. 28, § 2º</a> e <a href="../index.html#art-49">Art. 49</a></td>
+</tr>
+<tr>
+<td><strong>Semipresencial</strong></td>
+<td>≥ 30% presencial</td>
+<td>+ ≥ 20% presencial ou síncrona mediada (soma ≥ 50%, vedada dupla contagem)</td>
+<td>Presencial não pode atingir nem superar 70%; máx. 70 alunos/professor na síncrona mediada</td>
+<td><a href="../index.html#art-51">Art. 51</a> e <a href="../index.html#art-48-inc-iv">Art. 48, IV</a></td>
+</tr>
+<tr>
+<td><strong>A distância (EaD)</strong></td>
+<td>≥ 10% presencial</td>
+<td>+ ≥ 10% presencial ou síncrona mediada (soma ≥ 20%, vedada dupla contagem)</td>
+<td>Não pode atingir os mínimos do semipresencial; máx. 70 alunos/mediador; vedado em magistério, EJA, integrado e Gestão/Promoção da Saúde</td>
+<td><a href="../index.html#art-52">Art. 52</a>, <a href="../index.html#art-53">Art. 53</a> e <a href="../index.html#art-49">Art. 49</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<form id="form-simulador-carga" class="painel-simulador js-only" data-url-leitor="../index.html">
+<div class="atalhos-simulador">
+<div class="grupo-chips">
+<span>Pisos do CNCT (<a href="../index.html#art-29">Art. 29</a>):</span>
+<button type="button" class="chip-sim" data-preset-ch="800">800 h</button>
+<button type="button" class="chip-sim" data-preset-ch="1000">1.000 h</button>
+<button type="button" class="chip-sim" data-preset-ch="1200">1.200 h</button>
+</div>
+<div class="grupo-chips">
+<span>Exemplo válido por formato:</span>
+<button type="button" class="chip-sim" data-cenario-formato="presencial">Exemplo Presencial</button>
+<button type="button" class="chip-sim" data-cenario-formato="semipresencial">Exemplo Semipresencial</button>
+<button type="button" class="chip-sim" data-cenario-formato="ead">Exemplo EaD</button>
+</div>
+</div>
+
+<div class="grade-campos-simulador">
+<label class="campo-sim">
+<span>Carga horária total do curso (h)</span>
+<input id="sim-total" type="number" min="1" step="1" value="1000">
+</label>
+<label class="campo-sim">
+<span>Formato pretendido (<a href="../index.html#art-49">Art. 49</a>)</span>
+<select id="sim-formato">
+<option value="presencial">Presencial (art. 50)</option>
+<option value="semipresencial" selected>Semipresencial (art. 51)</option>
+<option value="ead">A distância — EaD (arts. 52–53)</option>
+</select>
+</label>
+<label class="campo-sim">
+<span>Forma de articulação (<a href="../index.html#art-18">Art. 18</a> e <a href="../index.html#art-49">49</a>)</span>
+<select id="sim-forma">
+<option value="subsequente_concomitante" selected>Subsequente ou concomitante</option>
+<option value="eja">Articulada à EJA (art. 49, § 7º)</option>
+<option value="integrada_intercomplementar">Integrada / concomitante intercomplementar (diurno)</option>
+<option value="integrada_noturna">Integrada / intercomplementar noturna (art. 49, § 6º)</option>
+</select>
+</label>
+<label class="campo-sim">
+<span>Recorte específico de curso/área</span>
+<select id="sim-curso">
+<option value="padrao" selected>Demais cursos técnicos do CNCT</option>
+<option value="magisterio">Técnico em Magistério (art. 49, § 1º)</option>
+<option value="gestao_saude">Área Gestão e Promoção da Saúde e Bem-Estar (art. 49, § 8º)</option>
+</select>
+</label>
+</div>
+
+<div class="grade-campos-simulador grade-parcelas-simulador">
+<label class="campo-sim">
+<span>Atividades presenciais (h) — <a href="../index.html#art-48-inc-ii">Art. 48, II</a></span>
+<input id="sim-presencial" type="number" min="0" step="1" value="350">
+</label>
+<label class="campo-sim">
+<span>Síncronas mediadas (h) — <a href="../index.html#art-48-inc-iv">Art. 48, IV</a></span>
+<input id="sim-sincrona" type="number" min="0" step="1" value="200">
+</label>
+<label class="campo-sim">
+<span>Demais atividades / assíncronas (h)</span>
+<div class="linha-input-botao">
+<input id="sim-demais" type="number" min="0" step="1" value="450">
+<button type="button" id="sim-ajustar-demais" class="botao-secundario" title="Calcular horas restantes para fechar o total">Fechar total</button>
+</div>
+</label>
+</div>
+
+<div class="grade-campos-simulador grade-extras-simulador">
+<label class="campo-sim">
+<span>Dentre as presenciais: horas de avaliações presenciais (teto 5% — <a href="../index.html#art-49-par-4">Art. 49, § 4º</a>)</span>
+<input id="sim-avaliacao" type="number" min="0" step="1" value="40">
+</label>
+<label class="campo-sim">
+<span>Estudantes por professor/mediador (teto 70 — <a href="../index.html#art-48-inc-iv">Art. 48, IV</a> e <a href="../index.html#art-52-par-3">52, § 3º</a>)</span>
+<input id="sim-estudantes" type="number" min="1" step="1" value="50">
+</label>
+</div>
+
+<div class="visualizacao-barra-simulador" aria-hidden="true">
+<div class="trilho-barra-sim">
+<div id="sim-barra-pres" class="seg-pres"></div>
+<div id="sim-barra-sinc" class="seg-sinc"></div>
+<div id="sim-barra-demais" class="seg-demais"></div>
+</div>
+<div class="legenda-barra-sim">
+<span id="sim-rotulo-pres" class="leg-pres"></span>
+<span id="sim-rotulo-sinc" class="leg-sinc"></span>
+<span id="sim-rotulo-demais" class="leg-demais"></span>
+</div>
+</div>
+
+<div id="sim-veredito" class="sim-veredito" role="status" aria-live="polite"></div>
+<ul id="sim-lista-criterios" class="sim-lista-criterios"></ul>
+<div id="sim-lista-alertas" class="sim-lista-alertas"></div>
+</form>
+</section>
+
+<section id="fichas-gestao" class="secao-fichas-gestao" aria-labelledby="titulo-fichas-gestao">
+<header class="cabecalho-secao-fichas">
+<span class="etiqueta-camada etiqueta-didatica">Curadoria didática · separada do texto oficial</span>
+<h2 id="titulo-fichas-gestao">10 fichas didáticas de gestão escolar na EPT</h2>
+<p>{{fichas_dados.nota_curadoria}}</p>
+</header>
+
+<nav class="indice-rapido-fichas" aria-label="Atalhos para as 10 fichas">
+<ol>
+{% for f in fichas_dados.fichas %}
+<li><a href="#ficha-{{f.ordem}}"><span>{{f.ordem}}.</span> {{f.titulo}}</a></li>
+{% endfor %}
+</ol>
+</nav>
+
+<div class="lista-fichas-didaticas">
+{% for f in fichas_dados.fichas %}
+<article class="card-ficha-gestao" id="ficha-{{f.ordem}}" data-tema="{{f.tema}}">
+<header class="topo-ficha-gestao">
+<div class="meta-ficha-gestao">
+<span class="numero-ficha">Ficha {{f.ordem}} de {{fichas_dados.fichas|length}}</span>
+<span class="tema-ficha">{{f.tema}}</span>
+<span class="paginas-ficha">PDF {{f.paginas_resumo}}</span>
+</div>
+<h3><a href="#ficha-{{f.ordem}}">{{f.titulo}}</a></h3>
+<p class="resumo-ficha">{{f.resumo}}</p>
+<ul class="referencias-ficha" aria-label="Artigos de fundamentação da Ficha {{f.ordem}}">
+{% for ref in f.referencias %}
+<li><a href="../index.html#{{ref.ancora}}">{{ref.rotulo}} · PDF {{ref.pagina_rotulo}} →</a></li>
+{% endfor %}
+</ul>
+</header>
+
+<div class="corpo-ficha-gestao">
+<div class="bloco-regras-ficha">
+<h4>Regras centrais conferidas na Resolução</h4>
+<ul>
+{% for r in f.regras_chave %}
+<li>{{r}}</li>
+{% endfor %}
+</ul>
+</div>
+<div class="bloco-atencao-ficha">
+<h4>Pontos de atenção na gestão</h4>
+<ul>
+{% for a in f.atencao_gestao %}
+<li>{{a}}</li>
+{% endfor %}
+</ul>
+</div>
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+</main>
+{% include '_rodape_geral.html.j2' %}
+<script src="{{base}}portal.js"></script>
+<script src="{{base}}simulador_carga.js"></script>
+</body>
+</html>

@@ -500,3 +500,79 @@ mark.destaque-busca{background:#fde047;color:#142951;padding:0 2px;border-radius
  .coluna-data-marco{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px}
  .grade-prazos-experimentais,.colunas-direito-adquirido{grid-template-columns:1fr}
 }
+
+/* Simulador interativo de carga horaria e 10 fichas didaticas de gestao */
+.pagina-fichas-norma{padding-bottom:40px}
+.secao-simulador-carga{margin:22px 0 32px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:14px;padding:20px 22px}
+.cabecalho-simulador h2,.cabecalho-secao-fichas h2{margin:6px 0 8px;font-size:24px}
+.aviso-simulador{background:#fff8eb;border:1px solid #f0d295;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#5c3a0f;margin:10px 0 14px;max-width:none}
+.resumo-estatico-formatos{margin-bottom:16px}
+.painel-simulador{display:block;margin-top:14px;background:#f7f9fe;border:1px solid #d5e0f4;border-radius:12px;padding:16px 18px}
+.atalhos-simulador{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.grupo-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#3d5075}
+.chip-sim{border:1px solid #b8caec;border-radius:999px;background:#fff;padding:6px 13px;min-height:44px;font-size:13px;font-weight:700;color:var(--blue)}
+.chip-sim:hover{background:var(--blue);color:#fff;text-decoration:none}
+.grade-campos-simulador{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.grade-parcelas-simulador{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grade-extras-simulador{grid-template-columns:repeat(2,minmax(0,1fr))}
+.campo-sim{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.campo-sim span{line-height:1.35}
+.campo-sim input,.campo-sim select{height:46px;border:1px solid #c6d3e9;border-radius:8px;background:#fff;padding:0 12px;font-size:15px;color:var(--ink);width:100%}
+.linha-input-botao{display:flex;gap:8px;align-items:center}
+.linha-input-botao input{flex:1}
+.visualizacao-barra-simulador{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.trilho-barra-sim{height:18px;background:#e5ebf6;border-radius:999px;overflow:hidden;display:flex}
+.seg-pres{background:#184dbf;height:100%;transition:width .16s}
+.seg-sinc{background:#0d9488;height:100%;transition:width .16s}
+.seg-demais{background:#f59e0b;height:100%;transition:width .16s}
+.legenda-barra-sim{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;font-weight:700}
+.leg-pres::before,.leg-sinc::before,.leg-demais::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.leg-pres::before{background:#184dbf}
+.leg-sinc::before{background:#0d9488}
+.leg-demais::before{background:#f59e0b}
+.sim-veredito{padding:12px 15px;border-radius:9px;font-size:15px;font-weight:800;margin-bottom:12px}
+.sim-ok{background:#dcfce7;border:1px solid #86efac;color:#14532d}
+.sim-erro{background:#fee2e2;border:1px solid #fca5a5;color:#7f1d1d}
+.sim-lista-criterios{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.sim-lista-criterios li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5}
+.sim-lista-criterios li.crit-erro{border-left:4px solid #dc2626;background:#fffafa}
+.sim-lista-criterios li.crit-ok{border-left:4px solid #16a34a}
+.crit-selo{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:4px}
+.crit-ok .crit-selo{background:#dcfce7;color:#166534}
+.crit-erro .crit-selo{background:#fee2e2;color:#991b1b}
+.sim-lista-alertas{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.sim-alerta-item{background:#eef4ff;border-left:4px solid var(--blue);border-radius:7px;padding:9px 12px;font-size:13.5px;color:#1d3566;max-width:none}
+.secao-fichas-gestao{margin-top:30px}
+.cabecalho-secao-fichas{background:#fff9ec;border:1px solid #f0d295;border-left:5px solid #c26a00;border-radius:12px;padding:16px 20px}
+.cabecalho-secao-fichas p{font-size:14.5px;color:#5c3a0f}
+.indice-rapido-fichas{margin:16px 0 22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.indice-rapido-fichas ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.indice-rapido-fichas a{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:#1d396e}
+.indice-rapido-fichas span{color:var(--blue);font-weight:800}
+.lista-fichas-didaticas{display:flex;flex-direction:column;gap:18px}
+.card-ficha-gestao{background:#fffdf8;border:1px solid #ecd49e;border-left:5px solid #c26a00;border-radius:12px;padding:18px 22px;scroll-margin-top:18px}
+.card-ficha-gestao:target{box-shadow:0 0 0 3px rgba(194,106,0,.28),0 8px 22px rgba(20,41,81,.1)}
+.meta-ficha-gestao{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.numero-ficha{background:#fdf0d2;color:#7c3d00;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+.tema-ficha{background:#e8effe;color:#1646a6;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.paginas-ficha{font-size:12.5px;font-weight:700;color:#536381}
+.topo-ficha-gestao h3{margin:4px 0 6px;font-size:21px}
+.topo-ficha-gestao h3 a{color:var(--ink);font-size:21px;font-weight:800}
+.resumo-ficha{font-size:15px;color:#3b2d1a;margin-bottom:10px}
+.referencias-ficha{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.referencias-ficha a{display:inline-flex;align-items:center;min-height:38px;padding:4px 11px;background:#fff;border:1px solid #bfd1f5;border-radius:999px;font-size:12.5px;font-weight:700}
+.corpo-ficha-gestao{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:14px}
+.bloco-regras-ficha,.bloco-atencao-ficha{background:#fff;border:1px solid #efe0bd;border-radius:10px;padding:14px 16px}
+.bloco-atencao-ficha{background:#fff8ee;border-color:#edd099}
+.corpo-ficha-gestao h4{margin:0 0 10px;font-size:15px;color:#6e3600;text-transform:uppercase;letter-spacing:.3px}
+.corpo-ficha-gestao ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.corpo-ficha-gestao li{font-size:14px;line-height:1.56;color:#23304a}
+@media(max-width:940px){
+ .grade-campos-simulador,.grade-parcelas-simulador,.grade-extras-simulador{grid-template-columns:1fr 1fr}
+ .indice-rapido-fichas ol,.corpo-ficha-gestao{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .secao-simulador-carga,.painel-simulador,.card-ficha-gestao{padding:14px}
+ .grade-campos-simulador,.grade-parcelas-simulador,.grade-extras-simulador{grid-template-columns:1fr}
+ .linha-input-botao{flex-direction:column;align-items:stretch}
+}

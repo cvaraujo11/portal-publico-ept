@@ -1,0 +1,388 @@
+{
+  "norma_id": "resolucao-cne-cp-2-2026",
+  "nota_curadoria": "Fichas didáticas revisadas contra a transcrição literal da Resolução CNE/CP nº 2/2026. Síntese de apoio à gestão escolar; prevalece sempre o texto oficial publicado no DOU.",
+  "fichas": [
+    {
+      "ordem": 1,
+      "id": "principios-objetivos-e-inclusao",
+      "titulo": "Princípios, objetivos e inclusão na EPT",
+      "tema": "itinerários e inclusão",
+      "resumo": "Base valorativa da oferta de EPT: trabalho como princípio educativo, desenvolvimento territorial e obrigações imediatas de acessibilidade para a educação especial.",
+      "referencias": [
+        {
+          "artigo": 3,
+          "ancora": "art-3",
+          "rotulo": "Art. 3º (17 princípios)"
+        },
+        {
+          "artigo": 4,
+          "ancora": "art-4",
+          "rotulo": "Art. 4º (8 objetivos)"
+        },
+        {
+          "artigo": 5,
+          "ancora": "art-5",
+          "rotulo": "Art. 5º (educação especial)"
+        }
+      ],
+      "regras_chave": [
+        "O trabalho como princípio educativo, a indissociabilidade entre ensino, pesquisa, extensão, inovação, ciência e tecnologia e a organização por itinerários formativos estruturam toda oferta (art. 3º, I, II e VI).",
+        "A oferta deve fortalecer arranjos produtivos locais, sustentabilidade, equidade étnico-racial, regional e de gênero, governança democrática e acompanhamento sistemático de egressos (art. 3º, IX–XVII).",
+        "Entre os objetivos estão formar competências técnicas, tecnológicas e socioemocionais, incentivar ações afirmativas e alinhar teoria e prática inclusive por estratégia formativa dual (art. 4º, I, V e VIII).",
+        "Para o público da educação especial, a instituição deve assegurar acessibilidade física, digital, comunicacional, informacional e pedagógica, tecnologias assistivas, adaptações razoáveis e acesso/permanência (art. 5º, I–IV)."
+      ],
+      "atencao_gestao": [
+        "O caput do art. 28 exige que o PPC seja expressamente orientado pelos princípios do art. 3º.",
+        "Acessibilidade não se limita a rampas físicas: abrange plataformas virtuais (AVA), materiais didáticos, laboratórios e estágios (arts. 5º, 36, § 2º, e 37, § 7º)."
+      ]
+    },
+    {
+      "ordem": 2,
+      "id": "itinerarios-verticalizacao-e-aproveitamento",
+      "titulo": "Itinerários formativos profissionais, verticalização e aproveitamento",
+      "tema": "itinerários e inclusão",
+      "resumo": "Como conectar qualificação profissional, técnico e graduação/pós tecnológica em percursos contínuos referenciados no CNCT e no CNCST.",
+      "referencias": [
+        {
+          "artigo": 2,
+          "ancora": "art-2-inc-xxi",
+          "rotulo": "Art. 2º, VI, VII, XVII, XXI e XXIX"
+        },
+        {
+          "artigo": 6,
+          "ancora": "art-6",
+          "rotulo": "Art. 6º (eixos, economias e IA)"
+        },
+        {
+          "artigo": 7,
+          "ancora": "art-7",
+          "rotulo": "Art. 7º (cursos e programas)"
+        },
+        {
+          "artigo": 8,
+          "ancora": "art-8",
+          "rotulo": "Art. 8º (aprendizagem)"
+        },
+        {
+          "artigo": 9,
+          "ancora": "art-9",
+          "rotulo": "Art. 9º (itinerários e verticalização)"
+        }
+      ],
+      "regras_chave": [
+        "Os itinerários articulam unidades, módulos, cursos e experiências com mobilidade horizontal e vertical, alinhados a arranjos locais, economias solidária/verde/circular/digital/do cuidado e uso regulado de IA (arts. 2º, XXI, e 6º).",
+        "A EPT abrange três blocos: qualificação profissional (formação inicial e continuada), EPTNM (técnico, qualificação técnica intermediária e pós-técnico) e nível superior tecnológico (CST, qualificação tecnológica, especialização, mestrado e doutorado profissional — art. 7º).",
+        "O itinerário pode ser interno ao curso (módulos com terminalidade), horizontal no mesmo eixo/área ou vertical até a pós-graduação, inclusive por acordo interinstitucional formalizado segundo norma do sistema de ensino (art. 9º, §§ 4º–6º).",
+        "Instituições de educação superior devem fixar critérios objetivos nos projetos de seus cursos para aproveitar saberes e estudos da EPTNM em eixos ou áreas afins, promovendo a verticalização (art. 9º, § 9º)."
+      ],
+      "atencao_gestao": [
+        "Quando o Catálogo não identificar áreas tecnológicas distintas dentro do eixo, aplicam-se as orientações gerais do respectivo eixo tecnológico no CNCT/CNCST (art. 9º, § 1º).",
+        "A verticalização exige avaliação e validação institucional sem sobreposição de conteúdos (art. 2º, XXIX)."
+      ]
+    },
+    {
+      "ordem": 3,
+      "id": "eptnm-e-formas-de-articulacao",
+      "titulo": "EPTNM e formas de articulação (integrada, concomitante e subsequente)",
+      "tema": "formatos de oferta",
+      "resumo": "Regras de matrícula, autorização prévia, pós-técnico e registro no Sistec para cursos técnicos e qualificações técnicas.",
+      "referencias": [
+        {
+          "artigo": 17,
+          "ancora": "art-17",
+          "rotulo": "Art. 17 (abrangência da EPTNM)"
+        },
+        {
+          "artigo": 18,
+          "ancora": "art-18",
+          "rotulo": "Art. 18 (formas de oferta)"
+        },
+        {
+          "artigo": 19,
+          "ancora": "art-19",
+          "rotulo": "Art. 19 (credenciamento e autorização)"
+        },
+        {
+          "artigo": 20,
+          "ancora": "art-20",
+          "rotulo": "Art. 20 (vínculo do pós-técnico)"
+        },
+        {
+          "artigo": 21,
+          "ancora": "art-21",
+          "rotulo": "Art. 21 (cadastro no Sistec)"
+        }
+      ],
+      "regras_chave": [
+        "A qualificação profissional técnica (saída intermediária) exige ensino fundamental concluído e no mínimo 20% da carga horária prevista no CNCT para a habilitação; em políticas públicas, requer PPC próprio e instituição autorizada (art. 17, §§ 2º e 4º).",
+        "Na forma articulada ao ensino médio há três desenhos: integrada (matrícula única), concomitante (matrículas distintas) e concomitante intercomplementar (instituições/redes parceiras com projeto pedagógico unificado, matrículas distintas e autonomia preservada — art. 18, I e § 1º).",
+        "A forma subsequente destina-se a quem já concluiu o ensino médio; em todas as formas, se o diagnóstico apontar lacunas da educação básica, o curso deve introduzir complementação e atualização de estudos (art. 18, II e § 4º).",
+        "Todo curso técnico exige credenciamento institucional e autorização prévia (art. 19); o pós-técnico só pode ser ofertado em eixo onde a escola já tenha técnico autorizado (art. 20) e ambos (qualificação técnica e pós-técnico) devem ser cadastrados no Sistec (art. 21)."
+      ],
+      "atencao_gestao": [
+        "O pós-técnico atende concluintes de cursos técnicos e também graduados mediante análise de compatibilidade pela instituição formadora, conferindo certificado (art. 17, § 5º).",
+        "No itinerário técnico do ensino médio, a carga específica deve prever vivências práticas no setor produtivo ou em ambientes de simulação, a critério do sistema de ensino (art. 18, § 3º)."
+      ]
+    },
+    {
+      "ordem": 4,
+      "id": "ppc-e-ppp-requisitos-e-estrutura",
+      "titulo": "PPC e PPP: requisitos mínimos e estrutura obrigatória",
+      "tema": "PPC/PPP",
+      "resumo": "Os 12 parâmetros de planejamento (art. 26), os 18 elementos estruturais do PPC técnico (art. 28) e as regras para os CSTs (art. 35).",
+      "referencias": [
+        {
+          "artigo": 26,
+          "ancora": "art-26",
+          "rotulo": "Art. 26 (planejamento do PPC técnico)"
+        },
+        {
+          "artigo": 28,
+          "ancora": "art-28",
+          "rotulo": "Art. 28 (18 incisos e §§ 1º–4º)"
+        },
+        {
+          "artigo": 35,
+          "ancora": "art-35",
+          "rotulo": "Art. 35 (PPC de CST)"
+        }
+      ],
+      "regras_chave": [
+        "O planejamento do PPC técnico deve comprovar coerência com o PPP e o regimento, estratégia dual com parcerias formalizadas, condições reais físicas/financeiras/docentes e acompanhamento de egressos por ao menos 2 anos (art. 26, I, II, X e XI).",
+        "A estrutura mínima submetida à aprovação contém 18 itens obrigatórios (art. 28, I–XVIII), cobrindo formato, acessibilidade, perfil, itinerário, matriz, cargas e frequência mínima, recomposição, infraestrutura/polos, perfil de pessoal, prazo máximo, estágio e egressos.",
+        "A organização curricular precisa separar cargas presenciais e não presenciais, indicar bibliografia básica e complementar, prática profissional intrínseca e estágio presencial quando requerido (art. 28, § 1º, I–V).",
+        "Nos Cursos Superiores de Tecnologia, o PPC segue a regulação da educação superior e o CNCST: saídas intermediárias exigem ao menos 20% da CH do CNCST e pós lato sensu tecnológica exige oferta regular de ao menos um CST correlato no eixo/área (art. 35, §§ 1º–3º)."
+      ],
+      "atencao_gestao": [
+        "Infraestrutura cedida por outra instituição só é aceita se houver viabilidade de uso atestada por parceria formalizada (art. 28, § 3º).",
+        "Nos cursos presenciais concomitantes e subsequentes, o PPC pode prever até 30% da CH mínima em atividades síncronas/assíncronas com tecnologias digitais e mediação por professor (art. 28, § 2º)."
+      ]
+    },
+    {
+      "ordem": 5,
+      "id": "carga-horaria-minima-integrado-eja-pos-tecnico",
+      "titulo": "Carga horária mínima: 800/1.000/1.200h, integrado, EJA e pós-técnico",
+      "tema": "carga horária",
+      "resumo": "Pisos do CNCT, regra das 3.000h com até 300h simultâneas no integrado, integração na EJA de nível médio e cálculo de 25% no pós-técnico.",
+      "referencias": [
+        {
+          "artigo": 17,
+          "ancora": "art-17-par-2",
+          "rotulo": "Art. 17, § 2º (20% qualificação)"
+        },
+        {
+          "artigo": 29,
+          "ancora": "art-29",
+          "rotulo": "Art. 29 (CH da EPTNM e integrado)"
+        },
+        {
+          "artigo": 30,
+          "ancora": "art-30",
+          "rotulo": "Art. 30 (CH na EJA ensino médio)"
+        }
+      ],
+      "regras_chave": [
+        "Os mínimos curriculares dos cursos técnicos variam entre 800h, 1.000h e 1.200h conforme cada habilitação no CNCT (art. 29, caput).",
+        "No integrado e no concomitante intercomplementar ao ensino médio, a carga mínima total é de 3.000h, admitindo-se contabilizar simultaneamente até 300h entre formação geral básica (BNCC) e formação técnica (art. 29, § 2º).",
+        "Na EJA de ensino médio articulada à EPT, somam-se ao menos 1.200h de formação geral básica às horas da qualificação técnica ou às 800/1.000/1.200h do técnico integrado à EJA, também admitidas até 300h simultâneas (art. 30 e parágrafo único).",
+        "A qualificação técnica intermediária exige mínimo de 20% da CH do CNCT (art. 29, § 4º c/c art. 17, § 2º) e a especialização pós-técnica exige mínimo de 25% da CH mínima da habilitação no CNCT (art. 29, § 5º)."
+      ],
+      "atencao_gestao": [
+        "As até 300h simultâneas (no integrado regular ou na EJA) exigem integração curricular efetiva entre BNCC e competências do PPC — é expressamente vedada simples justaposição ou duplicidade formal de disciplinas (art. 29, § 3º).",
+        "A carga de estágio supervisionado (obrigatório ou não) nunca entra nas 800/1.000/1.200h: é sempre acrescida por fora (art. 37, § 3º)."
+      ]
+    },
+    {
+      "ordem": 6,
+      "id": "formatos-presencial-semipresencial-e-ead",
+      "titulo": "Formatos presencial, semipresencial e EaD — regras e vedações",
+      "tema": "formatos de oferta",
+      "resumo": "Percentuais cumulativos sem sobreposição, vedações por forma/curso, teto de 70 estudantes por mediador e exigência de Polos EaD exclusivos.",
+      "referencias": [
+        {
+          "artigo": 48,
+          "ancora": "art-48",
+          "rotulo": "Art. 48 (conceitos e teto de 70 alunos)"
+        },
+        {
+          "artigo": 49,
+          "ancora": "art-49",
+          "rotulo": "Art. 49 (formatos e vedações)"
+        },
+        {
+          "artigo": 50,
+          "ancora": "art-50",
+          "rotulo": "Art. 50 (presencial ≥ 70%)"
+        },
+        {
+          "artigo": 51,
+          "ancora": "art-51",
+          "rotulo": "Art. 51 (semipresencial 30% + 20%)"
+        },
+        {
+          "artigo": 52,
+          "ancora": "art-52",
+          "rotulo": "Art. 52 (EaD 10% + 10%)"
+        },
+        {
+          "artigo": 53,
+          "ancora": "art-53",
+          "rotulo": "Art. 53 (Polos EaD e provas)"
+        }
+      ],
+      "regras_chave": [
+        "Presencial (concomitante/subsequente): ≥ 70% presencial (art. 50). Integrado e intercomplementar: 100% presencial, salvo uso excepcional de educação mediada por tecnologia no noturno (art. 49, §§ 5º–6º, que não é EaD).",
+        "Semipresencial: ≥ 30% presencial + ≥ 20% presencial ou síncrona mediada, cumulativos e sem dupla contagem (soma ≥ 50%), proibido atingir ou superar 70% presencial (art. 51, I–II e §§ 1º e 3º).",
+        "EaD: ≥ 10% presencial + ≥ 10% presencial ou síncrona mediada, cumulativos e sem sobreposição (soma ≥ 20%), até 70 estudantes por mediador e proibido atingir os mínimos do semipresencial (art. 52, I–II e §§ 1º, 3º e 4º).",
+        "Vedações e travas transversais: magistério vedado em EaD (art. 49, § 1º); EJA só presencial ou semipresencial (art. 49, § 7º); área Gestão e Promoção da Saúde e Bem-Estar só presencial (art. 49, § 8º); avaliações presenciais contam até 5% da CH total (art. 49, § 4º)."
+      ],
+      "atencao_gestao": [
+        "No EaD técnico, é vedado compartilhar Polo EaD com outra instituição (art. 53, § 4º), o PPC deve comprovar previamente convênios de estágio presencial quando obrigatório (art. 53, § 7º) e todas as unidades EaD exigem avaliações presenciais (art. 53, § 9º).",
+        "Para valer como 'atividade síncrona mediada', a turma síncrona não pode passar de 70 estudantes por professor ou mediador pedagógico e precisa ter controle de frequência (art. 48, IV)."
+      ]
+    },
+    {
+      "ordem": 7,
+      "id": "pratica-profissional-estagio-e-aprendizagem",
+      "titulo": "Prática profissional supervisionada, estágio presencial e aprendizagem",
+      "tema": "estágio/prática",
+      "resumo": "Diferença entre a prática intrínseca ao currículo e o estágio em ambiente real de trabalho, além da articulação com a aprendizagem profissional.",
+      "referencias": [
+        {
+          "artigo": 8,
+          "ancora": "art-8",
+          "rotulo": "Art. 8º (aprendizagem profissional)"
+        },
+        {
+          "artigo": 28,
+          "ancora": "art-28-par-1-inc-iv",
+          "rotulo": "Art. 28, § 1º, III–IV"
+        },
+        {
+          "artigo": 36,
+          "ancora": "art-36",
+          "rotulo": "Art. 36 (prática supervisionada)"
+        },
+        {
+          "artigo": 37,
+          "ancora": "art-37",
+          "rotulo": "Art. 37 (estágio supervisionado)"
+        }
+      ],
+      "regras_chave": [
+        "A prática profissional supervisionada é obrigatória em todos os cursos técnicos e CSTs e integra a carga horária mínima do curso, em oficinas, laboratórios (inclusive simuladores/remotos no EaD, art. 53, § 8º) ou parceiros (art. 36, §§ 1º–2º).",
+        "O estágio profissional supervisionado ocorre obrigatoriamente de modo presencial em ambiente real de trabalho (Lei nº 11.788/2008), sendo obrigatório apenas quando exigido por lei, pela natureza da ocupação ou pelo PPC justificado (arts. 28, § 1º, IV, e 37, §§ 1º–4º).",
+        "As horas de estágio (obrigatório ou não) são sempre acrescidas à carga horária mínima do CNCT/CNCST e, quando obrigatório na EPTNM, não podem ultrapassar 1/3 da CH mínima da habilitação no CNCT (art. 37, §§ 3º e 6º).",
+        "Horas práticas de programas de aprendizagem profissional diretamente ligadas ao perfil podem ser aproveitadas para o estágio obrigatório, desde que previsto com critérios objetivos no PPC (art. 8º, §§ 2º–3º)."
+      ],
+      "atencao_gestao": [
+        "Todo estágio exige acompanhamento efetivo por professor orientador da escola e supervisor da parte concedente, comprovado por relatório crítico, além de acessibilidade completa na concedente (art. 37, §§ 5º e 7º)."
+      ]
+    },
+    {
+      "ordem": 8,
+      "id": "avaliacao-certificacao-e-reconhecimento-de-saberes",
+      "titulo": "Avaliação, certificação intermediária/específica e reconhecimento de saberes",
+      "tema": "certificação",
+      "resumo": "Supervisão humana na avaliação, regras do Sinaept, prazos mínimos de certificação no Sistec, trava digital de diplomas e certificação específica.",
+      "referencias": [
+        {
+          "artigo": 38,
+          "ancora": "art-38",
+          "rotulo": "Arts. 38–40 (avaliação e Sinaept)"
+        },
+        {
+          "artigo": 42,
+          "ancora": "art-42",
+          "rotulo": "Arts. 42–43 (aproveitamento e PPCP)"
+        },
+        {
+          "artigo": 44,
+          "ancora": "art-44",
+          "rotulo": "Arts. 44–46 (certificados e diplomas)"
+        }
+      ],
+      "regras_chave": [
+        "A avaliação prioriza aspectos qualitativos, exige recomposição ao longo do percurso, prova presencial obrigatória em qualquer unidade EaD e supervisão humana significativa — vedadas avaliações automatizadas para progressão (art. 38, §§ 1º, 4º, 8º e 9º).",
+        "O aproveitamento de cursos FIC, outros cursos ou saberes informais exige avaliação individual e presencial registrada pela escola (art. 42, parágrafo único).",
+        "Na certificação profissional formal (com PPCP em instituição credenciada, vedada em cursos experimentais), o ciclo no Sistec deve durar no mínimo 1 mês para qualificação e 3 meses para diploma técnico (art. 43, §§ 2º–5º).",
+        "O diploma técnico exige conclusão do ensino médio, flexão de gênero e código autenticador/trava digital do Sistec (Res. CNE/CP nº 2/2025 — arts. 44, § 3º, e 45, §§ 1º–3º)."
+      ],
+      "atencao_gestao": [
+        "A certificação específica para estudantes da educação especial é excepcional (após todos os apoios e AEE), tem frente igual aos demais certificados e lista no verso apenas o que foi efetivamente desenvolvido, sem mencionar o não desenvolvido nem a deficiência (arts. 44, §§ 5º–6º, e 45, § 8º)."
+      ]
+    },
+    {
+      "ordem": 9,
+      "id": "cursos-experimentais-requisitos-prazos-e-protecao",
+      "titulo": "Cursos experimentais: requisitos, prazos, Sistec e proteção do aluno",
+      "tema": "transição",
+      "resumo": "Passo a passo para criar cursos técnicos ou CSTs fora do CNCT/CNCST sem expor estudantes a risco regulatório.",
+      "referencias": [
+        {
+          "artigo": 12,
+          "ancora": "art-12-par-5",
+          "rotulo": "Art. 12, § 5º"
+        },
+        {
+          "artigo": 43,
+          "ancora": "art-43-par-4",
+          "rotulo": "Art. 43, § 4º (vedação de certificação)"
+        },
+        {
+          "artigo": 47,
+          "ancora": "art-47",
+          "rotulo": "Art. 47 (regras e prazos)"
+        }
+      ],
+      "regras_chave": [
+        "Exige comprovação de capacidade institucional, autorização prévia do sistema de ensino, transparência em página específica do portal oficial da escola e cadastro no Sistec (art. 47, I–III e § 4º).",
+        "Não devem ser autorizados como experimentais cursos que já constem em Tabela de Convergência ou Tabela de Submissão do CNCT/CNCST, salvo justificativa técnica consistente (art. 47, § 1º).",
+        "Prazos obrigatórios: submeter ao reconhecimento em até 1 ano após a conclusão da 1ª turma (inciso IV) e inserir o ato de reconhecimento no Sistec em até 60 dias da publicação (§ 5º), enviando depois ao MEC para análise de inclusão no Catálogo.",
+        "Se o curso não for incluído no CNCT/CNCST, cessa imediatamente a abertura de novas matrículas, mas fica garantido o direito adquirido de conclusão e a validade nacional dos diplomas dos estudantes já matriculados (art. 47, § 8º)."
+      ],
+      "atencao_gestao": [
+        "É expressamente proibida a realização de processo de certificação profissional de saberes em cursos experimentais (art. 43, § 4º)."
+      ]
+    },
+    {
+      "ordem": 10,
+      "id": "docencia-instrutores-transicao-2030-e-lgpd",
+      "titulo": "Docência, instrutores e transição até 2030; LGPD e egressos",
+      "tema": "docência",
+      "resumo": "As quatro vias de formação docente, proteção dos graduados em exercício, papel complementar de instrutores e responsabilidade solidária na LGPD.",
+      "referencias": [
+        {
+          "artigo": 28,
+          "ancora": "art-28-par-4",
+          "rotulo": "Art. 28, § 4º (egressos 2 anos + LGPD)"
+        },
+        {
+          "artigo": 55,
+          "ancora": "art-55",
+          "rotulo": "Arts. 55–63 (Cap. XIII — Docência)"
+        },
+        {
+          "artigo": 67,
+          "ancora": "art-67",
+          "rotulo": "Art. 67 (LGPD e solidariedade)"
+        },
+        {
+          "artigo": 72,
+          "ancora": "art-72",
+          "rotulo": "Art. 72 (transição até 31/12/2030)"
+        }
+      ],
+      "regras_chave": [
+        "A formação inicial docente para a EPTNM faz-se em nível superior por 4 vias: licenciatura (Res. 4/2024), formação pedagógica para graduados em IES credenciada (Res. 4/2024), pós lato sensu com mínimo de 180h de prática pedagógica, ou programas especiais autorizados (art. 57, I–IV e §§ 1º–5º).",
+        "Docentes graduados não licenciados em efetivo exercício até 11/11/2026 podem permanecer lecionando desde que cursem formação do art. 57 ou obtenham certificação de saberes docentes em IES credenciada (mínimo de 3 anos de docência na EPT), com transição do Cap. XIII até 31/12/2030 (arts. 61 e 72).",
+        "O notório saber (art. 62) restringe-se ao itinerário técnico do ensino médio (art. 36, V, da LDB) mediante critérios e banca do sistema de ensino; já instrutores (art. 63) atuam em cursos FIC e colaboram na EPTNM/CST sempre sob supervisão de docente responsável pelo planejamento e avaliação.",
+        "O acompanhamento de egressos por ao menos 2 anos consecutivos (art. 28, § 4º) e toda produção de indicadores/monitoramento devem cumprir a LGPD, respondendo solidariamente os controladores diretamente envolvidos (art. 67 e parágrafo único)."
+      ],
+      "atencao_gestao": [
+        "Quem já estava matriculado até 11/11/2026 em curso de formação docente nos moldes da Resolução CNE/CP nº 1/2022 tem direito assegurado de concluir e obter o respectivo título (art. 57, § 7º).",
+        "Os sistemas de ensino devem editar normas complementares (até 10/05/2027, art. 73) também para instituir programas permanentes de atualização docente (art. 56, § 3º)."
+      ]
+    }
+  ]
+}

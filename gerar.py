@@ -565,6 +565,7 @@ def montar_feed(por_secao, agora):
 def gerar():
     from checar_pii import verificar_diretorio, verificar_texto
     from extrair_resolucao import carregar_leitor_norma
+    from fichas_gestao import carregar_fichas_gestao
     from glossario_resolucao import montar_glossario, preparar_destacador_inline
     from prazos_resolucao import calcular_regua_resolucao
 
@@ -585,6 +586,7 @@ def gerar():
             "leitor_norma.js",
             "glossario_norma.js",
             "regua_vigencia.js",
+            "simulador_carga.js",
         ):
             shutil.copyfile(BASE / nome, tmp / nome)
         contexto_index = {
@@ -621,6 +623,7 @@ def gerar():
         norma_dcn = carregar_leitor_norma()
         glossario_dcn = montar_glossario(norma_dcn)
         regua_dcn = calcular_regua_resolucao(norma_dcn)
+        fichas_dcn = carregar_fichas_gestao(norma_dcn)
         anotar_bloco_dcn = preparar_destacador_inline(glossario_dcn, url_glossario="glossario/index.html")
         pasta_normas = tmp / "normas"
         pasta_normas.mkdir(parents=True, exist_ok=True)
@@ -692,6 +695,24 @@ def gerar():
                     "direito adquirido dos estudantes matriculados e revogações da Resolução CNE/CP nº 2/2026."
                 ),
                 url_canonica=f"{SITE}/normas/resolucao-cne-cp-2-2026/vigencia/",
+            ),
+            encoding="utf-8",
+        )
+        pasta_fichas = pasta_dcn / "fichas-e-simulador"
+        pasta_fichas.mkdir(parents=True, exist_ok=True)
+        (pasta_fichas / "index.html").write_text(
+            ambiente.get_template("fichas_norma.html.j2").render(
+                base="../../../",
+                local=False,
+                secao="normas",
+                norma=norma_dcn,
+                fichas_dados=fichas_dcn,
+                titulo_pagina="Fichas didáticas de gestão e simulador de carga horária · Resolução 2/2026",
+                descricao_pagina=(
+                    "10 fichas didáticas de gestão escolar e simulador interativo de limites de carga "
+                    "horária nos formatos presencial, semipresencial e EaD da Resolução CNE/CP nº 2/2026."
+                ),
+                url_canonica=f"{SITE}/normas/resolucao-cne-cp-2-2026/fichas-e-simulador/",
             ),
             encoding="utf-8",
         )

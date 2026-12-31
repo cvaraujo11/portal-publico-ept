@@ -56,12 +56,14 @@ def test_publicacao_limitada_ao_catalogo():
         "leitor_norma.js",
         "glossario_norma.js",
         "regua_vigencia.js",
+        "simulador_carga.js",
         "fonte-rr-2027-p54.webp",
         "sobre/index.html",
         "normas/index.html",
         "normas/resolucao-cne-cp-2-2026/index.html",
         "normas/resolucao-cne-cp-2-2026/glossario/index.html",
         "normas/resolucao-cne-cp-2-2026/vigencia/index.html",
+        "normas/resolucao-cne-cp-2-2026/fichas-e-simulador/index.html",
         "noticias/index.html",
         "materias/index.html",
     }
@@ -425,6 +427,7 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
             "leitor_norma.js",
             "glossario_norma.js",
             "regua_vigencia.js",
+            "simulador_carga.js",
         ],
         cwd=BASE,
         capture_output=True,
@@ -730,5 +733,164 @@ def test_regua_vigencia_prazos_revogacoes_e_direito_adquirido():
             "assert.strictEqual(enc.estado,'encerrado');"
             "assert.ok(enc.texto.includes('5 dias'));"
         )
+        proc = subprocess.run([node, "-e", script], cwd=BASE, capture_output=True, text=True, check=False)
+        assert proc.returncode == 0, proc.stderr
+
+
+def test_fichas_didaticas_e_simulador_carga_horaria():
+    import shutil
+    import subprocess
+
+    ext = runpy.run_path(str(BASE / "extrair_resolucao.py"))
+    fg_mod = runpy.run_path(str(BASE / "fichas_gestao.py"))
+    norma = ext["carregar_leitor_norma"]()
+    fichas_dados = fg_mod["carregar_fichas_gestao"](norma)
+
+    assert len(fichas_dados["fichas"]) == 10
+    assert [f["ordem"] for f in fichas_dados["fichas"]] == list(range(1, 11))
+
+    arq_fichas = PUBLICO / "normas/resolucao-cne-cp-2-2026/fichas-e-simulador/index.html"
+    assert arq_fichas.is_file()
+    html_fichas = arq_fichas.read_text(encoding="utf-8")
+    html_leitor = (PUBLICO / "normas/resolucao-cne-cp-2-2026/index.html").read_text(encoding="utf-8")
+    ids_leitor = set(re.findall(r'(?<![-\w])id="([^"]+)"', html_leitor))
+
+    canonica = "https://portalept.terrasolta.eco.br/normas/resolucao-cne-cp-2-2026/fichas-e-simulador/"
+    assert f'<link rel="canonical" href="{canonica}">' in html_fichas
+    assert "finalidade exclusivamente didática" in html_fichas
+    assert "prevalece sempre o texto oficial" in html_fichas
+
+    ids_fichas = re.findall(r'(?<![-\w])id="([^"]+)"', html_fichas)
+    assert len(ids_fichas) == len(set(ids_fichas))
+    for ordem in range(1, 11):
+        assert f'id="ficha-{ordem}"' in html_fichas
+    ancoras_ref = re.findall(r'href="\.\./index\.html#([^"]+)"', html_fichas)
+    assert len(ancoras_ref) >= 35
+    for anc in ancoras_ref:
+        assert anc in ids_leitor, f"Âncora inválida nas fichas/simulador: {anc}"
+
+    node = shutil.which("node")
+    if node:
+        script = r"""
+const assert = require('assert');
+const { simularCargaHoraria } = require('./simulador_carga.js');
+
+// 1. Presencial: caso-limite de exatamente 70% válido; 69,9% inválido; integrado exige 100%
+let r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'presencial', formaArticulacao: 'subsequente_concomitante',
+  horasPresenciais: 700, horasSincronasMediadas: 100, horasDemais: 200,
+});
+assert.strictEqual(r.valido, true, 'Exatamente 70% presencial deve ser válido no presencial');
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'presencial', formaArticulacao: 'subsequente_concomitante',
+  horasPresenciais: 699, horasSincronasMediadas: 101, horasDemais: 200,
+});
+assert.strictEqual(r.valido, false, '69,9% deve reprovar no formato presencial');
+
+r = simularCargaHoraria({
+  cargaTotal: 1200, formato: 'presencial', formaArticulacao: 'integrada_intercomplementar',
+  horasPresenciais: 960, horasSincronasMediadas: 120, horasDemais: 120,
+});
+assert.strictEqual(r.valido, false, 'Integrado diurno não admite parcela EaD');
+
+r = simularCargaHoraria({
+  cargaTotal: 1200, formato: 'presencial', formaArticulacao: 'integrada_intercomplementar',
+  horasPresenciais: 1200, horasSincronasMediadas: 0, horasDemais: 0,
+});
+assert.strictEqual(r.valido, true);
+
+// 2. Semipresencial: caso-limite de exatamente 30% + 20% sem sobreposição (válido)
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial',
+  horasPresenciais: 300, horasSincronasMediadas: 200, horasDemais: 500,
+});
+assert.strictEqual(r.valido, true, 'Exatamente 30% presencial + 20% síncrona mediada sem sobreposição deve passar');
+
+// 3. Semipresencial: sobreposição indevida (tentar usar os mesmos 30% presenciais para cobrir os 20% do inc. II)
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial',
+  horasPresenciais: 300, horasSincronasMediadas: 0, horasDemais: 700,
+});
+assert.strictEqual(r.valido, false, '30% presencial + 0% síncrona mediada deve reprovar por sobreposição');
+assert.ok(r.criterios.some(c => !c.ok && c.ancora === 'art-51-par-1' && c.mensagem.includes('Sobreposição')));
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial',
+  horasPresenciais: 300, horasSincronasMediadas: 200, horasDemais: 500,
+  horasAlocadasIncisoI: 300, horasAlocadasIncisoII: 250,
+});
+assert.strictEqual(r.valido, false, 'Alocação explícita com dupla contagem deve reprovar');
+
+// 4. Semipresencial: caso-limite de exatamente 70% presencial (inválido pelo art. 51, § 3º)
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial',
+  horasPresenciais: 700, horasSincronasMediadas: 100, horasDemais: 200,
+});
+assert.strictEqual(r.valido, false, 'Exatamente 70% presencial deve reprovar no semipresencial (art. 51, § 3º)');
+assert.ok(r.criterios.some(c => !c.ok && c.ancora === 'art-51-par-3'));
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial',
+  horasPresenciais: 699, horasSincronasMediadas: 101, horasDemais: 200,
+});
+assert.strictEqual(r.valido, true, '69,9% presencial com >= 50% somados deve passar no semipresencial');
+
+// 5. EaD: exatamente 10% + 10% válido; sobreposição inválida; atingir mínimos do semipresencial (30%+20%) inválido
+r = simularCargaHoraria({
+  cargaTotal: 800, formato: 'ead',
+  horasPresenciais: 80, horasSincronasMediadas: 80, horasDemais: 640,
+});
+assert.strictEqual(r.valido, true, 'Exatamente 10% + 10% sem sobreposição deve passar no EaD');
+
+r = simularCargaHoraria({
+  cargaTotal: 800, formato: 'ead',
+  horasPresenciais: 80, horasSincronasMediadas: 40, horasDemais: 680,
+});
+assert.strictEqual(r.valido, false, 'Sobreposição 10% + 5% deve reprovar no EaD');
+assert.ok(r.criterios.some(c => !c.ok && c.ancora === 'art-52-par-1'));
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'ead',
+  horasPresenciais: 300, horasSincronasMediadas: 200, horasDemais: 500,
+});
+assert.strictEqual(r.valido, false, 'Atingir 30% + 20% deve reprovar no EaD (art. 52, § 4º)');
+assert.ok(r.criterios.some(c => !c.ok && c.ancora === 'art-52-par-4'));
+
+// 6. Regras transversais: avaliações até 5%, teto de 70 estudantes, magistério, saúde e valor livre
+r = simularCargaHoraria({
+  cargaTotal: 960, formato: 'semipresencial',
+  horasPresenciais: 384, horasSincronasMediadas: 192, horasDemais: 384,
+  horasAvaliacaoPresencial: 48, estudantesPorMediador: 70,
+});
+assert.strictEqual(r.valido, true, 'Valor livre 960h com exatamente 5% avaliação (48h) e 70 alunos deve passar');
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial',
+  horasPresenciais: 350, horasSincronasMediadas: 200, horasDemais: 450,
+  horasAvaliacaoPresencial: 51,
+});
+assert.strictEqual(r.valido, false, 'Avaliação acima de 5% deve reprovar');
+assert.ok(r.criterios.some(c => !c.ok && c.ancora === 'art-49-par-4'));
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'ead',
+  horasPresenciais: 120, horasSincronasMediadas: 100, horasDemais: 780,
+  estudantesPorMediador: 71,
+});
+assert.strictEqual(r.valido, false, '71 estudantes por mediador deve reprovar');
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'ead', cursoEspecial: 'magisterio',
+  horasPresenciais: 120, horasSincronasMediadas: 100, horasDemais: 780,
+});
+assert.strictEqual(r.valido, false, 'Magistério em EaD deve reprovar');
+
+r = simularCargaHoraria({
+  cargaTotal: 1000, formato: 'semipresencial', cursoEspecial: 'gestao_saude',
+  horasPresenciais: 400, horasSincronasMediadas: 200, horasDemais: 400,
+});
+assert.strictEqual(r.valido, false, 'Gestão e Promoção da Saúde fora do presencial deve reprovar');
+"""
         proc = subprocess.run([node, "-e", script], cwd=BASE, capture_output=True, text=True, check=False)
         assert proc.returncode == 0, proc.stderr
