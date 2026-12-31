@@ -669,3 +669,73 @@ mark.destaque-busca{background:#fde047;color:#142951;padding:0 2px;border-radius
 @media(max-width:1100px){.series-oferta{grid-template-columns:1fr}}
 @media(max-width:480px){.serie-oferta{padding:14px}.rotulo-oferta{font-size:14px}}
 @media print{.trilho-oferta,.trilho-oferta span{print-color-adjust:exact}}
+
+/* Estudos de caso das redes */
+.estudo{padding-bottom:40px;overflow-wrap:anywhere}
+.estudo .trilha{margin-bottom:20px}
+.estudo h1{max-width:26ch;font-size:clamp(32px,4vw,48px)}
+.estudo p{margin:10px 0}
+.pergunta-caso{font-size:19px}
+.chave-processo,.dica-caso{font-size:15px}
+.escolas-caso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.escolas-caso a{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:white;color:var(--ink);border:1px solid var(--line)}
+.escolas-caso a[aria-current=true]{border-color:var(--blue);background:#eff5ff;box-shadow:inset 0 0 0 1px var(--blue)}
+.escolas-caso b{font-size:18px;line-height:1.26}
+.escolas-caso span{font-size:14px;color:#465c7e}
+.escolas-caso strong{margin-top:auto;padding-top:8px}
+.estudo .dica-caso{max-width:none}
+.acoes-caso,.consulta-caso{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.acoes-caso button[aria-pressed=true]{background:var(--blue);color:white}
+.percurso{scroll-margin:88px}
+.percurso h2{margin-bottom:4px}
+.mapa-caso{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:32px;margin-top:20px;align-items:start}
+.fluxo,.fontes-caso{list-style:none;margin:0;padding:0}
+.fluxo li{display:grid;grid-template-columns:102px 1fr;gap:22px;position:relative;padding-bottom:28px;scroll-margin:24px}
+.fluxo li:not(:last-child):before{content:'';position:absolute;bottom:6px;left:calc(50% + 62px);height:22px;border-left:2px solid #526da2}
+.fluxo li:not(:last-child):after{content:'';position:absolute;bottom:3px;left:calc(50% + 57px);border:6px solid transparent;border-bottom:0;border-top:8px solid #526da2}
+.tempo-ato{display:flex;flex-direction:column;align-items:end;gap:4px;color:#475875;font-size:14px;font-variant-numeric:tabular-nums;padding-top:12px}
+.tempo-ato b{color:var(--ink);font-size:18px}
+.no-ato{background:white;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;overflow:hidden}
+.habilitado .no-ato{border-color:#08715b;background:#effaf5}
+.no-ato summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;cursor:pointer;padding:14px 18px 6px;font-size:17px;line-height:1.35}
+.no-ato summary::-webkit-details-marker{display:none}
+.no-ato summary:after{content:'+';grid-column:2;grid-row:1/3;font-size:24px;color:var(--blue)}
+.no-ato details[open] summary:after{content:'−'}
+.no-ato summary span{font-size:14px;color:var(--blue);font-weight:bold}
+.habilitado summary span{color:#07604e}
+.no-ato p{margin:8px 18px;font-size:15px}
+.no-ato .papel-ato{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.ref-ato,.fontes-caso a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;padding:4px 18px}
+.ramos{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));padding:8px 14px;font-size:13px;text-align:center}
+.ramos b{grid-column:1/-1;padding-bottom:8px;border-bottom:2px solid #526da2}
+.ramos span{position:relative;margin:15px 3px 0}
+.ramos span:before{content:"";position:absolute;left:50%;bottom:100%;height:15px;border-left:2px solid #526da2}
+.ramos b{width:100%}
+.ramos span{background:#e7effe;padding:4px 8px;border-radius:5px}
+.leitura-caso{padding:10px 22px 18px;background:#eef3fc;border-top:4px solid #ef7239;border-radius:8px;font-size:15px}
+.leitura-caso h3{font-size:18px}
+.leitura-caso p{color:#344d72}
+.leitura-caso a{display:inline-block;padding:10px 0}
+.compacta .fluxo li{padding:8px 0;border-bottom:1px solid var(--line)}
+.compacta .fluxo li:before,.compacta .fluxo li:after{display:none}
+.compacta .no-ato{background:none;border:0}
+.compacta .no-ato summary{padding:4px}
+.compacta .ref-ato{padding:0 4px}
+.estudo :is(summary,a,button):focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.estudo :is(li:target,.fontes-caso li:focus){background:#fff3d9}
+.consulta-caso{background:#eef3fc;padding:12px 18px;border-radius:10px}
+.estudo .fontes-caso{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fontes-caso li{padding:16px;background:white;border:1px solid var(--line);border-radius:8px;scroll-margin-top:20px}
+.fontes-caso a{padding:0 14px 0 0}
+.citacao-caso pre{white-space:pre-wrap;font:inherit}
+@media(max-width:850px){
+ .mapa-caso,.escolas-caso,.estudo .fontes-caso{grid-template-columns:1fr;gap:10px}
+ .escolas-caso a{padding:12px;gap:3px}
+ .escolas-caso strong{padding:0}
+ .escolas-caso b{font-size:16px}
+ .fluxo li{display:block}
+ .tempo-ato{flex-direction:row;justify-content:space-between;align-items:center;padding:6px 0}
+ .fluxo li:not(:last-child):before{left:50%}
+ .fluxo li:not(:last-child):after{left:calc(50% - 5px)}
+ .acoes-caso button{padding:8px}
+}

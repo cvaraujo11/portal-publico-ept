@@ -146,7 +146,7 @@ for(const btn of document.querySelectorAll('.copiar-abnt')){
    try{ok=document.execCommand('copy')}catch(e){}
    ta.remove();
   }
-  if(status)status.textContent=ok?'Referência ABNT copiada.':'Não foi possível copiar automaticamente. Selecione o texto acima.';
+  if(status)status.textContent=ok?(btn.dataset.alvo==='numero-processo'?'Número do processo copiado.':'Referência ABNT copiada.'):'Não foi possível copiar automaticamente. Selecione o texto acima.';
  });
 }
 

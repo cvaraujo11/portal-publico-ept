@@ -32,6 +32,40 @@ Para atualizar uma rede, trabalhe com uma UF por vez.
 3. Atualize `revisao` em `dd/mm/aaaa` ao revisar a composição da ficha. Essa data não indica nova verificação de todos os documentos originais. Os temas do diretório são calculados a partir das fontes presentes. Uma lacuna não representa oferta zero.
 4. Gere e valide o portal. Confira as referências e os links de ida e volta no computador e em 390 px.
 
+### Estudos de caso administrativos
+
+O [piloto das três escolas do RN](publico/estados/rn/casos/expansao-ept/index.html) parte do [arquivo editorial](conteudo/casos/rn/expansao-ept.yaml). O gerador lê `conteudo/casos/<uf>/<slug>.yaml` e cria `/estados/<uf>/casos/<slug>/`. O nome do arquivo usa letras minúsculas, números e hífens. Ao incluir uma nova rota, adicione seu caminho exato à lista permitida em `tests/test_portal_publico.py`. O fluxo usa apenas o arquivo editorial e dispensa acesso ao SEI durante a geração.
+
+1. Escolha uma UF e formule a pergunta. Registre processo, órgão, sistema, modo de acesso, limitações e data de conferência. Compare os documentos com o extrato. A data da ata pode anteceder a inclusão. Distinga uma decisão da escola, o pedido de encaminhamento, a remessa, o recebimento e a execução de um ato.
+2. Confira o teor original de cada peça, inclusive as páginas digitalizadas. Examine assinaturas, carimbos, listas, fotos, códigos QR, margens e rodapés. Guarde o acervo bruto fora da edição pública. Não inclua nomes de participantes, imagens dos autos, códigos de autenticação ou URLs de sessão. Só registre um número de protocolo público após conferir se é seguro divulgá-lo.
+3. Registre em `atores` o papel observado de cada setor. Em `atos`, indique ID único, ator, ação, síntese e referência de página ou andamento datado. Use o número de documento como texto. Inclua `destinos` apenas para remessas simultâneas comprovadas. Marque `marco: habilitacao` somente com confirmação explícita no sistema. Não deduza abertura de turma ou início das aulas.
+4. Liste em `percurso` os IDs em ordem cronológica para cada escola. Reutilize o mesmo ID quando o ato abranger mais de uma unidade. Registre a decisão do conselho como primeiro ato. A lista ordena os registros sem presumir causalidade. Datas usam `dd/mm/aaaa` ou o ano entre aspas. O gerador calcula os dias corridos e omite intervalos indeterminados. Em `leitura`, identifique inferências e diferencie síntese de citação literal. Em `lacuna`, registre o que falta comprovar.
+5. Refaça a consulta sem login antes da publicação e a cada revisão. No RN, abra a [Pesquisa Pública](https://sei.rn.gov.br/sei/modulos/pesquisa/md_pesq_processo_pesquisar.php?acao_externa=protocolo_pesquisar&acao_origem_externa=protocolo_pesquisar&id_orgao_acesso_externo=0), pesquise o número no campo Nº SEI, resolva a verificação e confira protocolos e andamentos. Use `permanente` para uma URL oficial estável ou `pesquisa` com instruções para localizar a peça. Se o endereço falhar, busque um substituto institucional. Sem alternativa, use `indisponível`, remova a URL e explique a restrição em `limite`. Atualize `verificada` e `revisao`. Diferencie acesso ao andamento e à íntegra.
+6. Gere e valide a edição. Confira as referências de ida e volta, a cronologia com e sem JavaScript, os controles por teclado e toque e a cópia da referência ABNT. Não insira atos administrativos em `eventos.csv`.
+
+Exemplo fictício de uma escola e seu ato inicial, exclusivo para testes em memória e fora de `conteudo/` e `publico/`. Os demais campos do caso seguem o modelo em [casos.py](casos.py).
+
+```yaml
+atores:
+  Conselho escolar: Deliberação sobre a proposta.
+escolas:
+  - id: exemplo
+    nome: Escola fictícia
+    municipio: Município de exemplo
+    curso: Curso de exemplo
+    percurso: [reuniao]
+    leitura: O conselho discutiu a proposta.
+    lacuna: Não há confirmação da habilitação.
+atos:
+  - id: reuniao
+    data: "2026"
+    ator: Conselho escolar
+    acao: Discussão da proposta
+    detalhe: O conselho solicitou análise da rede.
+    documento: "123"
+    referencia: Ata fictícia, p. 1
+```
+
 ### Oferta prevista por executor
 
 A [ficha do Rio Grande do Norte](publico/estados/rn/index.html#executores) mostra turmas e novas matrículas em gráficos e tabelas separados. O plano de 2027, [Tabela 3, página física 14](publico/fonte-rn-2027-p14.webp), informa 322 turmas e 12.201 matrículas na SEEC/RN e 16 turmas e 640 matrículas no IMD/UFRN. As duas ofertas dependem da demanda e das condições de funcionamento. A oferta do IMD/UFRN também depende da formalização da parceria.

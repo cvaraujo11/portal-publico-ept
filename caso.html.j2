@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+{% include '_head.html.j2' %}
+<body>
+{% include '_cabecalho.html.j2' %}
+{% set consulta = caso.consulta %}
+<main class="wrap estudo" id="conteudo">
+<nav class="trilha" aria-label="Trilha de navegação"><a href="{{base}}estados/index.html">Estados</a> / <a href="../../index.html#governanca">{{estado}}</a> / Estudo de caso</nav>
+<small>Gestão da EPT · {{caso.uf}} · Revisão em {{caso.revisao}}</small>
+<h1>{{caso.titulo}}</h1>
+<p class="pergunta-caso">{{caso.pergunta}}</p>
+<p class="chave-processo"><a href="#fontes">{{consulta.sistema}} · {{consulta.processo}}</a> · <a href="#metodo">Como ler os dias</a></p>
+<h2 id="escolas">Do conselho à habilitação</h2>
+<nav aria-label="Escolha a escola para ver o percurso" class="escolas-caso">
+{% for p in percursos %}
+<a href="#{{p.escola.id}}" data-escola="{{p.escola.id}}">
+<span>{{p.escola.municipio}}</span>
+<b>{{p.escola.nome}}</b>
+<span>{{p.escola.curso}}</span>
+<strong>{% if p.marco and p.marco.dia is not none %}{{p.marco.dia}} dias corridos{% else %}Intervalo não determinado{% endif %} →</strong>
+</a>
+{% endfor %}
+</nav>
+<p class="dica-caso">Escolha uma escola e abra cada etapa para conferir a decisão e a fonte. A habilitação no sistema, por si só, não comprova que as aulas começaram.</p>
+<div class="acoes-caso js-only">
+<button class="botao-secundario" id="modo-lista" aria-pressed="false">Lista cronológica</button>
+<button class="botao-secundario" id="expandir-atos">Abrir todas as etapas</button>
+</div>
+{% for p in percursos %}
+{% set e = p.escola %}
+<section id="{{e.id}}" class="percurso" aria-labelledby="titulo-{{e.id}}">
+<h2 id="titulo-{{e.id}}" tabindex="-1">{{e.curso}} · {{e.municipio}}</h2>
+<p>{{e.nome}} · {{p.etapas[0].ato.data}} a {{p.etapas[-1].ato.data}}</p>
+<div class="mapa-caso">
+<ol class="fluxo" aria-label="Atos em ordem cronológica">
+{% for etapa in p.etapas %}
+{% set a = etapa.ato %}
+<li id="{{e.id}}-{{a.id}}" {% if a.marco %}class="habilitado"{% endif %}>
+<div class="tempo-ato"><b>{{'Dia ' ~ etapa.dia if etapa.dia is not none else 'Dia incerto'}}</b><span>{{a.data}}</span>
+{% if not loop.first %}<span>{% if etapa.intervalo is none %}Intervalo incerto{% elif not etapa.intervalo %}Mesmo dia{% elif etapa.intervalo == 1 %}+1 dia{% else %}+{{etapa.intervalo}} dias{% endif %}</span>{% endif %}</div>
+<div class="no-ato">
+<details>
+<summary><span>{{a.ator}}</span><b>{{a.acao}}</b></summary>
+<p>{{a.detalhe}}</p>
+<p class="papel-ato"><b>Atuação no caso</b> · {{caso.atores[a.ator]}}</p>
+</details>
+{% if a.destinos %}<div class="ramos"><b>Envio simultâneo</b>{% for destino in a.destinos %}<span>{{destino}}</span>{% endfor %}</div>{% endif %}
+<a class="ref-ato" href="#ref-{{a.id}}">{{'SEI ' ~ a.documento if a.documento else a.referencia}} <span aria-hidden="true">↓</span></a>
+</div>
+</li>
+{% endfor %}
+</ol>
+<aside class="leitura-caso">
+<h3>Desfecho documentado</h3>
+{% if p.marco %}<p>Em {{p.marco.ato.data}}, o GPD confirmou a habilitação do curso{% if p.marco.dia is not none %}, {{p.marco.dia}} dias após a decisão do conselho{% endif %}.</p>{% else %}<p>Não há confirmação da habilitação nas peças consultadas.</p>{% endif %}
+<h3>Leitura do caso</h3>
+<p>{{e.leitura}}</p>
+<h3>Limite da documentação</h3>
+<p>{{e.lacuna}}</p>
+<a href="#escolas">Comparar as escolas ↑</a>
+</aside>
+</div>
+</section>
+{% endfor %}
+<section id="metodo">
+<h2>Método e limitações</h2>
+<p>O dia zero é a reunião do conselho de cada escola. Contamos dias corridos entre datas civis. O sinal + mostra o intervalo desde a etapa anterior exibida. As setas organizam os fatos por data. A ordem de atos no mesmo dia não estabelece horário nem relação de causa e efeito.</p>
+<p>O percurso seleciona marcos do processo, inclusive retornos após a habilitação. Os intervalos não medem trabalho efetivo ou prazo legal. Uma data só com ano não permite calcular dias. Cada resumo é uma síntese editorial. A interpretação fica em “Leitura do caso”. As remessas simultâneas aparecem em ramos separados.</p>
+<p>Estes registros dizem respeito às escolas identificadas. Parecer favorável, habilitação no sistema, autorização formal, abertura de turmas e início das aulas são marcos distintos.</p>
+{% include '_aviso_oficial.html.j2' %}
+</section>
+<section id="fontes">
+<h2>Fontes e consulta pública</h2>
+<p>{{consulta.orgao}} · {{consulta.sistema}} · Conferência em {{consulta.verificada}}</p>
+{% if consulta.modo == "indisponível" %}<p>Consulta indisponível na última conferência.</p>{% endif %}
+<div class="consulta-caso">
+<b id="numero-processo">{{consulta.processo}}</b>
+<button type="button" class="copiar-abnt js-only" data-alvo="numero-processo">Copiar processo</button>
+<span class="status-copia" role="status"></span>
+{% if consulta.url %}<a href="{{consulta.url}}" target="_blank" rel="noopener noreferrer">Abrir {{consulta.sistema}} ↗</a>{% endif %}
+</div>
+<p>{{consulta.instrucoes}}</p><p>{{consulta.limite}}</p>
+<ol class="fontes-caso">
+{% for a in caso.atos %}
+<li id="ref-{{a.id}}" tabindex="-1">
+<b>{{a.data}} · {{a.ator}} · {{a.acao}}</b>
+<p>{{a.referencia}}{% if a.documento %} · SEI {{a.documento}}{% endif %}</p>
+<a href="#fontes">Como consultar ↑</a>
+{% for p in percursos if a.id in p.escola.percurso %}<a href="#{{p.escola.id}}-{{a.id}}" data-voltar="{{p.escola.id}}">Voltar a {{p.escola.municipio}}</a>{% endfor %}
+</li>
+{% endfor %}
+</ol>
+</section>
+<section class="citacao-caso">
+<h2>Como citar (ABNT)</h2>
+<pre id="abnt-caso">{{abnt}}</pre>
+<button type="button" class="copiar-abnt js-only" data-alvo="abnt-caso">Copiar referência ABNT</button>
+<span class="status-copia" role="status"></span>
+</section>
+<p><a href="../../index.html#governanca">← Voltar à ficha de {{caso.uf}}</a></p>
+</main>
+{% include '_rodape_geral.html.j2' %}
+<script src="{{base}}portal.js"></script>
+<script src="{{base}}casos.js"></script>
+</body>
+</html>

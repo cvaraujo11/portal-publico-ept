@@ -47,6 +47,7 @@ def test_publicacao_limitada_ao_catalogo():
         assert "curriculo-claudio" not in texto
     permitidos = {
         "estados/index.html",
+        "estados/rn/casos/expansao-ept/index.html",
         *(f"estados/{uf.lower()}/index.html" for uf in UFS),
         "index.html",
         "dados.json",
@@ -59,6 +60,7 @@ def test_publicacao_limitada_ao_catalogo():
         "explorar.js",
         "leitor_norma.js",
         "caderno.js",
+        "casos.js",
         "glossario_norma.js",
         "regua_vigencia.js",
         "simulador_carga.js",
@@ -430,6 +432,7 @@ def test_sintaxe_javascript_classica_se_node_disponivel():
             "explorar.js",
             "leitor_norma.js",
             "caderno.js",
+            "casos.js",
             "glossario_norma.js",
             "regua_vigencia.js",
             "simulador_carga.js",

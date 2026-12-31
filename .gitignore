@@ -9,3 +9,6 @@ node_modules/
 .venv/
 curriculo*.pdf
 /normas/*.pdf
+
+# Acervo local do estudo de caso (atas, fotos e consultas do SEI)
+/piloto rn/

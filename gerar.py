@@ -21,6 +21,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
+from casos import gerar_casos
 from executores import esquema_executores, incluir_executores, series_executores
 
 BASE = Path(__file__).resolve().parent
@@ -568,9 +569,18 @@ def montar_feed(por_secao, agora):
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 
 
-def fichas_estaduais(dados, por_secao):
+def fichas_estaduais(dados, por_secao, casos=None):
     fichas = {
-        uf: dict(item, forma=None, plano=None, editais=[], noticias=[], materias=[], casos=[], contexto=[])
+        uf: dict(
+            item,
+            forma=None,
+            plano=None,
+            editais=[],
+            noticias=[],
+            materias=[],
+            casos=(casos or {}).get(uf, []).copy(),
+            contexto=[],
+        )
         for uf, item in CADASTRO.items()
     }
     for grupo, campo in (("formas", "forma"), ("planos", "plano"), ("eventos", "editais")):
@@ -609,9 +619,10 @@ def fichas_estaduais(dados, por_secao):
 
 
 def gerar_estados(ambiente, tmp, dados, por_secao):
-    fichas = fichas_estaduais(dados, por_secao)
+    casos = gerar_casos(BASE / "conteudo/casos", tmp, ambiente, ESTADOS, SITE, ABNT_AUTOR)
+    fichas = fichas_estaduais(dados, por_secao, casos)
     pasta = tmp / "estados"
-    pasta.mkdir()
+    pasta.mkdir(exist_ok=True)
     contexto = dict(local=False, secao="estados")
     diretorio = ambiente.get_template("estados.html.j2").render(
         **contexto,
@@ -625,7 +636,7 @@ def gerar_estados(ambiente, tmp, dados, por_secao):
     modelo = ambiente.get_template("estado.html.j2")
     for uf, ficha in fichas.items():
         destino = pasta / uf.lower()
-        destino.mkdir()
+        destino.mkdir(exist_ok=True)
         nome = ficha["estado"]
         html = modelo.render(
             **contexto,
@@ -664,6 +675,7 @@ def gerar():
             "explorar.js",
             "leitor_norma.js",
             "caderno.js",
+            "casos.js",
             "glossario_norma.js",
             "regua_vigencia.js",
             "simulador_carga.js",
