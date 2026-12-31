@@ -105,13 +105,20 @@ def conferir_rn(quadro, plano):
         raise ValueError("Revisar os executores e a condição da parceria no RN")
     # A tabela de escolas já inclui o IMD. A lista de cursos é independente.
     escolas = [r for r in plano["detalhes"]["ofertas"] if r["escola"]]
-    for tipo, campo in (("direta", "direta"), ("indireta", "parcerias")):
+    diretas = []
+    indiretas = []
+    for linha in escolas:
+        if linha["escola"].startswith("IMD/UFRN —"):
+            indiretas.append(linha)
+        else:
+            diretas.append(linha)
+    plano["alcance_direto"] = {
+        "escolas": len({(r["municipio"], r["escola"]) for r in diretas}),
+        "municipios": len({r["municipio"] for r in diretas}),
+    }
+    for tipo, campo, linhas in (("direta", "direta", diretas), ("indireta", "parcerias", indiretas)):
         valor = por_tipo[tipo].matriculas.valor
-        subtotal = sum(
-            r["vagas_ou_matriculas"]
-            for r in escolas
-            if r["escola"].startswith("IMD/UFRN —") == (tipo == "indireta")
-        )
+        subtotal = sum(r["vagas_ou_matriculas"] for r in linhas)
         if valor != indicadores[campo]["valor"] or valor != subtotal:
             raise ValueError(f"Divergência entre executores, indicadores e escolas do RN em {campo}")
 

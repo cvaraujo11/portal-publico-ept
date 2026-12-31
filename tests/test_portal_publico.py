@@ -65,6 +65,7 @@ def test_publicacao_limitada_ao_catalogo():
         "regua_vigencia.js",
         "simulador_carga.js",
         "fonte-rr-2027-p54.webp",
+        *(f"fonte-rn-2027-p{n}.webp" for n in (3, 19, 25, 35, 111)),
         "sobre/index.html",
         "normas/index.html",
         "normas/resolucao-cne-cp-2-2026/index.html",
@@ -971,3 +972,40 @@ def test_cadastro_e_cobertura_parcial():
     assert fichas["RN"]["casos"] == itens["materias"][1:]
     with pytest.raises(ValueError, match="UF"):
         g["fichas_estaduais"](dict(dados, formas=[{"uf": "../"}]), {})
+
+
+def test_piloto_rn_fontes_e_percursos():
+    from hashlib import sha256
+
+    dados = json.loads((PUBLICO / "dados.json").read_text())
+    plano = next(p for p in dados["planos"] if p["uf"] == "RN")
+    pagina = (PUBLICO / "estados/rn/index.html").read_text()
+    caso = (PUBLICO / "estados/rn/casos/expansao-ept/index.html").read_text()
+    materia = "materias/como-se-organiza-ept-rio-grande-do-norte/index.html"
+    contexto = (PUBLICO / materia).read_text()
+    assert materia in pagina and 'id="contexto"' in pagina
+    assert materia not in (PUBLICO / "normas/index.html").read_text()
+    assert "suepept.educacao.rn.gov.br" in contexto and "suepept.educacao.rn.gov.br" in pagina
+    assert "estados/rn/casos/expansao-ept/index.html" in contexto
+    assert "estados/rn/index.html#executores" in contexto
+    assert "../../index.html#governanca" in caso and 'id="governanca"' in pagina
+    assert "prevalece sempre o texto oficial" in contexto
+    assert plano["sha256"] == sha256((BASE / "planos" / plano["arquivo"]).read_bytes()).hexdigest()
+    assert plano["alcance_direto"] == {"escolas": 145, "municipios": 80}
+    assert "145 unidades escolares em 80 municípios" in pagina
+    assert {f["pagina"] for f in plano["fontes_contexto"]} == {3, 19, 25, 35, 111}
+    for f in plano["fontes_contexto"]:
+        assert f["imagem"] in pagina and (PUBLICO / f["imagem"]).is_file()
+    ofertas = plano["detalhes"]["ofertas"]
+    assert all(not (o["escola"] and o["curso"]) for o in ofertas)
+    rosa = next(o for o in ofertas if o["escola"] == "EE ROSA PIGNATARO")
+    assert rosa["pagina"] == 19 and rosa["curso"] is None and rosa["vagas_ou_matriculas"] == 80
+    item = next(i for i in plano["detalhes"]["investimentos"] if i["centavos"] is None)
+    assert item["pagina"] == 111 and item["motivo"] and "laboratórios" in item["acao"]
+    for evento in dados["eventos"]:
+        if evento["uf"] == "RN":
+            assert "cadastro de reserva" in evento["resumo"].lower()
+            assert evento["resumo"] in pagina
+    for escola, dias in (("felismino", 10), ("joaquim", 9), ("rosa", 6)):
+        assert f'casos/expansao-ept/index.html#{escola}"' in pagina
+        assert f'id="{escola}"' in caso and f"{dias} dias →" in pagina

@@ -32,6 +32,8 @@ Para atualizar uma rede, trabalhe com uma UF por vez.
 3. Atualize `revisao` em `dd/mm/aaaa` ao revisar a composição da ficha. Essa data não indica nova verificação de todos os documentos originais. Os temas do diretório são calculados a partir das fontes presentes. Uma lacuna não representa oferta zero.
 4. Gere e valide o portal. Confira as referências e os links de ida e volta no computador e em 390 px.
 
+A [matéria do RN](conteudo/materias/como-se-organiza-ept-rio-grande-do-norte.md) aparece no contexto e na lista de matérias da ficha. A seção Normas seleciona matérias pela tag `DCN EPT`. Em `dados.json`, o campo opcional `planos[].fontes_contexto` reúne páginas físicas revisadas em `PAGINAS_CONTEXTO`. O campo opcional `planos[].alcance_direto` conta municípios e pares distintos de município e nome da escola na oferta direta do RN. Essa contagem não usa códigos do Inep.
+
 ### Estudos de caso administrativos
 
 O [piloto das três escolas do RN](publico/estados/rn/casos/expansao-ept/index.html) parte do [arquivo editorial](conteudo/casos/rn/expansao-ept.yaml). O gerador lê `conteudo/casos/<uf>/<slug>.yaml` e cria `/estados/<uf>/casos/<slug>/`. O nome do arquivo usa letras minúsculas, números e hífens. Ao incluir uma nova rota, adicione seu caminho exato à lista permitida em `tests/test_portal_publico.py`. O fluxo usa apenas o arquivo editorial e dispensa acesso ao SEI durante a geração.

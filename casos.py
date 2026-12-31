@@ -182,9 +182,10 @@ def gerar_casos(origem, destino, ambiente, estados, site, autor):
             f"{autor}. {caso.titulo}. Observatório EPT, {caso.revisao}. "
             f"Disponível em: {url}. Acesso em: {date.today():%d/%m/%Y}."
         )
+        percursos = list(caso.percursos())
         html = modelo.render(
             caso=caso,
-            percursos=list(caso.percursos()),
+            percursos=percursos,
             estado=estados[caso.uf],
             abnt=abnt,
             local=False,
@@ -197,6 +198,13 @@ def gerar_casos(origem, destino, ambiente, estados, site, autor):
         )
         (pasta / "index.html").write_text(html, encoding="utf-8")
         links.setdefault(caso.uf, []).append(
-            dict(secao=secao, slug=arq.stem, titulo=caso.titulo, data_br=caso.revisao)
+            dict(
+                secao=secao,
+                slug=arq.stem,
+                titulo=caso.titulo,
+                data_br=caso.revisao,
+                percursos=percursos,
+                consulta=caso.consulta,
+            )
         )
     return links

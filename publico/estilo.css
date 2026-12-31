@@ -232,7 +232,7 @@ html:not(.js) .js-only,html:not(.js) .filtros-js,html:not(.js) .filtros-status{d
 .texto-artigo th{background:#edf3ff}
 .referencia-abnt{margin:34px 0;background:#f5f8ff;border:1px solid var(--line);border-radius:10px;padding:16px 20px}
 .referencia-abnt h2{margin-top:6px}
-.referencia-abnt pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.55;background:#fff;padding:14px;border-radius:8px;border:1px solid var(--line);margin:10px 0}
+.referencia-abnt pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:15px;line-height:1.55;background:#fff;padding:14px;border-radius:8px;border:1px solid var(--line);margin:10px 0}
 .status-copia{font-size:14px;color:#15803d;font-weight:600;min-height:22px}
 .fontes h2{font-size:22px;margin:26px 0 10px}
 .fontes ol{padding-left:24px;font-size:15px;line-height:1.55}
@@ -739,3 +739,11 @@ mark.destaque-busca{background:#fde047;color:#142951;padding:0 2px;border-radius
  .fluxo li:not(:last-child):after{left:calc(50% - 5px)}
  .acoes-caso button{padding:8px}
 }
+
+/* Caminhos de cada escola na ficha da rede */
+.percursos-uf{padding:0;list-style:none}
+.percursos-uf a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;background:white;border:1px solid var(--line)}
+.percursos-uf a:is(:hover,:focus-visible){background:#eff5ff;border-color:var(--blue)}
+.percursos-uf span span{display:block;font-size:14px;color:#475875;font-weight:400;margin-top:4px}
+.percursos-uf strong{white-space:nowrap}
+@media(max-width:620px){.percursos-uf a{align-items:start;flex-direction:column;gap:5px}}

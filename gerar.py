@@ -224,6 +224,18 @@ def reais_compacto(centavos):
     return reais(centavos)
 
 
+# Recortes adicionais revisados para a leitura institucional e territorial.
+PAGINAS_CONTEXTO = {
+    "RN": {
+        3: "Quadro 1 · Organização da rede",
+        19: "Tabela 6 · Unidades de Nova Cruz",
+        25: "Tabela 6 · Total estadual",
+        35: "Quadro 5 · Cursos por município",
+        111: "Laboratórios e oficinas · Valor em aberto",
+    }
+}
+
+
 def planos(destino):
     metricas = indicadores()
     originais = json.loads((BASE / "originais.json").read_text())
@@ -243,6 +255,12 @@ def planos(destino):
         with pdf.PdfDocument(caminho) as doc:
             item["indicadores"] = comparacao
             item["fontes_indicadores"] = recortes(doc, uf, comparacao, destino)
+            if uf in PAGINAS_CONTEXTO:
+                item["fontes_contexto"] = []
+                for n, titulo in PAGINAS_CONTEXTO[uf].items():
+                    arquivo = f"fonte-{uf.lower()}-2027-p{n}.webp"
+                    doc[n - 1].render(scale=2).to_pil().save(destino / arquivo, quality=91)
+                    item["fontes_contexto"].append(dict(pagina=n, titulo=titulo, imagem=arquivo))
             pagina = doc[numero - 1]
             # Exclui a margem de autenticação do processo administrativo.
             recorte = (0, 105, 100, 0) if uf == "PB" else CORTES.get((uf, numero), (0, 0, 0, 0))
@@ -601,6 +619,8 @@ def fichas_estaduais(dados, por_secao, casos=None):
                 destino = "contexto"
             for uf in fichas.keys() & set(artigo["tags"]):
                 fichas[uf][destino].append(artigo)
+                if destino == "contexto":
+                    fichas[uf][secao].append(artigo)
     for ficha in fichas.values():
         ficha["cobertura"] = [
             nome
@@ -725,7 +745,7 @@ def gerar():
                 base="../",
                 local=False,
                 secao="normas",
-                materias=materias,
+                materias=[m for m in materias if "DCN EPT" in m["tags"]],
                 norma=norma_dcn,
                 regua=regua_dcn,
                 titulo_pagina="Normas em linguagem clara · Observatório EPT",

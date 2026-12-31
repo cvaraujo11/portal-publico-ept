@@ -27,7 +27,8 @@
 <section id="contexto">
 <h2>Contexto institucional</h2>
 {% for item in ficha.contexto %}
-<p>{{item.resumo}}</p><a href="{{base}}{{item.secao}}/{{item.slug}}/index.html">{{item.titulo}}</a>
+<p>{{item.resumo}}</p>
+<a href="{{base}}{{item.secao}}/{{item.slug}}/index.html">Conhecer os setores e as formas de oferta →</a>
 {% endfor %}
 </section>
 {% endif %}
@@ -43,7 +44,9 @@
 <dd{% if m.valor is none %} class="ressalva-uf"{% endif %}>{% if m.valor is none %}{{m.motivo}}{% elif campo == 'recursos_ept' %}{{m.valor|reais}}{% else %}{{m.valor|numero}}{% endif %}</dd></div>
 {% endfor %}
 </dl>
-<p>{{plano.descricao}}</p>
+{% if plano.alcance_direto is defined %}
+<p>Na oferta direta, a <a href="{{base}}{{plano.imagem}}">Tabela 6</a> relaciona <b>{{plano.alcance_direto.escolas}} unidades escolares em {{plano.alcance_direto.municipios}} municípios</b>. A contagem considera cada escola uma vez por município, mesmo quando há mais de uma forma de oferta.</p>
+{% else %}<p>{{plano.descricao}}</p>{% endif %}
 {% if d.nota %}<p>{{d.nota}}</p>{% endif %}
 {% if plano.detalhes.nota %}<p>{{plano.detalhes.nota}}</p>{% endif %}
 <p><a href="{{catalogo}}#planos">Consultar a ficha do plano</a> · <a href="{{catalogo}}#explorar">Explorar dados · {{uf}}</a></p>
@@ -76,7 +79,21 @@
 <section id="{{id}}">
 <h2>{{titulo}}</h2>
 {% for item in itens %}
-<p>{{item.data_br}} · <a href="{{base}}{{item.secao}}/{{item.slug}}/index.html">{{item.titulo}}</a></p>
+{% set destino = base ~ item.secao ~ '/' ~ item.slug ~ '/index.html' -%}
+<p>{{item.data_br}} · <a href="{{destino}}">{{item.titulo}}</a></p>
+{% if item.percursos is defined %}
+<p>No processo {{item.consulta.sistema}} {{item.consulta.processo}}, acompanhe o percurso de cada proposta. Os dias abaixo vão da reunião do conselho escolar à confirmação da habilitação no SIGEduc.</p>
+<ul class="percursos-uf">
+{% for percurso in item.percursos %}
+{% set escola = percurso.escola %}
+<li><a href="{{destino}}#{{escola.id}}">
+<span><b>{{escola.curso}} · {{escola.municipio}}</b><span>{{escola.nome}}</span></span>
+<strong>{% if percurso.marco and percurso.marco.dia is not none %}{{percurso.marco.dia}} dias{% else %}Ver percurso{% endif %} →</strong>
+</a></li>
+{% endfor %}
+</ul>
+<p>Os intervalos são contados em dias corridos. Os atos não comprovam o início das aulas. <a href="{{destino}}#fontes">Consultar as referências no SEI</a></p>
+{% endif -%}
 {% else %}
 <p>{{'Ainda não há estudo de caso publicado sobre a gestão desta rede.' if id == 'governanca' else 'Ainda não há publicações específicas desta rede.'}}</p>
 {% endfor %}
@@ -91,6 +108,8 @@
 <li>Plano de 2027 · <a href="{{base}}{{plano.imagem}}">{{plano.tema}} (p. {{plano.pagina}})</a></li>
 <li>Indicadores de 2027 · {% for f in plano.fontes_indicadores %}<a href="{{base}}{{f.imagem}}">p. {{f.pagina}}</a>{{', ' if not loop.last}}{% endfor %}</li>
 {% endif %}
+{% for fonte in plano.fontes_contexto|default([]) %}<li><a href="{{base}}{{fonte.imagem}}">{{fonte.titulo}} (p. {{fonte.pagina}})</a></li>{% endfor -%}
+{% for texto in ficha.contexto %}{% for fonte in texto.fontes if fonte.url %}<li><a href="{{fonte.url}}">{{fonte.titulo}}</a></li>{% endfor %}{% endfor -%}
 {% for e in ficha.editais %}<li><a href="{{e.url}}">{{e.titulo}}</a></li>{% endfor %}
 <li><a href="{{base}}index.html#metodo">Como os dados foram obtidos</a></li>
 </ul>

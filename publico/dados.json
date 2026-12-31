@@ -6,7 +6,7 @@
       "forma": "Seleção temporária",
       "processo": "Edital SEEC nº 03/2026",
       "etapa": "Edital",
-      "resumo": "Cadastro de reserva para professores da Educação Profissional. A seleção reúne quatro áreas de informática em um único grupo.",
+      "resumo": "O item 1.1 prevê cadastro de reserva para contratação temporária. O quadro do edital organiza as habilitações por curso e DIREC.",
       "fonte": "edital_03_2026",
       "url": "https://www.educacao.rn.gov.br/wp-json/nextcloud/v1/download?filePath=SEEC-GOVRN%2FDocumentos%2FEditais%2Fedital003-2026-PSS-Educa%C3%A7%C3%A3o%20Profissional.pdf",
       "titulo": "Edital nº 03/2026 SEEC: PSS para Professor da Educação Profissional (cadastro de reserva)",
@@ -71,7 +71,7 @@
       "forma": "Seleção temporária",
       "processo": "Edital SEEC/SEAD nº 02/2024",
       "etapa": "Edital",
-      "resumo": "A seleção abrange os institutos estaduais e complementa o cadastro de 2023.",
+      "resumo": "Cadastro de reserva para os IERNs e complemento do cadastro de 2023. O item 1.5 não fixa previamente o número de vagas.",
       "fonte": "edital_002_2024",
       "url": "http://www.adcon.rn.gov.br/ACERVO/seec/DOC/DOC000000000339313.PDF",
       "titulo": "Edital nº 02/2024 SEEC/SEAD: PSS para Professor da Educação Profissional (IERNs e complemento do 001/2023)",
@@ -42036,6 +42036,33 @@
           "imagem": "fonte-rn-2027-p14.webp"
         }
       ],
+      "fontes_contexto": [
+        {
+          "pagina": 3,
+          "titulo": "Quadro 1 · Organização da rede",
+          "imagem": "fonte-rn-2027-p3.webp"
+        },
+        {
+          "pagina": 19,
+          "titulo": "Tabela 6 · Unidades de Nova Cruz",
+          "imagem": "fonte-rn-2027-p19.webp"
+        },
+        {
+          "pagina": 25,
+          "titulo": "Tabela 6 · Total estadual",
+          "imagem": "fonte-rn-2027-p25.webp"
+        },
+        {
+          "pagina": 35,
+          "titulo": "Quadro 5 · Cursos por município",
+          "imagem": "fonte-rn-2027-p35.webp"
+        },
+        {
+          "pagina": 111,
+          "titulo": "Laboratórios e oficinas · Valor em aberto",
+          "imagem": "fonte-rn-2027-p111.webp"
+        }
+      ],
       "arquivo": "plano-de-aplicacao-rn-2027.pdf",
       "imagem": "plano-de-aplicacao-rn-2027-p17.webp",
       "paginas": 124,
@@ -45165,6 +45192,10 @@
             "periodo": null
           }
         ]
+      },
+      "alcance_direto": {
+        "escolas": 145,
+        "municipios": 80
       },
       "executores": {
         "uf": "RN",
