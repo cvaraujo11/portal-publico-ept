@@ -646,3 +646,26 @@ mark.destaque-busca{background:#fde047;color:#142951;padding:0 2px;border-radius
 @media(max-width:355px){
  .bar nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
 }
+
+/* Oferta prevista por executor */
+.condicoes-oferta{border-left:3px solid #e07829;padding:4px 16px;background:#fff6ea}
+.condicoes-oferta p,.condicoes-oferta strong{font-size:15px;color:#623917;margin:6px 0}
+.series-oferta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+.serie-oferta{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;font-variant-numeric:tabular-nums}
+.serie-oferta h3{margin:0;font-size:18px}
+.serie-oferta .total-oferta{margin:2px 0 20px;font-size:14px}
+.total-oferta b{font-size:30px;letter-spacing:-1px;color:var(--ink)}
+.rotulo-oferta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:15px;margin:16px 0 6px}
+.trilho-oferta{height:14px;border-radius:4px;background:#edf1f8;overflow:hidden}
+.trilho-oferta span{display:block;height:100%;background:#184dbf}
+.trilho-oferta.indireta span{background:#aa470d}
+.serie-oferta .nota-oferta,.corpo-uf .fonte-oferta{font-size:14px}
+.serie-oferta .nota-oferta{margin:18px 0 12px}
+.serie-oferta summary{min-height:44px;padding:11px 0;font-weight:600;font-size:14px;cursor:pointer;color:var(--blue);border-top:1px solid var(--line)}
+.serie-oferta table{width:100%;border-collapse:collapse;font-size:14px;overflow-wrap:anywhere}
+.serie-oferta :is(th,td){text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}
+.serie-oferta th:first-child{text-align:left}
+.serie-oferta summary:focus-visible{outline:3px solid var(--blue)}
+@media(max-width:1100px){.series-oferta{grid-template-columns:1fr}}
+@media(max-width:480px){.serie-oferta{padding:14px}.rotulo-oferta{font-size:14px}}
+@media print{.trilho-oferta,.trilho-oferta span{print-color-adjust:exact}}

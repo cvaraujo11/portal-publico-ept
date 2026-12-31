@@ -51,6 +51,7 @@ def test_publicacao_limitada_ao_catalogo():
         "index.html",
         "dados.json",
         "indicadores.schema.json",
+        "executores.schema.json",
         "detalhes.schema.json",
         "feed.xml",
         "estilo.css",

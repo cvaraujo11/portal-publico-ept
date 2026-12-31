@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "Matriculas": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "motivo": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motivo"
+        },
+        "calculo": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calculo"
+        },
+        "inferido": {
+          "default": false,
+          "title": "Inferido",
+          "type": "boolean"
+        },
+        "unidade": {
+          "const": "novas matrículas",
+          "title": "Unidade",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valor",
+        "unidade"
+      ],
+      "title": "Matriculas",
+      "type": "object"
+    },
+    "Oferta": {
+      "additionalProperties": false,
+      "properties": {
+        "turmas": {
+          "$ref": "#/$defs/Turmas"
+        },
+        "matriculas": {
+          "$ref": "#/$defs/Matriculas"
+        }
+      },
+      "required": [
+        "turmas",
+        "matriculas"
+      ],
+      "title": "Oferta",
+      "type": "object"
+    },
+    "Parcela": {
+      "additionalProperties": false,
+      "properties": {
+        "turmas": {
+          "$ref": "#/$defs/Turmas"
+        },
+        "matriculas": {
+          "$ref": "#/$defs/Matriculas"
+        },
+        "original": {
+          "minLength": 1,
+          "title": "Original",
+          "type": "string"
+        },
+        "executor": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Executor"
+        },
+        "vinculo": {
+          "enum": [
+            "direta",
+            "indireta",
+            "parcerias agregadas"
+          ],
+          "title": "Vinculo",
+          "type": "string"
+        },
+        "condicao": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condicao"
+        }
+      },
+      "required": [
+        "turmas",
+        "matriculas",
+        "original",
+        "executor",
+        "vinculo"
+      ],
+      "title": "Parcela",
+      "type": "object",
+      "examples": [
+        {
+          "original": "Parceiros (exemplo fictício)",
+          "executor": null,
+          "vinculo": "parcerias agregadas",
+          "turmas": {
+            "unidade": "turmas",
+            "valor": null,
+            "motivo": "Sem discriminação de turmas"
+          },
+          "matriculas": {
+            "unidade": "novas matrículas",
+            "valor": 100
+          }
+        }
+      ]
+    },
+    "Turmas": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "motivo": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motivo"
+        },
+        "calculo": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calculo"
+        },
+        "inferido": {
+          "default": false,
+          "title": "Inferido",
+          "type": "boolean"
+        },
+        "unidade": {
+          "const": "turmas",
+          "title": "Unidade",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valor",
+        "unidade"
+      ],
+      "title": "Turmas",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "uf": {
+      "minLength": 1,
+      "pattern": "^[A-Z]{2}$",
+      "title": "Uf",
+      "type": "string"
+    },
+    "exercicio": {
+      "const": 2027,
+      "title": "Exercicio",
+      "type": "integer"
+    },
+    "quadro": {
+      "minLength": 1,
+      "title": "Quadro",
+      "type": "string"
+    },
+    "pagina": {
+      "exclusiveMinimum": 0,
+      "title": "Pagina",
+      "type": "integer"
+    },
+    "territorio": {
+      "minLength": 1,
+      "title": "Territorio",
+      "type": "string"
+    },
+    "situacao": {
+      "const": "prevista",
+      "title": "Situacao",
+      "type": "string"
+    },
+    "condicao": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Condicao"
+    },
+    "cobertura": {
+      "enum": [
+        "completa",
+        "parcial"
+      ],
+      "title": "Cobertura",
+      "type": "string"
+    },
+    "totais": {
+      "$ref": "#/$defs/Oferta"
+    },
+    "parcelas": {
+      "items": {
+        "$ref": "#/$defs/Parcela"
+      },
+      "minItems": 1,
+      "title": "Parcelas",
+      "type": "array"
+    },
+    "documento": {
+      "minLength": 1,
+      "title": "Documento",
+      "type": "string"
+    },
+    "sha256": {
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "recorte": {
+      "minLength": 1,
+      "title": "Recorte",
+      "type": "string"
+    }
+  },
+  "required": [
+    "uf",
+    "exercicio",
+    "quadro",
+    "pagina",
+    "territorio",
+    "situacao",
+    "cobertura",
+    "totais",
+    "parcelas",
+    "documento",
+    "sha256",
+    "recorte"
+  ],
+  "title": "QuadroPublico",
+  "type": "object",
+  "description": "Objeto opcional planos[].executores. Um quadro por UF, sem somar quadros distintos.",
+  "examples": [
+    {
+      "uf": "RN",
+      "exercicio": 2027,
+      "quadro": "Tabela 3 – Dimensionamento de turmas e novas matrículas da EPTNM, por forma de oferta e execução",
+      "pagina": 14,
+      "territorio": "Rio Grande do Norte",
+      "situacao": "prevista",
+      "condicao": "A abertura das turmas depende da confirmação da demanda e das condições de funcionamento.",
+      "cobertura": "completa",
+      "totais": {
+        "turmas": {
+          "valor": 338,
+          "motivo": null,
+          "calculo": null,
+          "inferido": false,
+          "unidade": "turmas"
+        },
+        "matriculas": {
+          "valor": 12841,
+          "motivo": null,
+          "calculo": null,
+          "inferido": false,
+          "unidade": "novas matrículas"
+        }
+      },
+      "parcelas": [
+        {
+          "turmas": {
+            "valor": 322,
+            "motivo": null,
+            "calculo": null,
+            "inferido": false,
+            "unidade": "turmas"
+          },
+          "matriculas": {
+            "valor": 12201,
+            "motivo": null,
+            "calculo": null,
+            "inferido": false,
+            "unidade": "novas matrículas"
+          },
+          "original": "SUBTOTAL SEEC/RN",
+          "executor": "Rede própria (SEEC/RN)",
+          "vinculo": "direta",
+          "condicao": null
+        },
+        {
+          "turmas": {
+            "valor": 16,
+            "motivo": null,
+            "calculo": null,
+            "inferido": false,
+            "unidade": "turmas"
+          },
+          "matriculas": {
+            "valor": 640,
+            "motivo": null,
+            "calculo": null,
+            "inferido": false,
+            "unidade": "novas matrículas"
+          },
+          "original": "SUBTOTAL IMD/UFRN",
+          "executor": "IMD/UFRN",
+          "vinculo": "indireta",
+          "condicao": "A oferta do Instituto Metrópole Digital da UFRN depende da formalização da parceria."
+        }
+      ],
+      "documento": "plano-de-aplicacao-rn-2027.pdf",
+      "sha256": "248ceaa4829df0157e0f0e4d9ef1f394330cdb9e7dc4b184dfa0ceabc172716b",
+      "recorte": "fonte-rn-2027-p14.webp"
+    }
+  ]
+}

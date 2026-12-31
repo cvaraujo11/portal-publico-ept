@@ -1,0 +1,42 @@
+{% set quadro = plano.executores %}
+<section id="executores" aria-labelledby="titulo-executores">
+<h2 id="titulo-executores">Oferta prevista por executor em {{quadro.exercicio}}</h2>
+<div class="condicoes-oferta">
+{% if quadro.condicao %}<p>{{quadro.condicao}}</p>{% endif %}
+{% for parcela in quadro.parcelas if parcela.condicao %}<p><strong>{{parcela.executor or 'Parcerias agregadas'}}</strong> · {{parcela.condicao}}</p>{% endfor %}
+</div>
+<div class="series-oferta">
+{% for serie in series_executores(quadro) %}
+{% set unidade = serie.total.unidade %}
+<div class="serie-oferta" id="oferta-{{serie.campo}}">
+<h3>{{unidade|capitalize}}</h3>
+{% if serie.total.valor is not none %}
+<p class="total-oferta"><b>{{serie.total.valor|numero}}</b> no total</p>
+{% else %}<p>{{serie.total.motivo}}</p>{% endif %}
+{% if serie.mostrar %}
+<div aria-hidden="true">
+{% for item in serie.itens %}
+<div class="rotulo-oferta"><span>{{item.executor}}</span><b>{{item.medida.valor|numero}} · {{item.participacao}}</b></div>
+<div class="trilho-oferta {{item.vinculo}}"><span style="width:{{item.percentual}}%"></span></div>
+{% endfor %}
+</div>
+<p class="nota-oferta">Percentuais sobre {{serie.total.valor|numero}} {{unidade}}, arredondados para uma casa decimal.</p>
+{% else %}
+<p>Sem percentuais por executor. A divisão exige um total positivo e todas as parcelas identificadas.</p>
+{% endif %}
+<details{% if not serie.mostrar %} open{% endif %}>
+<summary>Ver tabela de {{unidade}}</summary>
+<table aria-label="{{unidade|capitalize}} por executor em {{quadro.exercicio}}">
+<thead><tr><th scope="col">Executor</th><th scope="col">Quantidade</th>{% if serie.mostrar %}<th scope="col">%</th>{% endif %}</tr></thead>
+<tbody>
+{% for item in serie.itens %}
+<tr><th scope="row">{{item.executor}}</th><td>{{item.medida.valor|numero if item.medida.valor is not none else item.medida.motivo}}</td>{% if serie.mostrar %}<td>{{item.participacao}}</td>{% endif %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</details>
+</div>
+{% endfor %}
+</div>
+<p class="fonte-oferta">Fonte · {{quadro.quadro}}. <a href="{{base}}{{quadro.recorte}}">Ver página {{quadro.pagina}} do plano ({{quadro.uf}})</a></p>
+</section>

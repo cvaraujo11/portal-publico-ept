@@ -16,6 +16,7 @@
 <nav aria-label="Nesta ficha" class="indice-uf">
 {% if ficha.contexto %}<a href="#contexto">Contexto institucional</a>{% endif %}
 <a href="#oferta">Oferta e planejamento</a>
+{% if plano and plano.executores is defined %}<a href="#executores">Oferta por executor</a>{% endif -%}
 <a href="#docencia">Docência</a>
 <a href="#governanca">Governança e estudos de caso</a>
 <a href="#publicacoes">Notícias e matérias</a>
@@ -50,6 +51,7 @@
 <p>O catálogo ainda não inclui um plano de aplicação de 2027 desta rede. A oferta e as metas ficam em aberto.</p>
 {% endif %}
 </section>
+{% if plano and plano.executores is defined %}{% include '_executores.html.j2' %}{% endif -%}
 <section id="docencia">
 <h2>Docência</h2>
 {% if forma %}

@@ -45165,6 +45165,77 @@
             "periodo": null
           }
         ]
+      },
+      "executores": {
+        "uf": "RN",
+        "exercicio": 2027,
+        "quadro": "Tabela 3 – Dimensionamento de turmas e novas matrículas da EPTNM, por forma de oferta e execução",
+        "pagina": 14,
+        "territorio": "Rio Grande do Norte",
+        "situacao": "prevista",
+        "condicao": "A abertura das turmas depende da confirmação da demanda e das condições de funcionamento.",
+        "cobertura": "completa",
+        "totais": {
+          "turmas": {
+            "valor": 338,
+            "motivo": null,
+            "calculo": null,
+            "inferido": false,
+            "unidade": "turmas"
+          },
+          "matriculas": {
+            "valor": 12841,
+            "motivo": null,
+            "calculo": null,
+            "inferido": false,
+            "unidade": "novas matrículas"
+          }
+        },
+        "parcelas": [
+          {
+            "turmas": {
+              "valor": 322,
+              "motivo": null,
+              "calculo": null,
+              "inferido": false,
+              "unidade": "turmas"
+            },
+            "matriculas": {
+              "valor": 12201,
+              "motivo": null,
+              "calculo": null,
+              "inferido": false,
+              "unidade": "novas matrículas"
+            },
+            "original": "SUBTOTAL SEEC/RN",
+            "executor": "Rede própria (SEEC/RN)",
+            "vinculo": "direta",
+            "condicao": null
+          },
+          {
+            "turmas": {
+              "valor": 16,
+              "motivo": null,
+              "calculo": null,
+              "inferido": false,
+              "unidade": "turmas"
+            },
+            "matriculas": {
+              "valor": 640,
+              "motivo": null,
+              "calculo": null,
+              "inferido": false,
+              "unidade": "novas matrículas"
+            },
+            "original": "SUBTOTAL IMD/UFRN",
+            "executor": "IMD/UFRN",
+            "vinculo": "indireta",
+            "condicao": "A oferta do Instituto Metrópole Digital da UFRN depende da formalização da parceria."
+          }
+        ],
+        "documento": "plano-de-aplicacao-rn-2027.pdf",
+        "sha256": "248ceaa4829df0157e0f0e4d9ef1f394330cdb9e7dc4b184dfa0ceabc172716b",
+        "recorte": "fonte-rn-2027-p14.webp"
       }
     },
     {

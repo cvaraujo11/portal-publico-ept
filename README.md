@@ -32,6 +32,17 @@ Para atualizar uma rede, trabalhe com uma UF por vez.
 3. Atualize `revisao` em `dd/mm/aaaa` ao revisar a composição da ficha. Essa data não indica nova verificação de todos os documentos originais. Os temas do diretório são calculados a partir das fontes presentes. Uma lacuna não representa oferta zero.
 4. Gere e valide o portal. Confira as referências e os links de ida e volta no computador e em 390 px.
 
+### Oferta prevista por executor
+
+A [ficha do Rio Grande do Norte](publico/estados/rn/index.html#executores) mostra turmas e novas matrículas em gráficos e tabelas separados. O plano de 2027, [Tabela 3, página física 14](publico/fonte-rn-2027-p14.webp), informa 322 turmas e 12.201 matrículas na SEEC/RN e 16 turmas e 640 matrículas no IMD/UFRN. As duas ofertas dependem da demanda e das condições de funcionamento. A oferta do IMD/UFRN também depende da formalização da parceria.
+
+[executores.json](executores.json) registra um quadro estadual por UF revisada. Em [dados.json](publico/dados.json), o campo opcional `planos[].executores` segue o [esquema de executores](publico/executores.schema.json). A ausência do campo indica que a distribuição ainda não foi incorporada. O gerador associa o nome do documento, o SHA-256 conferido e o recorte da página. Não publique o PDF nem as extrações.
+
+1. Confira o exercício, a UF, a página física e as notas do quadro. Transcreva os totais e uma parcela por executor. Preserve o rótulo original e o nome normalizado, o vínculo e as condições. Em medidas calculadas registre `calculo`. Marque e explique inferências em `inferido` e `calculo`.
+2. Quando a fonte informar apenas o conjunto dos parceiros, use `"executor": null` e `"vinculo": "parcerias agregadas"`. Não estime a divisão. Se faltar o número de turmas, use por exemplo `{"unidade": "turmas", "valor": null, "motivo": "Sem discriminação de turmas"}`. Reserve o valor zero para um zero documentado.
+3. Confira a compatibilidade com os indicadores e o detalhamento antes de cadastrar outra UF. No RN, o gerador confronta os subtotais de matrículas com os registros de escolas, incluindo as linhas identificadas como IMD/UFRN, e mantém a lista de cursos separada. Não some quadros independentes.
+4. A cobertura se refere ao quadro. Somente com cobertura completa, executores identificados, parcelas conhecidas e total positivo o gerador calcula a participação de cada executor. A largura usa a razão entre parcela e total da mesma medida. O rótulo exibe uma casa decimal. Em caso de cobertura parcial, a tabela mantém os valores disponíveis sem percentuais.
+
 ## Comparar os planos de 2027
 
 Na aba **Planos de aplicação**, clique em um cabeçalho para ordenar a tabela. Abra o nome do estado para consultar as ressalvas e as páginas de origem. No celular, deslize a tabela na horizontal. A busca e os filtros das fichas não escondem linhas da tabela comparativa. Clique em um traço (`—`) para abrir o motivo da ausência na própria célula; valores monetários aparecem de forma compacta (por exemplo, `R$ 192,5 mi`), com o valor exato logo abaixo.

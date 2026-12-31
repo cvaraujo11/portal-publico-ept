@@ -1,0 +1,33 @@
+[
+  {
+    "uf": "RN",
+    "exercicio": 2027,
+    "quadro": "Tabela 3 – Dimensionamento de turmas e novas matrículas da EPTNM, por forma de oferta e execução",
+    "pagina": 14,
+    "territorio": "Rio Grande do Norte",
+    "situacao": "prevista",
+    "condicao": "A abertura das turmas depende da confirmação da demanda e das condições de funcionamento.",
+    "cobertura": "completa",
+    "totais": {
+      "turmas": {"unidade": "turmas", "valor": 338},
+      "matriculas": {"unidade": "novas matrículas", "valor": 12841}
+    },
+    "parcelas": [
+      {
+        "original": "SUBTOTAL SEEC/RN",
+        "executor": "Rede própria (SEEC/RN)",
+        "vinculo": "direta",
+        "turmas": {"unidade": "turmas", "valor": 322},
+        "matriculas": {"unidade": "novas matrículas", "valor": 12201}
+      },
+      {
+        "original": "SUBTOTAL IMD/UFRN",
+        "executor": "IMD/UFRN",
+        "vinculo": "indireta",
+        "condicao": "A oferta do Instituto Metrópole Digital da UFRN depende da formalização da parceria.",
+        "turmas": {"unidade": "turmas", "valor": 16},
+        "matriculas": {"unidade": "novas matrículas", "valor": 640}
+      }
+    ]
+  }
+]

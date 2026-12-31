@@ -21,6 +21,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, model_validator
 
+from executores import esquema_executores, incluir_executores, series_executores
+
 BASE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("EPT_DIR", BASE.parent / "ept"))
 SITE = "https://portalept.terrasolta.eco.br"
@@ -627,6 +629,7 @@ def gerar_estados(ambiente, tmp, dados, por_secao):
         nome = ficha["estado"]
         html = modelo.render(
             **contexto,
+            series_executores=series_executores,
             base="../../",
             ficha=ficha,
             titulo_pagina=f"{nome} ({uf}) · Observatório EPT",
@@ -652,6 +655,8 @@ def gerar():
         modelo = ambiente.get_template("index.html.j2")
         dados = {"eventos": eventos(), "planos": planos(tmp)}
         detalhar(dados["planos"])
+        incluir_executores(dados["planos"], BASE / "executores.json")
+        (tmp / "executores.schema.json").write_text(esquema_executores(dados["planos"]), encoding="utf-8")
         dados["formas"] = formas(tmp)
         for nome in (
             "estilo.css",
